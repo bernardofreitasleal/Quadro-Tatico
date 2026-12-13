@@ -655,10 +655,23 @@ function animMoves(L,D,cb){if(!L.length)return;D=D||800;fly++;const t0=performan
  const f=()=>{const u=Math.min(1,(performance.now()-t0)/D),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;st.forEach(q=>q.m.set(q.x0+(q.m.tx-q.x0)*e,q.y0+(q.m.ty-q.y0)*e));if(u>=1&&cb)cb();draw();if(u<1)requestAnimationFrame(f);else{fly--;save()}};requestAnimationFrame(f)}
 const basePos=(t,f)=>FM[f].map(q=>[fx(t,q[0]*.68),q[1]*H]);
 function formPos(t,f,r){return FM[f].map((q,i)=>{const u0=i===0?r.gk:r.back+Math.max(0,(q[0]-.2)/.48)*r.span;return[fx(t,u0),H*(.5+(q[1]-.5)*r.wf+(r.sy||0))]})}
-function manPress(t){const o=t==="A"?"B":"A",opp=tplayers(o),me=tplayers(t),d=dirOf(t),base=formPos(t,FOF(t),PR.media),used=new Set();
- return me.map((p,i)=>{const b=base[i]||[p.x,p.y];if(i===0||!opp.length)return b;let bj=-1,bd=1e9;opp.forEach((q,j)=>{if(j===0||used.has(j))return;const dd=Math.hypot(q.x-b[0],q.y-b[1]);if(dd<bd){bd=dd;bj=j}});if(bj<0)return b;used.add(bj);const q=opp[bj];return[q.x-d*2.2,q.y]})}
-function press(t,k){const me=tplayers(t);if(!me.length)return;lastP[t]=k;const pos=k==="base"?basePos(t,FOF(t)):k==="ind"?manPress(t):formPos(t,FOF(t),PR[k]);animMoves(me.map((p,i)=>pos[i]?mvP(p,pos[i][0],pos[i][1]):null).filter(Boolean),850);rt()}
-function setForm(t,f){if(S.tm[t]){S.tm[t].f=f;gs(t)}else{S.fo=S.fo||{};S.fo[t]=f}const me=tplayers(t),pos=basePos(t,f);lastP[t]="base";animMoves(me.map((p,i)=>pos[i]?mvP(p,pos[i][0],pos[i][1]):null).filter(Boolean),850);rt()}
+
+function hung(C){const n=C.length,m=C[0].length,u=Array(n+1).fill(0),v=Array(m+1).fill(0),p=Array(m+1).fill(0),w=Array(m+1).fill(0);
+ for(let i=1;i<=n;i++){p[0]=i;let j0=0;const mv=Array(m+1).fill(1e18),us=Array(m+1).fill(false);
+  do{us[j0]=true;const i0=p[j0];let d=1e18,j1=0;for(let j=1;j<=m;j++)if(!us[j]){const c=C[i0-1][j-1]-u[i0]-v[j];if(c<mv[j]){mv[j]=c;w[j]=j0}if(mv[j]<d){d=mv[j];j1=j}}
+   for(let j=0;j<=m;j++)if(us[j]){u[p[j]]+=d;v[j]-=d}else mv[j]-=d;j0=j1}while(p[j0]!==0);
+  do{const j1=w[j0];p[j0]=p[j1];j0=j1}while(j0)}
+ const r=Array(n).fill(0);for(let j=1;j<=m;j++)if(p[j])r[p[j]-1]=j-1;return r}
+// Papéis: cada jogador assume o papel (posição da formação) do sítio onde está agora.
+function roles(t,ref){const me=tplayers(t),n=me.length-1,m=ref.length-1;if(n<1||n>m)return null;
+ const C=[];for(let i=0;i<n;i++){C.push([]);for(let j=0;j<m;j++){const dx=me[i+1].x-ref[j+1][0],dy=me[i+1].y-ref[j+1][1];C[i].push(.36*dx*dx+1.96*dy*dy)}}
+ const a=hung(C),rm=[0];for(let i=0;i<n;i++)rm.push(a[i]+1);return rm}
+const refOf=t=>{const k=lastP[t]||"base";return k==="base"?basePos(t,FOF(t)):k==="ind"?formPos(t,FOF(t),PR.media):formPos(t,FOF(t),PR[k])};
+
+function manPress(t){const o=t==="A"?"B":"A",opp=tplayers(o),me=tplayers(t),d=dirOf(t),base=formPos(t,FOF(t),PR.media),used=new Set(),rm=roles(t,refOf(t));
+ return me.map((p,i)=>{const b=base[rm?rm[i]:i]||[p.x,p.y];if(i===0||!opp.length)return b;let bj=-1,bd=1e9;opp.forEach((q,j)=>{if(j===0||used.has(j))return;const dd=Math.hypot(q.x-b[0],q.y-b[1]);if(dd<bd){bd=dd;bj=j}});if(bj<0)return b;used.add(bj);const q=opp[bj];return[q.x-d*2.2,q.y]})}
+function press(t,k){const me=tplayers(t);if(!me.length)return;const rm=k==="ind"?null:roles(t,refOf(t)),pos0=k==="base"?basePos(t,FOF(t)):k==="ind"?manPress(t):formPos(t,FOF(t),PR[k]),pos=me.map((p,i)=>pos0[rm?rm[i]:i]);lastP[t]=k;animMoves(me.map((p,i)=>pos[i]?mvP(p,pos[i][0],pos[i][1]):null).filter(Boolean),850);rt()}
+function setForm(t,f){if(S.tm[t]){S.tm[t].f=f;gs(t)}else{S.fo=S.fo||{};S.fo[t]=f}const me=tplayers(t),pos0=basePos(t,f),rm=roles(t,pos0),pos=me.map((p,i)=>pos0[rm?rm[i]:i]);lastP[t]="base";animMoves(me.map((p,i)=>pos[i]?mvP(p,pos[i][0],pos[i][1]):null).filter(Boolean),850);rt()}
 function shiftTeam(t,dir){const me=tplayers(t).slice(1);if(!me.length)return;const d=dirOf(t)*dir*6;let dx=d;me.forEach(p=>{dx=d>0?Math.min(dx,W-1.5-p.x):Math.max(dx,1.5-p.x)});animMoves(me.map(p=>mvP(p,p.x+dx,p.y,1)),650)}
 function assign(pl,roles){const left=pl.slice(),out=[];roles.forEach(r=>{if(!left.length)return;let bi=0,bd=1e9;left.forEach((p,i)=>{const dd=Math.hypot(p.x-r[0],p.y-r[1]);if(dd<bd){bd=dd;bi=i}});out.push(mvP(left[bi],r[0],r[1],1));left.splice(bi,1)});return out}
 function corner(t,side){const o=t==="A"?"B":"A",d=dirOf(t),gx=d>0?W:0,inw=d>0?-1:1,top=(side==="L")===(d>0),cs=top?-1:1,X=v=>gx+inw*v,Y=v=>H/2+cs*v,yc=top?.5:H-.5;
