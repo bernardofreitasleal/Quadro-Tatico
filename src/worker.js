@@ -1,0 +1,75 @@
+// TacticxLab - Worker que serve os dados do football-data.org com cache em KV.
+// O site (public/index.html) continua a ser servido normalmente.
+// Rotas: /api/standings/PL  /api/matches/PL  /api/scorers/PL  /api/leagues
+
+const LEAGUES = {
+  PPL: "Liga Portugal",
+  PL: "Premier League",
+  PD: "LaLiga",
+  SA: "Serie A",
+  BL1: "Bundesliga",
+  FL1: "Ligue 1",
+  BSA: "Brasileirão Série A",
+};
+
+// Tempo (em segundos) durante o qual os dados guardados são considerados frescos.
+// Foi escolhido para ficar dentro dos limites gratuitos da Cloudflare e do football-data.org.
+const TTL = { standings: 1800, matches: 1200, scorers: 7200 };
+
+const json = (body, status = 200, extra = {}) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60", ...extra },
+  });
+
+async function upstream(type, code, env) {
+  const base = `https://api.football-data.org/v4/competitions/${code}`;
+  const url =
+    type === "standings" ? `${base}/standings` :
+    type === "scorers" ? `${base}/scorers?limit=20` :
+    `${base}/matches?status=FINISHED,SCHEDULED,TIMED,IN_PLAY,PAUSED`;
+  const r = await fetch(url, { headers: { "X-Auth-Token": env.FOOTBALL_DATA_KEY } });
+  if (!r.ok) throw new Error("football-data " + r.status);
+  const d = await r.json();
+  if (type === "matches") {
+    // Só os jogos mais relevantes: últimos 10 terminados e próximos 10.
+    const all = d.matches || [];
+    const done = all.filter(m => m.status === "FINISHED").slice(-10);
+    const next = all.filter(m => m.status !== "FINISHED").slice(0, 10);
+    return { competition: d.competition, matches: [...done, ...next] };
+  }
+  return d;
+}
+
+async function get(type, code, env) {
+  const key = type + ":" + code;
+  const cached = await env.DADOS.get(key, "json");
+  const now = Date.now();
+  if (cached && now - cached.t < TTL[type] * 1000) return { ...cached, stale: false };
+  try {
+    const d = await upstream(type, code, env);
+    const rec = { t: now, d };
+    await env.DADOS.put(key, JSON.stringify(rec));
+    return { ...rec, stale: false };
+  } catch (e) {
+    if (cached) return { ...cached, stale: true }; // se a API falhar, usa os últimos dados guardados
+    throw e;
+  }
+}
+
+export default {
+  async fetch(req, env) {
+    const u = new URL(req.url);
+    if (!u.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
+    if (u.pathname === "/api/leagues") return json(LEAGUES);
+    const m = u.pathname.match(/^\/api\/(standings|matches|scorers)\/([A-Z0-9]+)$/);
+    if (!m || !LEAGUES[m[2]]) return json({ error: "rota invalida" }, 404);
+    if (!env.FOOTBALL_DATA_KEY) return json({ error: "chave em falta" }, 500);
+    try {
+      const r = await get(m[1], m[2], env);
+      return json({ updated: new Date(r.t).toISOString(), stale: r.stale, data: r.d });
+    } catch (e) {
+      return json({ error: "sem dados de momento" }, 502);
+    }
+  },
+};
