@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -193,6 +192,66 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
 .cr{position:relative;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;flex:none;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--c) 75%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000));border:2px solid #ffffff55;box-shadow:inset 0 -6px 14px #0006,0 8px 18px #0006;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .cr i{font:700 20px "Space Grotesk",sans-serif;font-style:normal;letter-spacing:-.02em;text-shadow:0 1px 3px #0006}.cr img{position:absolute;inset:11%;width:78%;height:78%;object-fit:contain}
 .cr.hasimg{background:radial-gradient(circle at 30% 25%,#22365a,#0b1424);border-color:#ffffff30}.cr.hasimg i{display:none}.cr.sm{width:54px;height:54px}.cr.sm i{font-size:15px}
+
+#anl{color:#e8edf5;position:fixed;inset:0;z-index:41;background:radial-gradient(1100px 600px at 80% -10%,#10305a55,transparent),#050b14;overflow-y:auto;font-family:"Space Grotesk",system-ui,sans-serif;animation:smi .3s ease}
+#anl .aw{max-width:1500px;margin:0 auto;padding:22px 3vw 60px}
+#anl .ah{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+#anl .ah h2{margin:0;font-size:clamp(26px,3vw,40px);letter-spacing:-.02em;flex:1}
+#anl .ah h2 em{color:#34d399;font-style:normal}
+#anl button{font:inherit;cursor:pointer}
+#anl .ax{background:#ffffff12;border:1px solid #ffffff22;color:#fff;border-radius:12px;padding:10px 18px;font-weight:600}
+#anl .ax:hover{background:#ffffff22}
+#anl .lgs,#anl .tbs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+#anl .lg{background:#0e1a2c;border:1px solid #ffffff18;color:#c4d0e2;border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;transition:.2s}
+#anl .lg:hover{transform:translateY(-2px);border-color:#34d39966}
+#anl .lg.on{background:linear-gradient(135deg,#0f8a54,#1fbf7a);color:#fff;border-color:transparent;box-shadow:0 6px 22px #1fbf7a44}
+#anl .tb{background:none;border:0;border-bottom:3px solid transparent;color:#8da2be;padding:10px 6px;margin-right:14px;font-weight:700;font-size:16px}
+#anl .tb.on{color:#fff;border-color:#34d399}
+#anl .lh{display:flex;align-items:center;gap:14px;margin:6px 0 16px}
+#anl .lh .em{width:54px;height:54px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden}
+#anl .lh .em img{width:40px;height:40px;object-fit:contain}
+#anl .lh b{font-size:24px}#anl .lh small{display:block;color:#8da2be;margin-top:2px}
+#anl .tw{overflow-x:auto;border:1px solid #ffffff14;border-radius:16px;background:#0a1424}
+#anl table{width:100%;border-collapse:collapse;font-size:16px}
+#anl th{color:#6f86a6;font-size:12px;letter-spacing:.08em;text-align:right;padding:12px 10px;font-weight:700;white-space:nowrap}
+#anl td{padding:10px;text-align:right;border-top:1px solid #ffffff0d;white-space:nowrap}
+#anl th:nth-child(2),#anl td:nth-child(2){text-align:left}
+#anl td:first-child{border-left:4px solid transparent;color:#8da2be;text-align:center;width:48px}
+#anl tr.z1 td:first-child{border-left-color:#34d399}#anl tr.z2 td:first-child{border-left-color:#fbbf24}#anl tr.z3 td:first-child{border-left-color:#f87171}
+#anl tbody tr{cursor:pointer;transition:background .15s}#anl tbody tr:hover{background:#ffffff0a}#anl tbody tr.sl{background:#1fbf7a22}
+#anl .tn{display:flex;align-items:center;gap:10px;font-weight:600}
+#anl .tn img{width:26px;height:26px;object-fit:contain}
+#anl td.pt{font-weight:700;color:#fff;font-size:18px}
+#anl .pos{color:#34d399}#anl .neg{color:#f87171}
+#anl .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+#anl .cd{background:#0a1424;border:1px solid #ffffff14;border-radius:16px;padding:18px}
+#anl .cd h4{margin:0 0 12px;font-size:13px;letter-spacing:.1em;color:#8da2be}
+#anl .br{display:grid;grid-template-columns:28px 130px 1fr 54px;gap:10px;align-items:center;margin:9px 0;font-size:15px}
+#anl .br img{width:24px;height:24px;object-fit:contain}
+#anl .br i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#0f8a54,#34d399);transform-origin:left;animation:abar .8s ease both}
+#anl .br span:last-child{text-align:right;font-weight:700}
+@keyframes abar{from{transform:scaleX(0)}}
+#anl .mt{display:grid;grid-template-columns:70px 1fr 74px 1fr;gap:10px;align-items:center;padding:10px 6px;border-top:1px solid #ffffff0d;font-size:15px}
+#anl .mt .d{color:#6f86a6;font-size:12px}
+#anl .mt .h{display:flex;align-items:center;gap:8px;justify-content:flex-end;text-align:right}
+#anl .mt .a{display:flex;align-items:center;gap:8px}
+#anl .mt img{width:22px;height:22px;object-fit:contain}
+#anl .mt .s{text-align:center;font-weight:700;background:#ffffff10;border-radius:8px;padding:5px 0}
+#anl .cmp{background:#0a1424;border:1px solid #34d39944;border-radius:16px;padding:18px;margin-bottom:16px}
+#anl .cmp .ct{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700;font-size:18px}
+#anl .cr2{display:grid;grid-template-columns:1fr 130px 1fr;gap:12px;align-items:center;margin:8px 0;font-size:14px}
+#anl .cr2 .l{display:flex;justify-content:flex-end}.cr2 .r{display:flex}
+#anl .cr2 i{display:block;height:10px;border-radius:5px}
+#anl .cr2 .l i{background:#34d399}#anl .cr2 .r i{background:#60a5fa}
+#anl .cr2 span.k{text-align:center;color:#8da2be;font-size:12px;letter-spacing:.06em}
+#anl .cr2 b{white-space:nowrap}
+#anl .nt{color:#6f86a6;font-size:13px;margin-top:16px;line-height:1.5}
+#anl .er{padding:40px;text-align:center;color:#c4d0e2;background:#0a1424;border:1px dashed #ffffff22;border-radius:16px;line-height:1.6}
+#anl .ld{padding:60px;text-align:center;color:#8da2be}
+.anc{margin:34px 0 10px;border:1px solid #34d39955;border-radius:22px;padding:28px 30px;background:linear-gradient(120deg,#0b3a2a,#0a1b34);display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.anc div{flex:1;min-width:260px}.anc h3{margin:0 0 6px;font-size:30px}.anc p{margin:0;color:#c4d0e2;font-size:17px;line-height:1.5}
+.anc button{font:inherit;font-weight:700;font-size:17px;background:#1fbf7a;color:#04120b;border:0;border-radius:14px;padding:14px 26px;cursor:pointer;transition:.2s}
+.anc button:hover{transform:translateY(-2px);box-shadow:0 8px 24px #1fbf7a55}
 </style>
 </head>
 <body>
@@ -206,6 +265,7 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
  </div>
  <h2>OS TEUS QUADROS <span id="cnt"></span></h2><div class="grid" id="list"></div>
  <p class="note">Os quadros ficam guardados neste browser e neste dispositivo. Não são partilhados com outras pessoas.</p>
+ <div class="anc"><div><h3>ANÁLISE POR LIGAS</h3><p>Classificações, resultados, próximos jogos, marcadores e estatísticas coletivas das principais ligas, atualizados automaticamente. Compara duas equipas lado a lado.</p></div><button id="ban">Abrir análise →</button></div>
  <div class="syh">APRENDE <span>SISTEMAS DE JOGO</span></div><p class="syp">Os sistemas táticos mais conhecidos do futebol, explicados com animações em loop: o que a equipa faz com bola e sem bola, os treinadores que os criaram e as equipas que ganharam com eles.</p><div id="sysg"></div>
 </div></div>
 <div id="app" hidden>
@@ -227,7 +287,7 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
 </div>
  </section>
 </div>
-<div id="sysm" hidden></div>
+<div id="sysm" hidden></div><div id="anl" hidden></div>
 <div id="pk" hidden><div class="pkbg"></div><div class="pkgrid"></div>
 <div class="pkh2"><div class="pkt"><small>TACTICXLAB · SELEÇÃO</small><b>Escolher equipas</b></div>
 <div class="pkm2"><button class="slot sl" data-s="A"><span class="slc" id="pcA"></span><span class="slt"><small>EQUIPA A · CASA</small><b id="pa">—</b></span></button><div class="vs">VS</div><button class="slot sl" data-s="B"><span class="slc" id="pcB"></span><span class="slt"><small>EQUIPA B · FORA</small><b id="pb">—</b></span></button></div>
@@ -707,8 +767,58 @@ function sysFrame(now){if(!SD||$("#sysm").hidden)return;const sc=SD.sc,n=sc.leng
  if(SD.ci!==A.txt||SD.ck!==i){SD.ci=A.txt;SD.ck=i;const k=A.txt,txt=tx(SD.s[SD.mode])[k];$("#syc").innerHTML=`<b>${lang==="en"?"STEP":"FASE"} ${k+1}/4</b>${esc(txt)}`;document.querySelectorAll("#sys i").forEach((el,j)=>el.classList.toggle("on",j<=k));document.querySelectorAll("#syo li").forEach((el,j)=>el.classList.toggle("on",j===k))}
  sraf=requestAnimationFrame(sysFrame)}
 load();home();setLang(lang);
+
+// ===== Análise por ligas (dados via /api do Worker) =====
+const AL=[["PPL","Liga Portugal"],["PL","Premier League"],["PD","LaLiga"],["SA","Serie A"],["BL1","Bundesliga"],["FL1","Ligue 1"],["BSA","Brasileirão"]];
+const AN={lg:"PPL",tab:"t",sel:[],c:{}};
+const aT=(p,e)=>lang==="en"?e:p;
+async function aGet(type,code){const k=type+code;if(AN.c[k]&&Date.now()-AN.c[k].t<120000)return AN.c[k].v;try{const r=await fetch(`/api/${type}/${code}`);if(!r.ok)throw 0;const v=await r.json();if(!v||!v.data)throw 0;AN.c[k]={t:Date.now(),v};return v}catch(e){return null}}
+function openAn(){AN.sel=[];$("#anl").hidden=false;document.body.style.overflow="hidden";anR()}
+function closeAn(){$("#anl").hidden=true;document.body.style.overflow=""}
+const aImg=u=>u?`<img src="${esc(u)}" alt="" onerror="this.style.visibility='hidden'">`:"<span style='width:26px'></span>";
+const f1=(v,d=2)=>(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);
+function anR(){const L=AL.find(x=>x[0]===AN.lg),tabs=[["t",aT("Classificação","Standings")],["s",aT("Estatísticas coletivas","Team stats")],["m",aT("Jogos","Matches")],["g",aT("Marcadores","Top scorers")]];
+ $("#anl").innerHTML=`<div class="aw"><div class="ah"><h2>${aT("Análise","Analysis")} <em>${aT("por ligas","by league")}</em></h2><button class="ax" id="anx">${aT("← Voltar","← Back")}</button></div>
+ <div class="lgs">${AL.map(x=>`<button class="lg${x[0]===AN.lg?" on":""}" data-l="${x[0]}">${x[1]}</button>`).join("")}</div>
+ <div class="tbs">${tabs.map(t=>`<button class="tb${t[0]===AN.tab?" on":""}" data-t="${t[0]}">${t[1]}</button>`).join("")}</div>
+ <div id="anb"><div class="ld">${aT("A carregar dados…","Loading data…")}</div></div></div>`;
+ anB()}
+async function anB(){const lg=AN.lg,tab=AN.tab,box=()=>$("#anb");
+ const err=()=>{if(box()&&AN.lg===lg&&AN.tab===tab)box().innerHTML=`<div class="er">${aT("Não foi possível carregar os dados agora.<br>Esta secção só funciona no site publicado (com o Worker e a chave configurados). Tenta de novo daqui a pouco.","Could not load data right now.<br>This section only works on the published site (with the Worker and key set up). Please try again shortly.")}</div>`};
+ const need=tab==="m"?"matches":tab==="g"?"scorers":"standings",r=await aGet(need,lg);
+ if(AN.lg!==lg||AN.tab!==tab||!box())return;if(!r)return err();
+ const d=r.data,comp=d.competition||{},when=new Date(r.updated),mins=Math.max(0,Math.round((Date.now()-when)/60000));
+ const hd=`<div class="lh"><div class="em">${comp.emblem?`<img src="${esc(comp.emblem)}" alt="" onerror="this.style.display='none'">`:""}</div><div><b>${esc(comp.name||AL.find(x=>x[0]===lg)[1])}</b><small>${d.season?aT("Época ","Season ")+esc((d.season.startDate||"").slice(0,4))+"/"+esc((d.season.endDate||"").slice(2,4))+" · "+aT("Jornada ","Matchday ")+esc(d.season.currentMatchday||"-"):""}</small></div></div>`;
+ const foot=`<p class="nt">${aT("Fonte: football-data.org · atualizado há "+mins+" min"+(r.stale?" (dados guardados, a fonte não respondeu)":"")+". Os dados podem ter algum atraso em relação ao jogo ao vivo.","Source: football-data.org · updated "+mins+" min ago"+(r.stale?" (cached data, source did not respond)":"")+". Data may lag behind live play.")}</p>`;
+ let h="";
+ if(tab==="t"||tab==="s"){const tb=((d.standings||[]).find(x=>x.type==="TOTAL")||(d.standings||[])[0]||{}).table||[];
+  if(!tb.length){box().innerHTML=hd+`<div class="er">${aT("Sem classificação disponível.","No standings available.")}</div>`+foot;return}
+  const n=tb.length,pg=t=>Math.max(1,t.playedGames),T=tb.map(t=>({...t,ppg:t.points/pg(t),gfg:t.goalsFor/pg(t),gag:t.goalsAgainst/pg(t),wr:100*t.won/pg(t)}));
+  if(tab==="t"){
+   const cmp=()=>{if(AN.sel.length<2)return`<p class="nt" style="margin:0 0 12px">${aT("Clica em duas equipas para as comparar.","Click two teams to compare them.")}</p>`;
+    const [a,b]=AN.sel.map(id=>T.find(t=>t.team.id===id)).filter(Boolean);if(!b)return"";
+    const rows=[[aT("PONTOS/JOGO","POINTS/GAME"),a.ppg,b.ppg,0],[aT("GOLOS MARCADOS/JOGO","GOALS FOR/GAME"),a.gfg,b.gfg,0],[aT("GOLOS SOFRIDOS/JOGO","GOALS AGAINST/GAME"),a.gag,b.gag,1],[aT("% VITÓRIAS","WIN %"),a.wr,b.wr,0],[aT("DIF. DE GOLOS","GOAL DIFF."),a.goalDifference,b.goalDifference,0]];
+    return`<div class="cmp"><div class="ct"><span>${esc(a.team.shortName||a.team.name)}</span><span style="color:#6f86a6;font-size:13px">VS</span><span>${esc(b.team.shortName||b.team.name)}</span></div>${rows.map(([k,x,y,inv])=>{const m=Math.max(Math.abs(x),Math.abs(y),.01),wx=Math.max(3,100*Math.abs(x)/m),wy=Math.max(3,100*Math.abs(y)/m);return`<div class="cr2"><div class="l"><b style="margin-right:8px">${f1(x,k.includes("DIF")?0:2)}</b><i style="width:${wx}%;${(inv?x<y:x>y)?"":"opacity:.45"}"></i></div><span class="k">${k}</span><div class="r"><i style="width:${wy}%;${(inv?y<x:y>x)?"":"opacity:.45"}"></i><b style="margin-left:8px">${f1(y,k.includes("DIF")?0:2)}</b></div></div>`}).join("")}</div>`};
+   h=hd+`<div id="cmp">${cmp()}</div><div class="tw"><table><thead><tr><th>#</th><th>${aT("EQUIPA","TEAM")}</th><th>${aT("J","P")}</th><th>${aT("V","W")}</th><th>${aT("E","D")}</th><th>${aT("D","L")}</th><th>${aT("GM","GF")}</th><th>${aT("GS","GA")}</th><th>${aT("DG","GD")}</th><th>PTS</th><th>${aT("PTS/J","PTS/G")}</th></tr></thead><tbody>${T.map(t=>`<tr data-id="${t.team.id}" class="${t.position<=4?"z1":t.position>n-3?"z3":t.position<=6?"z2":""}${AN.sel.includes(t.team.id)?" sl":""}"><td>${t.position}</td><td><div class="tn">${aImg(t.team.crest)}${esc(t.team.shortName||t.team.name)}</div></td><td>${t.playedGames}</td><td>${t.won}</td><td>${t.draw}</td><td>${t.lost}</td><td>${t.goalsFor}</td><td>${t.goalsAgainst}</td><td class="${t.goalDifference>0?"pos":t.goalDifference<0?"neg":""}">${t.goalDifference>0?"+":""}${t.goalDifference}</td><td class="pt">${t.points}</td><td>${f1(t.ppg)}</td></tr>`).join("")}</tbody></table></div><p class="nt">${aT("Verde: lugares de topo · Amarelo: lugares seguintes · Vermelho: zona de descida.","Green: top places · Yellow: next places · Red: relegation zone.")}</p>`+foot;
+   box().innerHTML=h;
+   $("#anb tbody").onclick=e=>{const tr=e.target.closest("tr");if(!tr)return;const id=+tr.dataset.id,i=AN.sel.indexOf(id);if(i>=0)AN.sel.splice(i,1);else{AN.sel.push(id);if(AN.sel.length>2)AN.sel.shift()}
+    $("#anb tbody").querySelectorAll("tr").forEach(r=>r.classList.toggle("sl",AN.sel.includes(+r.dataset.id)));$("#cmp").innerHTML=cmp()};
+   return}
+  const rank=(title,key,asc,dg,unit)=>{const o=T.slice().sort((x,y)=>asc?x[key]-y[key]:y[key]-x[key]).slice(0,6),mx=Math.max(...T.map(t=>Math.abs(t[key])),.01);
+   return`<div class="cd"><h4>${title}</h4>${o.map(t=>`<div class="br">${aImg(t.team.crest)}<span>${esc(t.team.shortName||t.team.name)}</span><i style="width:${Math.max(4,asc?100*Math.max(o[0][key],.01)/Math.max(t[key],.01):100*Math.abs(t[key])/mx)}%"></i><span>${f1(t[key],dg)}${unit||""}</span></div>`).join("")}</div>`};
+  const tg=tb.reduce((a,t)=>a+t.goalsFor,0),tp=tb.reduce((a,t)=>a+t.playedGames,0)/2,tdr=tb.reduce((a,t)=>a+t.draw,0)/2;
+  h=hd+`<div class="gr"><div class="cd"><h4>${aT("A LIGA EM NÚMEROS","LEAGUE AT A GLANCE")}</h4><div class="br" style="grid-template-columns:1fr 70px"><span>${aT("Jogos disputados","Matches played")}</span><span>${Math.round(tp)}</span></div><div class="br" style="grid-template-columns:1fr 70px"><span>${aT("Golos por jogo","Goals per match")}</span><span>${f1(tg/Math.max(1,tp))}</span></div><div class="br" style="grid-template-columns:1fr 70px"><span>${aT("Total de golos","Total goals")}</span><span>${tg}</span></div><div class="br" style="grid-template-columns:1fr 70px"><span>${aT("Empates","Draws")}</span><span>${f1(100*tdr/Math.max(1,tp),0)}%</span></div></div>`
+   +rank(aT("MELHOR ATAQUE (GOLOS/JOGO)","BEST ATTACK (GOALS/GAME)"),"gfg",0,2)+rank(aT("MELHOR DEFESA (SOFRIDOS/JOGO)","BEST DEFENCE (CONCEDED/GAME)"),"gag",1,2)+rank(aT("PONTOS POR JOGO","POINTS PER GAME"),"ppg",0,2)+rank(aT("% DE VITÓRIAS","WIN %"),"wr",0,0,"%")+rank(aT("DIFERENÇA DE GOLOS","GOAL DIFFERENCE"),"goalDifference",0,0)+`</div>`+foot;
+  box().innerHTML=h;return}
+ if(tab==="m"){const ms=d.matches||[],done=ms.filter(m=>m.status==="FINISHED").reverse(),nx=ms.filter(m=>m.status!=="FINISHED"),dt=m=>new Date(m.utcDate).toLocaleDateString(lang==="en"?"en-GB":"pt-PT",{day:"2-digit",month:"short"}),
+   row=(m,sc)=>`<div class="mt"><span class="d">${dt(m)}</span><span class="h">${esc(m.homeTeam.shortName||m.homeTeam.name)}${aImg(m.homeTeam.crest)}</span><span class="s">${sc?(m.score.fullTime.home??"-")+" - "+(m.score.fullTime.away??"-"):new Date(m.utcDate).toLocaleTimeString(lang==="en"?"en-GB":"pt-PT",{hour:"2-digit",minute:"2-digit"})}</span><span class="a">${aImg(m.awayTeam.crest)}${esc(m.awayTeam.shortName||m.awayTeam.name)}</span></div>`;
+  h=hd+`<div class="gr" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr))"><div class="cd"><h4>${aT("RESULTADOS RECENTES","RECENT RESULTS")}</h4>${done.map(m=>row(m,1)).join("")||`<p class="nt">${aT("Sem jogos.","No matches.")}</p>`}</div><div class="cd"><h4>${aT("PRÓXIMOS JOGOS","UPCOMING MATCHES")}</h4>${nx.map(m=>row(m,0)).join("")||`<p class="nt">${aT("Sem jogos agendados.","No scheduled matches.")}</p>`}</div></div>`+foot;box().innerHTML=h;return}
+ const sc=d.scorers||[];
+ h=hd+`<div class="tw"><table><thead><tr><th>#</th><th>${aT("JOGADOR","PLAYER")}</th><th>${aT("EQUIPA","TEAM")}</th><th>${aT("JOGOS","GAMES")}</th><th>${aT("GOLOS","GOALS")}</th><th>${aT("ASSIST.","ASSISTS")}</th><th>${aT("PEN.","PEN.")}</th><th>${aT("GOLOS/JOGO","GOALS/GAME")}</th></tr></thead><tbody>${sc.map((x,i)=>`<tr style="cursor:default"><td>${i+1}</td><td><b>${esc(x.player.name)}</b></td><td><div class="tn">${aImg(x.team.crest)}${esc(x.team.shortName||x.team.name)}</div></td><td>${x.playedMatches??"-"}</td><td class="pt">${x.goals??0}</td><td>${x.assists??"-"}</td><td>${x.penalties??0}</td><td>${x.playedMatches?f1((x.goals||0)/x.playedMatches):"-"}</td></tr>`).join("")}</tbody></table></div>`+foot;
+ box().innerHTML=h}
+$("#ban").onclick=openAn;
+$("#anl").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="anx")return closeAn();if(b.dataset.l){AN.lg=b.dataset.l;AN.sel=[];anR()}if(b.dataset.t){AN.tab=b.dataset.t;anR()}};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#anl").hidden)closeAn()});
 </script>
 </body>
 </html>
-
-</body></html>
