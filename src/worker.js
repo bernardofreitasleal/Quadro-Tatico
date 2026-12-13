@@ -57,11 +57,35 @@ async function get(type, code, env) {
   }
 }
 
+// Plantéis (com suplentes) partilhados por todos os visitantes.
+// GET: qualquer pessoa lê.  PUT: só quem tiver a palavra-passe ADMIN_KEY.
+async function squads(req, env) {
+  const cur = (await env.DADOS.get("squads", "json")) || {};
+  if (req.method === "GET") return json(cur, 200, { "cache-control": "no-cache" });
+  if (req.method !== "PUT") return json({ error: "metodo invalido" }, 405);
+  if (!env.ADMIN_KEY) return json({ error: "ADMIN_KEY em falta" }, 500);
+  if (req.headers.get("X-Admin-Key") !== env.ADMIN_KEY) return json({ error: "nao autorizado" }, 401);
+  let body;
+  try { body = await req.json(); } catch (e) { return json({ error: "json invalido" }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "formato invalido" }, 400);
+  const out = { ...cur };
+  for (const [club, v] of Object.entries(body)) {
+    if (v === null) { delete out[club]; continue; }
+    if (v && typeof v.f === "string" && Array.isArray(v.pl) && v.pl.length <= 60)
+      out[club] = { f: v.f.slice(0, 20), pl: v.pl.map(p => ({ n: String(p.n ?? "").slice(0, 3), name: String(p.name ?? "").slice(0, 60) })) };
+  }
+  const txt = JSON.stringify(out);
+  if (txt.length > 900000) return json({ error: "demasiado grande" }, 413);
+  await env.DADOS.put("squads", txt);
+  return json({ ok: true, squads: out });
+}
+
 export default {
   async fetch(req, env) {
     const u = new URL(req.url);
     if (!u.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
     if (u.pathname === "/api/leagues") return json(LEAGUES);
+    if (u.pathname === "/api/squads") return squads(req, env);
     const m = u.pathname.match(/^\/api\/(standings|matches|scorers)\/([A-Z0-9]+)$/);
     if (!m || !LEAGUES[m[2]]) return json({ error: "rota invalida" }, 404);
     if (!env.FOOTBALL_DATA_KEY) return json({ error: "chave em falta" }, 500);
