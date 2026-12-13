@@ -474,6 +474,9 @@ document.addEventListener("keydown",e=>{if($("#app").hidden||e.target.tagName===
  if(e.key==="Delete"||e.key==="Backspace"){if(isel!==null&&S.items[isel]){delItem(isel);draw();save()}else{const L=ms.size?[...ms]:(S.pl[sel]?[sel]:[]);if(L.length){L.sort((a,b)=>b-a).forEach(i=>rm(i));sel=null;ms=new Set();ui();draw();save()}}}});
 function rm(i){if(fsel===i)fsel=null;else if(fsel>i)fsel--;const mp=S.pl.map((_,k)=>k<i?k:k===i?-1:k-1);S.pl.splice(i,1);setTimeout(()=>{if(!$("#dr").hidden)rd()},0);remapItems(mp);ms=new Set();isel=null}
 // desenho
+function waveQ(x1,y1,cx,cy,x2,y2){const pt=t=>[(1-t)*(1-t)*x1+2*(1-t)*t*cx+t*t*x2,(1-t)*(1-t)*y1+2*(1-t)*t*cy+t*t*y2];let L=0,pr=[x1,y1];for(let k=1;k<=24;k++){const q=pt(k/24);L+=Math.hypot(q[0]-pr[0],q[1]-pr[1]);pr=q}
+ const n=Math.max(8,Math.round(L/.6));let s=`M${x1} ${y1}`;for(let k=1;k<=n;k++){const u=k/n,q=pt(u),dx=2*(1-u)*(cx-x1)+2*u*(x2-cx),dy=2*(1-u)*(cy-y1)+2*u*(y2-cy),m=Math.hypot(dx,dy)||1,o=.6*Math.sin(2*Math.PI*u*L/3);s+=`L${q[0]-dy/m*o} ${q[1]+dx/m*o}`}return s}
+let bgeo=null,bnd=null;
 function wave(a,b,c,d){const L=Math.hypot(c-a,d-b)||1,n=Math.max(6,Math.round(L/.6)),nx=-(d-b)/L,ny=(c-a)/L;let s=`M${a} ${b}`;
  for(let k=1;k<=n;k++){const u=k/n,o=.6*Math.sin(2*Math.PI*u*L/3);s+=`L${a+(c-a)*u+nx*o} ${b+(d-b)*u+ny*o}`}return s}
 const ph=P=>`animation-duration:${P}ms;animation-delay:-${(performance.now()%P).toFixed(0)}ms`;let gu=0;
@@ -493,15 +496,16 @@ function item(it,i){const c=it.c||"#fff",d=i<0?' style="pointer-events:none"':` 
    gh=bl?`<g opacity=".5" pointer-events="none"><g transform="translate(${gx} ${gy}) scale(${r/50})">${BL}</g></g>`:`<g opacity=".34" pointer-events="none"><circle cx="${gx}" cy="${gy}" r="${r}" fill="${f}" stroke="#fff" stroke-width=".25" stroke-dasharray=".8 .5"/>${a.n!==""?`<text x="${gx}" y="${gy+r*.37}" text-anchor="middle" font-size="${(r*.95).toFixed(2)}" font-weight="700" fill="${lum(f)>.6?"#111":"#fff"}" ${fam}>${esc(a.n)}</text>`:""}</g>`;
    if(L>r+1){x2=gx-(gx-x1)/L*r;y2=gy-(gy-y1)/L*r}}}
  else{x1=it.x1;y1=it.y1;x2=it.x2;y2=it.y2}
- const k=it.k,ar=["pass","run","drive","shot","arrow"].includes(k),w=k==="shot"?.75:k==="link"?.24:k==="line"?.45:.36,a=Math.atan2(y2-y1,x2-x1),l=k==="shot"?3.4:2.5,xe=ar?x2-.72*l*Math.cos(a):x2,ye=ar?y2-.72*l*Math.sin(a):y2,
-  dp=k==="drive"?wave(x1,y1,xe,ye):`M${x1} ${y1}L${xe} ${ye}`,hit=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="transparent" stroke-width="3" fill="none"/>`,gid="ag"+(gu++),
+ const k=it.k,ar=["pass","run","drive","shot","arrow"].includes(k),bd=typeof it.bd==="number"?it.bd:0,LL=Math.hypot(x2-x1,y2-y1)||1,bmx=(x1+x2)/2,bmy=(y1+y2)/2,cx=bmx-(y2-y1)/LL*bd,cy=bmy+(x2-x1)/LL*bd,w=k==="shot"?.75:k==="link"?.24:k==="line"?.45:.36,a=bd?Math.atan2(y2-cy,x2-cx):Math.atan2(y2-y1,x2-x1),l=k==="shot"?3.4:2.5,xe=ar?x2-.72*l*Math.cos(a):x2,ye=ar?y2-.72*l*Math.sin(a):y2,
+  dp=k==="drive"?(bd?waveQ(x1,y1,cx,cy,xe,ye):wave(x1,y1,xe,ye)):bd?`M${x1} ${y1}Q${cx} ${cy} ${xe} ${ye}`:`M${x1} ${y1}L${xe} ${ye}`,hit=bd?`<path d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}" stroke="transparent" stroke-width="3" fill="none"/>`:`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="transparent" stroke-width="3" fill="none"/>`,gid="ag"+(gu++),
   P=(sw,o,wd,ex)=>`<path d="${dp}" fill="none" stroke="${sw}" stroke-opacity="${o}" stroke-width="${wd}" stroke-linecap="round"${ex||""}/>`;let body;
  if(k==="run")body=P(c,.18,w*3.4)+P(c,1,w,` stroke-dasharray="1.5 1.1" class="mq" style="${ph(700)}"`);
  else if(k==="link")body=P(c,.9,w,` stroke-dasharray=".5 .9" class="mq" style="${ph(900)}"`);
  else{const st=k==="shot"?`url(#${gid})`:c,df=k==="shot"?`<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${c}" stop-opacity=".25"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>`:"",pp=k==="shot"?900:1700;
   body=df+P(c,.16,w*3.6)+P(c,.2,w*2)+P(st,1,w)+P(c,.5,w*2.4,` pathLength="100" class="pv" style="${ph(pp)}"`)+P("#fff",.9,w*.75,` pathLength="100" class="pv" style="${ph(pp)}"`)}
  const q=t=>`${x2-l*Math.cos(a+t)},${y2-l*Math.sin(a+t)}`,hd=ar?`<polygon class="hd2" points="${x2},${y2} ${q(-.42)} ${x2-.72*l*Math.cos(a)},${y2-.72*l*Math.sin(a)} ${q(.42)}" fill="${c}" style="${ph(1300)}"/>`:"";
- return `<g class="${cl}"${d}>${hit}${body}${hd}${gh}</g>`}
+ let bh="";if(i>=0&&i===isel&&(ar||k==="link"||k==="line")){bgeo={i,x1,y1,x2,y2};const hx=.25*x1+.5*cx+.25*x2,hy=.25*y1+.5*cy+.25*y2;bh=`<circle data-bh="${i}" cx="${hx}" cy="${hy}" r="1.9" fill="transparent" style="cursor:grab"/><circle data-bh="${i}" cx="${hx}" cy="${hy}" r="1" fill="#fff" stroke="#e2461d" stroke-width=".38" style="cursor:grab"/>`}
+ return `<g class="${cl}"${d}>${hit}${body}${hd}${gh}${bh}</g>`}
 function tok(p,i,lb){const f=p.t==="A"?S.cA:S.cB,r=p.t==="A"?(S.rA||1.5):(S.rB||1.5),ns=S.ns||1,o=lb||{x:0,y:r+.5+.9*ns},nm=(p.t==="A"?S.hA:S.hB)?"":esc((p.name||"").toUpperCase()),w=nm.length*.78+1.5;
  return `<g class="tk" data-i="${i}"><circle cx="${p.x}" cy="${p.y}" r="${r+.8}" fill="transparent"/><ellipse cx="${p.x+.2}" cy="${p.y+r*.8}" rx="${r*.9}" ry="${r*.38}" fill="#000" opacity=".22" pointer-events="none"/>${sel===i||ms.has(i)?`<circle cx="${p.x}" cy="${p.y}" r="${r+.8}" fill="none" stroke="#2bd96b" stroke-width=".35"/>`:""}<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${f}" stroke="${lum(f)>.6?"#555":"#fff"}" stroke-width=".22"/>${p.n!==""?`<text x="${p.x}" y="${p.y+r*.37}" text-anchor="middle" font-size="${(r*.95).toFixed(2)}" font-weight="700" fill="${lum(f)>.6?"#111":"#fff"}" font-family="Space Grotesk,system-ui,sans-serif" pointer-events="none">${esc(p.n)}</text>`:""}${nm?`<g transform="translate(${p.x+o.x} ${p.y+o.y}) skewX(-12) scale(${ns})" pointer-events="none"><rect x="${-w/2}" y="-.85" width="${w}" height="1.7" rx=".3" fill="#0a0a0a" fill-opacity=".92"/><text y=".42" text-anchor="middle" font-size="1.15" font-weight="700" font-style="italic" fill="#fff" font-family="Space Grotesk,system-ui,sans-serif">${nm}</text></g>`:""}</g>`}
 function draw(){const L=labels();crests();let h=S.items.map((it,i)=>it.k==="area"?item(it,i):"").join("")+S.items.map((it,i)=>it.k==="area"?"":item(it,i)).join("")+(ch?item({k:ch.k,a:ch.ps[ch.ps.length-1],x2:ch.x,y2:ch.y,c:ch.c},-1)+(ch.k==="link"&&new Set(ch.ps).size>=3?item({k:"area",ps:[...new Set(ch.ps)],c:ch.c},-1):""):"")+ink.map(o=>item(o,-1)).join("")+(tmp?item(tmp,-1):"")+S.pl.map((p,i)=>p.h?"":tok(p,i,L[i])).join("")+ghosts()+(mq?`<rect x="${Math.min(mq.x0,mq.x1)}" y="${Math.min(mq.y0,mq.y1)}" width="${Math.abs(mq.x1-mq.x0)}" height="${Math.abs(mq.y1-mq.y0)}" fill="#2bd96b" fill-opacity=".12" stroke="#2bd96b" stroke-width=".25" stroke-dasharray="1 .6" pointer-events="none"/>`:"");
@@ -523,6 +527,7 @@ svg.addEventListener("pointerdown",e=>{if(e.button===2||fly)return;const[x,y]=pt
   draw();save();return}
  if(tmp&&tool!=="move"){if(tmp.p)tmp.p.push([x,y]);else{tmp.x2=x;tmp.y2=y}fin(e);return}
  svg.setPointerCapture(e.pointerId);
+ if(e.target.dataset&&e.target.dataset.bh!==undefined&&S.items[+e.target.dataset.bh]){bnd=+e.target.dataset.bh;isel=bnd;drag="bd";return}
  if(tool==="move"){const ak=e.shiftKey||e.ctrlKey||e.metaKey;
   if(t&&t.dataset.i!==undefined){const i=+t.dataset.i;isel=null;
    if(ak){ms.has(i)?ms.delete(i):ms.add(i);sel=ms.has(i)?i:null;ui();draw();return}
@@ -536,6 +541,7 @@ svg.addEventListener("pointerdown",e=>{if(e.button===2||fly)return;const[x,y]=pt
  else if(tool==="pen"||tool==="ink")tmp={k:tool,c,p:[[x,y]],f:1,dn:[x,y]};else tmp={k:tool,c,x1:x,y1:y,x2:x,y2:y,f:1,dn:[x,y]};draw()});
 svg.addEventListener("pointermove",e=>{if(drag===null&&!tmp&&!ch)return;let[x,y]=pt(e);x=Math.max(-3,Math.min(W+3,x));y=Math.max(-3,Math.min(H+3,y));if(ch&&!tmp&&drag===null){ch.x=x;ch.y=y;draw();return}
  if(tmp){if(tmp.p)tmp.p.push([x,y]);else{tmp.x2=x;tmp.y2=y}if(tmp.f&&Math.hypot(x-tmp.dn[0],y-tmp.dn[1])>3)tmp.dr=1}
+ else if(drag==="bd"){const g=bgeo,it=S.items[bnd];if(g&&it){const L=Math.hypot(g.x2-g.x1,g.y2-g.y1)||1,nx=-(g.y2-g.y1)/L,ny=(g.x2-g.x1)/L;let v=2*((x-(g.x1+g.x2)/2)*nx+(y-(g.y1+g.y2)/2)*ny);v=Math.max(-70,Math.min(70,v));if(Math.abs(v)<1.4)v=0;if(v)it.bd=v;else delete it.bd}}
  else if(drag==="b"){rollBy(x,y);S.ball=[x,y]}
  else if(drag==="g"){let lx=-1e9,hx=1e9,ly=-1e9,hy=1e9;gd0.o.forEach(([k,ox,oy])=>{lx=Math.max(lx,-3-ox);hx=Math.min(hx,W+3-ox);ly=Math.max(ly,-3-oy);hy=Math.min(hy,H+3-oy)});const dx=Math.max(lx,Math.min(hx,x-gd0.x)),dy=Math.max(ly,Math.min(hy,y-gd0.y));gd0.o.forEach(([k,ox,oy])=>{S.pl[k].x=ox+dx;S.pl[k].y=oy+dy})}
  else if(drag==="m"){mq.x1=x;mq.y1=y;const x0=Math.min(mq.x0,x),x1=Math.max(mq.x0,x),y0=Math.min(mq.y0,y),y1=Math.max(mq.y0,y);ms=new Set(mq.base);S.pl.forEach((p,i)=>{if(!p.h&&p.x>=x0&&p.x<=x1&&p.y>=y0&&p.y<=y1)ms.add(i)});sel=ms.size===1?[...ms][0]:null}
@@ -544,7 +550,7 @@ svg.addEventListener("pointermove",e=>{if(drag===null&&!tmp&&!ch)return;let[x,y]
 function fin(e){const o=tmp;tmp=null;delete o.f;delete o.dn;delete o.dr;
  if(o.k==="ink"){ink.push(o);setTimeout(()=>{ink=ink.filter(v=>v!==o);draw()},2500)}
  else if(o.a!==undefined){const p=S.pl[o.a];if(p&&Math.hypot(o.x2-p.x,o.y2-p.y)>1.2)S.items.push(o)}
- else if(o.p?o.p.length>2:Math.hypot(o.x2-o.x1,o.y2-o.y1)>1.2)S.items.push(o);save();draw()}
+ else if(o.p?o.p.length>2:Math.hypot(o.x2-o.x1,o.y2-o.y1)>1.2)S.items.push(o);if(["pass","run","drive","shot","arrow"].includes(o.k)&&S.items[S.items.length-1]===o)isel=S.items.length-1;save();draw()}
 const up=e=>{if(tmp&&tmp.f){tmp.f=0;if(tmp.dr)fin(e)}
  if(drag!==null)save();const wd=drag;drag=null;mq=null;gd0=null;if(wd==="m")ui();draw()};
 svg.addEventListener("contextmenu",e=>{e.preventDefault();const t=e.target.closest("[data-d]");if(!t)return;const d=+t.dataset.d;if(d>=0&&S.items[d]){delItem(d);draw();save()}});
@@ -783,7 +789,7 @@ function corner(t,side){const o=t==="A"?"B":"A",d=dirOf(t),gx=d>0?W:0,inw=d>0?-1
  mv.push(...assign(att,[[X(.6),yc],[X(4.5),top?4.5:H-4.5],[X(6),Y(4)],[X(8),Y(1)],[X(6.5),Y(-4.5)],[X(11.5),Y(-1.5)],[X(14),Y(-7)],[X(18.5),Y(6)],[X(21.5),Y(-2)],[X(36),Y(-4)]]));
  if(def.length){mv.push(mvP(def[0],X(1.1),Y(.8),1));mv.push(...assign(def.slice(1),[[X(.8),Y(3.3)],[X(.8),Y(-3.3)],[X(5.5),Y(5.5)],[X(5.5),Y(1.8)],[X(5.5),Y(-1.8)],[X(5.5),Y(-5.5)],[X(10),Y(3)],[X(10),Y(-3)],[X(12.5),Y(0)],[X(17.5),Y(-7)]]))}
  mv.push(mvB(X(.5),yc));animMoves(mv,1100)}
-function mirrorItem(it){["x","x1","x2"].forEach(k=>{if(typeof it[k]==="number")it[k]=W-it[k]});if(it.p)it.p=it.p.map(q=>[W-q[0],q[1]])}
+function mirrorItem(it){if(typeof it.bd==="number")it.bd=-it.bd;["x","x1","x2"].forEach(k=>{if(typeof it[k]==="number")it[k]=W-it[k]});if(it.p)it.p=it.p.map(q=>[W-q[0],q[1]])}
 function flipSides(){const mv=S.pl.map(p=>mvP(p,W-p.x,p.y,1));if(S.ball)mv.push(mvB(W-S.ball[0],S.ball[1]));S.dir={A:-dirOf("A"),B:-dirOf("B")};animMoves(mv,950,()=>{S.items.forEach(mirrorItem)})}
 function rt(){const sc=$("#tcp").scrollTop,sec=t=>`<div class="tsec"><h3><i style="background:${S["c"+t]}"></i>${esc((S.tm[t]&&S.tm[t].club)||"Equipa "+t)}</h3><label>Formação</label><select data-tf="${t}">${Object.keys(FM).map(f=>`<option${f===FOF(t)?" selected":""}>${f}</option>`).join("")}</select><label>Pressão</label><div class="tg">${PRESS.map(p=>`<button class="t${lastP[t]===p[0]?" on":""}" data-ta="press" data-t="${t}" data-k="${p[0]}" title="${esc(p[2])}">${p[1]}</button>`).join("")}</div>${lastP[t]?`<p class="st">${esc(PRESS.find(p=>p[0]===lastP[t])[2])}</p>`:""}<label>Cantos (a equipa ataca)</label><div class="tg"><button class="t" data-ta="corner" data-t="${t}" data-s="L">Canto esquerdo</button><button class="t" data-ta="corner" data-t="${t}" data-s="R">Canto direito</button></div><label>Bloco da equipa</label><div class="tg"><button class="t" data-ta="up" data-t="${t}">▲ Subir equipa</button><button class="t" data-ta="down" data-t="${t}">▼ Descer equipa</button></div></div>`;
  $("#tcp").innerHTML=`<h3>Campo</h3><div class="tg"><button class="t" data-ta="flip">⇄ Inverter lados</button></div><p class="st">Sem equipas escolhidas, o 1.º jogador colocado de cada equipa é o guarda-redes.</p>`+sec("A")+sec("B");$("#tcp").scrollTop=sc}
