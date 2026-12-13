@@ -4,6 +4,6 @@
   "compatibility_date": "2025-09-01",
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "kv_namespaces": [
-    { "binding": "DADOS", "id": "16823b6a123d4b04a7687c305244ed20" }
+    { "binding": "DADOS" }
   ]
 }
