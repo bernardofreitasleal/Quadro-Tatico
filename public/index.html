@@ -42,6 +42,18 @@ h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);m
 svg#pitch{width:100%;height:100%;display:block;touch-action:none}
 .tk{cursor:grab}.it{pointer-events:none}svg.er .it{pointer-events:all;cursor:pointer}
 #ti{position:absolute;z-index:5;width:180px;transform:translate(-4px,-50%)}
+#hint{position:absolute;left:12px;bottom:10px;background:#0b1220e6;color:#cbd5e1;padding:6px 11px;border-radius:8px;font-size:12px;pointer-events:none}
+#dr{position:absolute;right:0;top:0;bottom:0;width:330px;max-width:92%;overflow-y:auto;background:#0f1626f2;border-left:1px solid #22304a;padding:12px;z-index:4}
+#dr h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#93a0b4;margin:14px 0 6px}#dr select{width:100%;margin:8px 0;background:#18223a;color:#e8edf5;border:1px solid #2a3a5a;border-radius:8px;padding:6px}
+.r{display:flex;gap:6px;margin-bottom:5px;align-items:center;border-radius:8px;padding:2px}.r.on{background:#14391f;outline:1px solid #2bd96b}.r .nn{width:48px}.r input:not(.nn){flex:1;min-width:0}.tabs{display:flex;gap:6px}.tabs button{flex:1;justify-content:center}
+#pk{position:fixed;inset:0;z-index:20;background:#070c16;color:#e8edf5;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.pkh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #22304a}.sl.on{border-color:#2bd96b!important;background:#14391f!important}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:210px 230px 1fr;gap:12px;padding:12px 16px}.col{overflow-y:auto;min-height:0}
+.o{display:block;width:100%;text-align:left;margin-bottom:6px;padding:12px;border-radius:12px;background:#111b30;border:1px solid #22304a;color:#e8edf5;font:inherit;font-weight:700;cursor:pointer}.o.on{background:#14391f;border-color:#2bd96b}
+#c3{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;align-content:start}.add{grid-column:1/-1;display:flex;gap:8px}.add input:not([type=color]){flex:1}
+.club{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:#111b30;border:1px solid #22304a;color:#e8edf5;font:inherit;cursor:pointer;text-align:left}.club:hover{border-color:#2bd96b}
+.club i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;flex:none;border:2px solid #fff3}
+@media(max-width:760px){.cols{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}}
 </style>
 </head>
 <body>
@@ -64,16 +76,17 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
   <header id="top">
    <button class="t" id="back">← Saves</button>
    <input id="sname" placeholder="Nome do save">
-   <button class="t" data-p="A"><i id="dA" style="width:12px;height:12px;border-radius:50%"></i>Equipa A</button><input type="color" id="cA" title="Cor da equipa A">
-   <button class="t" data-p="B"><i id="dB" style="width:12px;height:12px;border-radius:50%"></i>Equipa B</button><input type="color" id="cB" title="Cor da equipa B">
-   <button class="t" data-p="ball">⚽ Bola</button>
+   <button class="t" data-p="A"><i id="dA" style="width:12px;height:12px;border-radius:50%"></i><span id="lA">Equipa A</span></button><input type="color" id="cA" title="Cor da equipa A">
+   <button class="t" data-p="B"><i id="dB" style="width:12px;height:12px;border-radius:50%"></i><span id="lB">Equipa B</span></button><input type="color" id="cB" title="Cor da equipa B">
+   <button class="t" data-p="ball">⚽ Bola</button><button class="t" id="bpk">👥 Escolher equipas</button><button class="t" id="bdr">📋 Gestão de plantel</button>
    <input type="color" id="dc" value="#ffffff" title="Cor dos desenhos">
    <span id="sel" hidden><input id="pn" type="number" min="0" max="99" placeholder="Nº"><input id="pm" placeholder="Nome (opcional)"></span>
    <span class="sp"></span>
    <button class="t" id="undo">↶ Desfazer</button><button class="t" id="clr">Limpar desenhos</button><button class="t" id="clA">Limpar tudo</button>
    <span class="st" id="st"></span>
   </header>
-  <div id="stage"><svg id="pitch" viewBox="-4 -4 113 76"><g id="bg"></g><g id="fg"></g></svg><input id="ti" hidden maxlength="40" placeholder="Escreve e carrega Enter"></div>
+  <div id="stage"><svg id="pitch" viewBox="-4 -4 113 76"><g id="bg"></g><g id="fg"></g></svg><input id="ti" hidden maxlength="40" placeholder="Escreve e carrega Enter"><div id="hint" hidden></div><aside id="dr" hidden></aside>
+<div id="pk" hidden><div class="pkh"><b>Escolher equipas</b><button class="t sl" data-s="A">Equipa A: <span id="pa">—</span></button><button class="t sl" data-s="B">Equipa B: <span id="pb">—</span></button><span class="sp"></span><button class="t" id="pkx">Concluir</button></div><div class="cols"><div class="col" id="c1"></div><div class="col" id="c2"></div><div class="col" id="c3"></div></div></div></div>
  </section>
 </div>
 <script>
@@ -111,16 +124,17 @@ $("#list").onclick=e=>{const b=e.target.closest("button");if(!b)return;const id=
  if(b.dataset.a==="open")openSave(id);
  if(b.dataset.a==="del"){if(b.dataset.c){saves=saves.filter(s=>s.id!==id);flush();home()}else{b.dataset.c="1";b.textContent="Confirmar?";setTimeout(()=>{b.dataset.c="";b.textContent="Apagar"},3000)}}};
 $("#mk").onclick=()=>{const s={id:Date.now().toString(36),name:$("#nn").value.trim()||"Novo quadro",t:Date.now(),data:blank()};saves.push(s);$("#nn").value="";flush();openSave(s.id)};
-function openSave(id){cur=saves.find(s=>s.id===id);if(!cur)return;S=cur.data;sel=null;place=null;tool="move";tmp=null;
+function openSave(id){cur=saves.find(s=>s.id===id);if(!cur)return;S=cur.data;S.tm=S.tm||{};subSel=null;$("#dr").hidden=true;$("#pk").hidden=true;sel=null;place=null;tool="move";tmp=null;
  $("#home").hidden=true;$("#app").hidden=false;$("#sname").value=cur.name;$("#cA").value=S.cA;$("#cB").value=S.cB;ui();draw()}
 $("#back").onclick=()=>{clearTimeout(tm);flush();home()};
 $("#sname").oninput=e=>{cur.name=e.target.value||"Sem nome";save()};
 function ui(){document.querySelectorAll("#tb button").forEach(b=>b.classList.toggle("on",b.dataset.t===tool&&!place));
  document.querySelectorAll("[data-p]").forEach(b=>b.classList.toggle("on",b.dataset.p===place));
- $("#dA").style.background=S.cA;$("#dB").style.background=S.cB;svg.classList.toggle("er",tool==="erase");
+ $("#dA").style.background=S.cA;$("#dB").style.background=S.cB;$("#cA").value=S.cA;$("#cB").value=S.cB;$("#lA").textContent=(S.tm&&S.tm.A&&S.tm.A.club)||"Equipa A";$("#lB").textContent=(S.tm&&S.tm.B&&S.tm.B.club)||"Equipa B";svg.classList.toggle("er",tool==="erase");
  svg.style.cursor=place?"copy":tool==="move"||tool==="erase"?"default":"crosshair";
+ const hm=place?"Clica no campo para largar peças. Esc para sair.":["move","erase","spot","text"].includes(tool)?"":"Clica para começar, move o rato e clica outra vez para fixar no sítio exato. Esc cancela.";$("#hint").textContent=hm;$("#hint").hidden=!hm;
  const p=S.pl[sel];$("#sel").hidden=!p;if(p){$("#pn").value=p.n;$("#pm").value=p.name}}
-$("#tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;tool=b.dataset.t;place=null;ui()};
+$("#tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;tool=b.dataset.t;place=null;tmp=null;ui();draw()};
 document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{place=place===b.dataset.p?null:b.dataset.p;tool="move";ui()});
 $("#cA").oninput=e=>{S.cA=e.target.value;ui();draw();save()};$("#cB").oninput=e=>{S.cB=e.target.value;ui();draw();save()};
 $("#pn").oninput=e=>{if(S.pl[sel]){S.pl[sel].n=e.target.value;draw();save()}};$("#pm").oninput=e=>{if(S.pl[sel]){S.pl[sel].name=e.target.value;draw();save()}};
@@ -128,7 +142,7 @@ $("#undo").onclick=()=>{S.items.pop();draw();save()};
 const cf=(b,t,f)=>b.onclick=()=>{if(b.dataset.c){b.dataset.c="";b.textContent=t;f()}else{b.dataset.c="1";b.textContent="Confirmar?";setTimeout(()=>{b.dataset.c="";b.textContent=t},3000)}};
 cf($("#clr"),"Limpar desenhos",()=>{S.items=[];draw();save()});cf($("#clA"),"Limpar tudo",()=>{S.pl=[];S.ball=null;S.items=[];sel=null;ui();draw();save()});
 document.addEventListener("keydown",e=>{if($("#app").hidden||e.target.tagName==="INPUT")return;
- if(e.key==="Escape"){place=null;tool="move";ui()}if((e.key==="Delete"||e.key==="Backspace")&&S.pl[sel]){rm(sel);sel=null;ui();draw();save()}});
+ if(e.key==="Escape"){tmp=null;place=null;tool="move";ui();draw()}if((e.key==="Delete"||e.key==="Backspace")&&S.pl[sel]){rm(sel);sel=null;ui();draw();save()}});
 function rm(i){S.pl.splice(i,1);S.items=S.items.filter(t=>!(t.k==="link"&&(t.a===i||t.b===i)));S.items.forEach(t=>{if(t.k==="link"){if(t.a>i)t.a--;if(t.b>i)t.b--}})}
 // desenho
 function wave(a,b,c,d){const L=Math.hypot(c-a,d-b)||1,n=Math.max(6,Math.round(L/.6)),nx=-(d-b)/L,ny=(c-a)/L;let s=`M${a} ${b}`;
@@ -142,9 +156,9 @@ function item(it,i){const c=it.c||"#fff",d=` data-d="${i}"`,fam='font-family="Sp
  if(it.k==="link"){const a=S.pl[it.a],b=it.b!==undefined?S.pl[it.b]:{x:it.x2,y:it.y2};if(!a||!b)return"";x1=a.x;y1=a.y;x2=b.x;y2=b.y}else{x1=it.x1;y1=it.y1;x2=it.x2;y2=it.y2}
  const ar=["pass","run","drive","shot"].includes(it.k),w=it.k==="shot"?.7:it.k==="link"?.22:.35,a=Math.atan2(y2-y1,x2-x1),l=it.k==="shot"?3.2:2.3,q=t=>`${x2-l*Math.cos(a+t)},${y2-l*Math.sin(a+t)}`;
  return `<g class="it"${d}><path d="M${x1} ${y1}L${x2} ${y2}" stroke="transparent" stroke-width="3" fill="none"/><path d="${it.k==="drive"?wave(x1,y1,x2,y2):`M${x1} ${y1}L${x2} ${y2}`}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${it.k==="run"?' stroke-dasharray="1.6 1.1"':""}/>${ar?`<polygon points="${x2},${y2} ${q(-.45)} ${q(.45)}" fill="${c}"/>`:""}</g>`}
-function tok(p,i){const f=p.t==="A"?S.cA:S.cB,r=1.2,nm=esc((p.name||"").toUpperCase()),w=nm.length*.78+1.5;
- return `<g class="tk" data-i="${i}"><circle cx="${p.x}" cy="${p.y}" r="2.3" fill="transparent"/>${sel===i?`<circle cx="${p.x}" cy="${p.y}" r="${r+.8}" fill="none" stroke="#2bd96b" stroke-width=".35"/>`:""}<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${f}" stroke="#fff" stroke-width=".22"/>${p.n!==""?`<text x="${p.x}" y="${p.y+.55}" text-anchor="middle" font-size="1.4" font-weight="700" fill="#fff" font-family="Space Grotesk,system-ui,sans-serif" pointer-events="none">${esc(p.n)}</text>`:""}${nm?`<g transform="translate(${p.x} ${p.y+r+1.4}) skewX(-12)" pointer-events="none"><rect x="${-w/2}" y="-.85" width="${w}" height="1.7" rx=".3" fill="#0a0a0a" fill-opacity=".92"/><text y=".42" text-anchor="middle" font-size="1.15" font-weight="700" font-style="italic" fill="#fff" font-family="Space Grotesk,system-ui,sans-serif">${nm}</text></g>`:""}</g>`}
-function draw(){let h=S.items.map(item).join("")+ink.map(item).join("")+(tmp?item(tmp,-1):"")+S.pl.map(tok).join("");
+function tok(p,i){const f=p.t==="A"?S.cA:S.cB,r=1.5,nm=esc((p.name||"").toUpperCase()),w=nm.length*.78+1.5;
+ return `<g class="tk" data-i="${i}"><circle cx="${p.x}" cy="${p.y}" r="2.3" fill="transparent"/>${sel===i?`<circle cx="${p.x}" cy="${p.y}" r="${r+.8}" fill="none" stroke="#2bd96b" stroke-width=".35"/>`:""}<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${f}" stroke="${lum(f)>.6?"#555":"#fff"}" stroke-width=".22"/>${p.n!==""?`<text x="${p.x}" y="${p.y+.55}" text-anchor="middle" font-size="1.5" font-weight="700" fill="${lum(f)>.6?"#111":"#fff"}" font-family="Space Grotesk,system-ui,sans-serif" pointer-events="none">${esc(p.n)}</text>`:""}${nm?`<g transform="translate(${p.x} ${p.y+r+1.4}) skewX(-12)" pointer-events="none"><rect x="${-w/2}" y="-.85" width="${w}" height="1.7" rx=".3" fill="#0a0a0a" fill-opacity=".92"/><text y=".42" text-anchor="middle" font-size="1.15" font-weight="700" font-style="italic" fill="#fff" font-family="Space Grotesk,system-ui,sans-serif">${nm}</text></g>`:""}</g>`}
+function draw(){let h=S.items.map(item).join("")+ink.map(item).join("")+(tmp?item(tmp,-1):"")+S.pl.map((p,i)=>p.h?"":tok(p,i)).join("")+ghosts();
  if(S.ball){const[x,y]=S.ball;h+=`<g class="tk" data-b="1"><circle cx="${x}" cy="${y}" r="2.2" fill="transparent"/><circle cx="${x}" cy="${y}" r="1.1" fill="#fff" stroke="#111" stroke-width=".22"/><circle cx="${x}" cy="${y}" r=".45" fill="#111"/></g>`}
  $("#fg").innerHTML=h}
 function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return[q.x,q.y]}
@@ -156,17 +170,67 @@ svg.addEventListener("pointerdown",e=>{const[x,y]=pt(e),t=e.target.closest("[dat
  if(tool==="erase"){if(!t)return;if(t.dataset.i!==undefined){rm(+t.dataset.i);sel=null;ui()}else if(t.dataset.b)S.ball=null;else S.items.splice(+t.dataset.d,1);draw();save();return}
  if(tool==="text"){e.preventDefault();openText(e,x,y);return}
  if(tool==="spot"){S.items.push({k:"spot",x,y});draw();save();return}
+ if(tmp&&tool!=="move"){if(tmp.p)tmp.p.push([x,y]);else{tmp.x2=x;tmp.y2=y}fin(e);return}
  svg.setPointerCapture(e.pointerId);
- if(tool==="move"){if(t&&t.dataset.i!==undefined)sel=drag=+t.dataset.i;else if(t&&t.dataset.b)drag="b";else sel=null;ui();draw();return}
- if(tool==="link"){if(t&&t.dataset.i!==undefined)tmp={k:"link",a:+t.dataset.i,c,x2:x,y2:y}}
- else if(tool==="pen"||tool==="ink")tmp={k:tool,c,p:[[x,y]]};else tmp={k:tool,c,x1:x,y1:y,x2:x,y2:y};draw()});
+ if(tool==="move"){if(t&&t.dataset.i!==undefined){sel=drag=+t.dataset.i;pickTok(sel)}else if(t&&t.dataset.b)drag="b";else sel=null;ui();draw();return}
+ if(tool==="link"){if(t&&t.dataset.i!==undefined)tmp={k:"link",a:+t.dataset.i,c,x2:x,y2:y,f:1,dn:[x,y]}}
+ else if(tool==="pen"||tool==="ink")tmp={k:tool,c,p:[[x,y]],f:1,dn:[x,y]};else tmp={k:tool,c,x1:x,y1:y,x2:x,y2:y,f:1,dn:[x,y]};draw()});
 svg.addEventListener("pointermove",e=>{if(drag===null&&!tmp)return;let[x,y]=pt(e);x=Math.max(-3,Math.min(W+3,x));y=Math.max(-3,Math.min(H+3,y));
- if(tmp){if(tmp.p)tmp.p.push([x,y]);else{tmp.x2=x;tmp.y2=y}}else if(drag==="b")S.ball=[x,y];else{S.pl[drag].x=x;S.pl[drag].y=y}draw()});
-const up=e=>{if(tmp){const o=tmp;if(o.k==="link"){const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&el.closest("[data-i]");if(g&&+g.dataset.i!==o.a)S.items.push({k:"link",a:o.a,b:+g.dataset.i,c:o.c})}
+ if(tmp){if(tmp.p)tmp.p.push([x,y]);else{tmp.x2=x;tmp.y2=y}if(tmp.f&&Math.hypot(x-tmp.dn[0],y-tmp.dn[1])>3)tmp.dr=1}else if(drag==="b")S.ball=[x,y];else{S.pl[drag].x=x;S.pl[drag].y=y}draw()});
+function fin(e){const o=tmp;tmp=null;delete o.f;delete o.dn;delete o.dr;if(o.k==="link"){const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&el.closest("[data-i]");if(g&&+g.dataset.i!==o.a)S.items.push({k:"link",a:o.a,b:+g.dataset.i,c:o.c})}
  else if(o.k==="ink"){ink.push(o);setTimeout(()=>{ink=ink.filter(v=>v!==o);draw()},2500)}
- else if(o.p?o.p.length>2:Math.hypot(o.x2-o.x1,o.y2-o.y1)>1.2)S.items.push(o);tmp=null;save()}
+ else if(o.p?o.p.length>2:Math.hypot(o.x2-o.x1,o.y2-o.y1)>1.2)S.items.push(o);save();draw()}
+const up=e=>{if(tmp&&tmp.f){tmp.f=0;if(tmp.dr)fin(e)}
  if(drag!==null)save();drag=null;draw()};
 svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+const LG=[["🇵🇹","Portugal","Liga Portugal","Benfica e30613|Sporting CP 00985f|FC Porto 003f87|SC Braga e2001a|Vitória SC f2f2f2|Rio Ave 008a3e|FC Famalicão 0a3b8f|Gil Vicente d6001c|Moreirense 007a3d|Estoril Praia ffd400|Casa Pia 111111|Arouca f5d000|Nacional 111111|Santa Clara d71920|Alverca e11b22|Estrela da Amadora 00843d|AVS 003b7a|Tondela 00a650"],
+["🇪🇸","Espanha","LaLiga","Real Madrid f2f2f2|FC Barcelona a50044|Atlético de Madrid cb3524|Athletic Club ee2523|Real Sociedad 0067b1|Villarreal ffe114|Real Betis 0bb363|Sevilla f2f2f2|Valencia f2f2f2|Celta de Vigo 8ac3ee|Osasuna d91a21|Getafe 005999|Rayo Vallecano f2f2f2|Girona e1121b|Mallorca e20613|Alavés 0761af|Espanyol 007fc8|Elche f2f2f2|Levante b4001e|Real Oviedo 0050a5"],
+["🇬🇧","Inglaterra","Premier League","Arsenal ef0107|Aston Villa 670e36|Bournemouth da291c|Brentford e30613|Brighton 0057b8|Burnley 6c1d45|Chelsea 034694|Crystal Palace 1b458f|Everton 003399|Fulham f2f2f2|Leeds United f2f2f2|Liverpool c8102e|Manchester City 6cabdd|Manchester United da291c|Newcastle 222222|Nottingham Forest dd0000|Sunderland eb172b|Tottenham f2f2f2|West Ham 7a263a|Wolves fdb913"],
+["🇮🇹","Itália","Serie A","Atalanta 1e71b8|Bologna a21c26|Cagliari 9e1b32|Como 0a4ea3|Cremonese b5b5b5|Fiorentina 5b2a86|Genoa a50f2d|Hellas Verona 0b3d91|Inter 1b3a8a|Juventus f2f2f2|Lazio 87d8f7|Lecce f2c200|AC Milan fb090b|Napoli 12a0d7|Parma ffd100|Pisa 1a1a1a|Roma 8e1f2f|Sassuolo 00a651|Torino 8a1538|Udinese f2f2f2"],
+["🇩🇪","Alemanha","Bundesliga","Bayern München dc052d|Borussia Dortmund fde100|Bayer Leverkusen e32221|RB Leipzig dd0741|Eintracht Frankfurt 1a1a1a|VfB Stuttgart e32219|SC Freiburg d4141a|VfL Wolfsburg 65b32e|Gladbach f2f2f2|Mainz 05 c3141e|Hoffenheim 1961b5|FC Augsburg ba3733|Union Berlin eb1923|Werder Bremen 1d9053|Heidenheim d6001c|St. Pauli 5c3a21|1. FC Köln f2f2f2|Hamburger SV 0a3a82"],
+["🇫🇷","França","Ligue 1","Paris Saint-Germain 004170|Marseille 2faee0|Lyon 1c3f94|Monaco e32219|Lille e01e13|Nice 1a1a1a|Rennes e13327|Lens f2c200|Strasbourg 009de0|Nantes ffd800|Toulouse 5b2d90|Brest e30613|Auxerre 0b60b0|Angers 1a1a1a|Le Havre 6fb4e8|Lorient f58220|Metz 7a1432|Paris FC 0b4a99"],
+["🇧🇷","Brasil","Brasileirão Série A","Flamengo c8102e|Palmeiras 006437|Corinthians f2f2f2|São Paulo f2f2f2|Santos f2f2f2|Fluminense 7b1e3a|Botafogo 1a1a1a|Vasco da Gama 1a1a1a|Grêmio 0d80bf|Internacional e5050f|Atlético Mineiro 1a1a1a|Cruzeiro 0033a0|Bahia 0b4ea2|Fortaleza 003a8f|Bragantino f2f2f2|Ceará 1a1a1a|Sport Recife d4141a|Juventude 0a8a3a|Vitória d4141a|Mirassol f2c200"],
+["🇹🇷","Turquia","Süper Lig","Galatasaray d71920|Fenerbahçe 1b2a6b|Beşiktaş 1a1a1a|Trabzonspor 7b1534|Başakşehir f58220|Samsunspor e30613|Göztepe f2c200|Konyaspor 00a651|Kasımpaşa 1d4fa3|Alanyaspor f47b20|Antalyaspor e30613|Çaykur Rizespor 1b8a3a|Gaziantep FK d4141a|Kayserispor f2c200|Eyüpspor 7a2b8f|Gençlerbirliği d4141a|Fatih Karagümrük d4141a|Kocaelispor 00a651"]];
+const FM={"4-3-3":[[.04,.5],[.22,.14],[.2,.38],[.2,.62],[.22,.86],[.4,.3],[.36,.5],[.4,.7],[.62,.18],[.66,.5],[.62,.82]],"4-2-3-1":[[.04,.5],[.22,.14],[.2,.38],[.2,.62],[.22,.86],[.36,.36],[.36,.64],[.52,.2],[.5,.5],[.52,.8],[.68,.5]],"4-4-2":[[.04,.5],[.22,.14],[.2,.38],[.2,.62],[.22,.86],[.4,.14],[.38,.38],[.38,.62],[.4,.86],[.62,.38],[.62,.62]],"4-4-2 losango":[[.04,.5],[.22,.14],[.2,.38],[.2,.62],[.22,.86],[.34,.5],[.44,.28],[.44,.72],[.54,.5],[.66,.4],[.66,.6]],"3-5-2":[[.04,.5],[.2,.26],[.18,.5],[.2,.74],[.4,.08],[.36,.32],[.34,.5],[.36,.68],[.4,.92],[.62,.38],[.62,.62]],"3-4-3":[[.04,.5],[.2,.26],[.18,.5],[.2,.74],[.4,.12],[.38,.38],[.38,.62],[.4,.88],[.62,.2],[.66,.5],[.62,.8]],"5-3-2":[[.04,.5],[.26,.08],[.2,.3],[.18,.5],[.2,.7],[.26,.92],[.4,.3],[.38,.5],[.4,.7],[.62,.38],[.62,.62]]};
+let pc=0,ps="A",dt="A",subSel=null,an=null;
+function lum(h){const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))/255}
+const ini=n=>{const w=n.split(" ");return(w.length>1?w.map(a=>a[0]).join(""):n.slice(0,3)).slice(0,3).toUpperCase()};
+function G(){try{return JSON.parse(localStorage.getItem("qt:squads")||"{}")}catch(e){return{}}}
+function gs(t){const T=S.tm[t];try{const g=G();g[T.club]={f:T.f,pl:T.pl};localStorage.setItem("qt:squads",JSON.stringify(g))}catch(e){}}
+function cl(i){let c=[];try{c=JSON.parse(localStorage.getItem("qt:custom")||"{}")[i]||[]}catch(e){}return LG[i][3].split("|").map(x=>({name:x.slice(0,-7),c:"#"+x.slice(-6)})).concat(c)}
+function build(t){const T=S.tm[t];S.pl=S.pl.filter(p=>p.t!==t);S.items=S.items.filter(i=>i.k!=="link");sel=null;FM[T.f].forEach((q,i)=>S.pl.push({t,s:i,x:t==="A"?q[0]*W:W-q[0]*W,y:q[1]*H,n:T.pl[i].n,name:T.pl[i].name}))}
+function setTeam(t,c){const g=G()[c.name];S.tm[t]={club:c.name,f:g?g.f:"4-3-3",pl:g?JSON.parse(JSON.stringify(g.pl)):Array.from({length:11},(_,i)=>({n:String(i+1),name:""}))};S["c"+t]=c.c;build(t);subSel=null;ui();draw();save();if(!$("#dr").hidden)rd()}
+function rp(){$("#c1").innerHTML=LG.map((l,i)=>`<button class="o${i===pc?" on":""}" data-c="${i}">${l[0]} ${l[1]}</button>`).join("");
+ $("#c2").innerHTML=`<button class="o on">${LG[pc][2]}</button>`;
+ $("#c3").innerHTML=`<div class="add"><input id="an" placeholder="Outro clube (nome)"><input type="color" id="ac" value="#2563eb"><button class="t" id="aa">＋ Adicionar</button></div>`+cl(pc).map((x,i)=>`<button class="club" data-k="${i}"><i style="background:${x.c};color:${lum(x.c)>.6?"#111":"#fff"}">${esc(ini(x.name))}</i><span>${esc(x.name)}</span></button>`).join("");
+ const nm=t=>(S.tm[t]&&S.tm[t].club)||"—";$("#pa").textContent=nm("A");$("#pb").textContent=nm("B");document.querySelectorAll("[data-s]").forEach(b=>b.classList.toggle("on",b.dataset.s===ps))}
+$("#pk").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.c!==undefined)pc=+b.dataset.c;else if(b.dataset.s)ps=b.dataset.s;
+ else if(b.dataset.k!==undefined){setTeam(ps,cl(pc)[+b.dataset.k]);ps=ps==="A"?"B":"A"}
+ else if(b.id==="aa"){const n=$("#an").value.trim();if(n){try{const o=JSON.parse(localStorage.getItem("qt:custom")||"{}");(o[pc]=o[pc]||[]).push({name:n,c:$("#ac").value});localStorage.setItem("qt:custom",JSON.stringify(o))}catch(x){}}}
+ else if(b.id==="pkx"){$("#pk").hidden=true;ui();draw();return}
+ rp()};
+$("#bpk").onclick=()=>{$("#pk").hidden=false;rp()};
+$("#bdr").onclick=()=>{const d=$("#dr");d.hidden=!d.hidden;if(!d.hidden)rd()};
+// substituições com animação
+function ghosts(){if(!an)return"";const u=Math.min((performance.now()-an.t0)/an.D,1),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,g=(q,fy,ty,o)=>`<g opacity="${o}" pointer-events="none">${tok({...q,x:an.x,y:fy+(ty-fy)*e},-1)}</g>`;
+ return g(an.o,an.y,an.ey,1-e)+g(an.n,an.ey,an.y,e)}
+function sub(t,s,b){if(an)return;const T=S.tm[t],p=S.pl.find(q=>q.t===t&&q.s===s);if(!p||!T.pl[11+b])return;
+ const o={t,n:p.n,name:p.name},nw=T.pl[11+b];[T.pl[s],T.pl[11+b]]=[T.pl[11+b],T.pl[s]];
+ an={t0:performance.now(),D:1200,x:p.x,y:p.y,ey:p.y<H/2?-2.5:H+2.5,o,n:{t,n:nw.n,name:nw.name}};p.n=nw.n;p.name=nw.name;p.h=1;rd();
+ const f=()=>{draw();if(performance.now()-an.t0<an.D)requestAnimationFrame(f);else{an=null;p.h=0;draw();save()}};f()}
+function pickTok(i){const p=S.pl[i];if(!$("#dr").hidden&&p&&p.s!==undefined){subSel={t:p.t,s:p.s};dt=p.t;rd()}}
+function rd(){const T=S.tm[dt],tb=["A","B"].map(t=>`<button class="t${t===dt?" on":""}" data-a="tab" data-t="${t}"><i style="width:12px;height:12px;border-radius:50%;background:${S["c"+t]}"></i>${esc((S.tm[t]&&S.tm[t].club)||"Equipa "+t)}</button>`).join("");
+ if(!T){$("#dr").innerHTML=`<div class="tabs">${tb}</div><p class="st">Escolhe primeiro as equipas em “Escolher equipas”.</p>`;return}
+ const row=(q,i)=>`<div class="r${subSel&&subSel.t===dt&&subSel.s===i?" on":""}"><button class="t" data-a="${i<11?"pick":"in"}" data-i="${i}" title="Substituir">⇄</button><input class="nn" data-f="n" data-i="${i}" value="${esc(q.n)}"><input data-f="name" data-i="${i}" value="${esc(q.name)}" placeholder="Nome do jogador">${i>=11?`<button class="t" data-a="del" data-i="${i}">✕</button>`:""}</div>`;
+ $("#dr").innerHTML=`<div class="tabs">${tb}</div><select id="fm">${Object.keys(FM).map(f=>`<option${f===T.f?" selected":""}>${f}</option>`).join("")}</select><p class="st">${subSel&&subSel.t===dt?"Agora carrega em ⇄ de um suplente.":"Carrega em ⇄ de um titular (ou no jogador no campo) e depois em ⇄ de um suplente."}</p><h3>Onze inicial</h3>${T.pl.slice(0,11).map((q,i)=>row(q,i)).join("")}<h3>Banco e plantel</h3>${T.pl.slice(11).map((q,i)=>row(q,i+11)).join("")}<button class="t" data-a="add">＋ Adicionar jogador</button>`}
+$("#dr").onclick=e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a,i=+b.dataset.i,T=S.tm[dt];
+ if(a==="tab")dt=b.dataset.t;else if(a==="pick")subSel=subSel&&subSel.t===dt&&subSel.s===i?null:{t:dt,s:i};
+ else if(a==="in"){if(subSel&&subSel.t===dt){const s=subSel.s;subSel=null;sub(dt,s,i-11);return}}
+ else if(a==="add"){T.pl.push({n:"",name:""});gs(dt);save()}else if(a==="del"){T.pl.splice(i,1);gs(dt);save()}
+ rd()};
+$("#dr").onchange=e=>{if(e.target.id==="fm"){S.tm[dt].f=e.target.value;build(dt);gs(dt);ui();draw();save()}};
+$("#dr").oninput=e=>{const f=e.target.dataset.f;if(!f)return;const i=+e.target.dataset.i;S.tm[dt].pl[i][f]=e.target.value;if(i<11){const p=S.pl.find(q=>q.t===dt&&q.s===i);if(p)p[f]=e.target.value;draw()}gs(dt);save()};
 load();home();
 </script>
 </body>
