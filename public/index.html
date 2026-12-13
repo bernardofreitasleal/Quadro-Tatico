@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -122,9 +121,81 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
 #nmp{position:absolute;left:12px;top:12px;z-index:6;width:250px;background:#0b1424f2;border:1px solid #1b2c46;border-radius:14px;padding:12px}
 #nmp h3{margin:0 0 8px;font:700 10px "JetBrains Mono",monospace;letter-spacing:.12em;color:#7f93ad;text-transform:uppercase}
 #nmp label{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;margin:8px 0;font-size:13px}#nmp input{padding:0;accent-color:#10b981}#nmp .tg{flex-direction:column}
+@keyframes flw{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}.fl{animation:flw 2.6s ease-in-out infinite}
+/* home maior */
+#home .wrap{max-width:1680px;padding:30px 3.2vw 90px}
+.brand b{font-size:30px}.brand small{font-size:12px}.brand i{width:50px;height:50px}.sd{font-size:12px}.ws{font-size:13px}.lang button{font-size:14px;padding:8px 13px}
+.hero{padding:44px 48px;border-radius:26px}.hero h1{font-size:68px;line-height:1.02;margin:20px 0 16px}.hero p{font-size:21px;max-width:900px;line-height:1.5}.tag{font-size:13px;padding:7px 14px}
+.two{gap:22px}#home .card{padding:30px;border-radius:24px;gap:14px}#home .card h3{font-size:34px}#home .card p{font-size:18px;line-height:1.5}
+.pill{font-size:12px!important;padding:6px 12px}#home label{font-size:13px}.chips span{font-size:13px;padding:7px 12px}
+#home input{font-size:18px;padding:14px 16px}.btn{font-size:18px;padding:14px 22px}.ghost{font-size:15px}
+#home h2{font-size:15px;margin:10px 0 16px}#home .grid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}#home .grid .card b{font-size:21px}#home .grid .card small{font-size:14px}
+.note{font-size:14px}
+@media(max-width:700px){.hero h1{font-size:38px}.hero{padding:26px 22px}#home .card h3{font-size:26px}}
+/* sistemas */
+.syh{margin:46px 0 6px;font:700 15px "JetBrains Mono",monospace;letter-spacing:.12em;color:#7f93ad}.syh span{color:#34d399}
+.syp{color:#9fb0c6;font-size:18px;margin:0 0 20px;max-width:1000px;line-height:1.5}
+#sysg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.sc2{display:flex;flex-direction:column;gap:10px;text-align:left;background:linear-gradient(160deg,#0d1a2a,#0a1220);border:1px solid #1b2c46;color:#e8edf5;border-radius:22px;padding:16px;cursor:pointer;font:inherit;transition:transform .25s,border-color .25s,box-shadow .25s}
+.sc2:hover{transform:translateY(-6px);border-color:#34d399;box-shadow:0 18px 40px #0007,0 0 0 1px #34d39966}
+.sc2 svg{width:100%;height:auto;border-radius:14px;display:block}.sc2 b{font-size:34px;letter-spacing:-.02em}.sc2 small{color:#9fb0c6;font-size:15px}.sc2 em{font-style:normal;color:#34d399;font:700 13px "JetBrains Mono",monospace;letter-spacing:.08em}
+#sysm{color:#e8edf5;position:fixed;inset:0;z-index:40;background:#02060cd9;backdrop-filter:blur(8px);overflow-y:auto;padding:3vh 2.5vw;animation:smi .3s ease}
+@keyframes smi{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+.sysbox{max-width:1500px;margin:0 auto;background:linear-gradient(160deg,#0b1628,#070d18);border:1px solid #1e3a55;border-radius:26px;padding:26px;box-shadow:0 30px 90px #000a}
+.sysh{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.sysh h3{margin:0;font-size:44px;letter-spacing:-.02em}.sysh small{color:#9fb0c6;font-size:17px;flex:1;min-width:200px}
+.systabs{display:flex;gap:6px;background:#0a1424;border:1px solid #1b2c46;border-radius:14px;padding:5px}.systabs button{background:none;border:0;color:#9fb0c6;font:700 15px "JetBrains Mono",monospace;letter-spacing:.08em;padding:11px 20px;border-radius:10px;cursor:pointer}.systabs button.on{background:#10b981;color:#04210f}
+.sysx{background:#111b30;border:1px solid #22304a;color:#e8edf5;border-radius:12px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.sysg2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}@media(max-width:1000px){.sysg2{grid-template-columns:1fr}}
+.sysp svg{width:100%;height:auto;display:block;border-radius:18px;border:1px solid #1e3a55}
+.cap{margin-top:12px;background:#0a1424;border:1px solid #1b2c46;border-radius:14px;padding:14px 18px;font-size:19px;line-height:1.45;min-height:84px}.cap b{color:#34d399;font:700 13px "JetBrains Mono",monospace;letter-spacing:.1em;display:block;margin-bottom:4px}
+.stp{display:flex;gap:8px;margin-top:10px}.stp i{flex:1;height:7px;border-radius:9px;background:#16263d;overflow:hidden;position:relative;font-style:normal}.stp i.on{background:#34d399}
+.sysi h4{margin:0 0 8px;font:700 13px "JetBrains Mono",monospace;letter-spacing:.12em;color:#7f93ad}.sysi p{font-size:18px;line-height:1.55;margin:0 0 18px;color:#cbd5e1}
+.sysi ol{margin:0 0 20px;padding-left:22px;font-size:17px;line-height:1.5;color:#cbd5e1}.sysi ol li{margin-bottom:8px;padding:2px 6px;border-radius:8px;transition:background .3s}.sysi ol li.on{background:#0f2e26;color:#fff}
+.coach{background:#0c1628;border:1px solid #1b2c46;border-radius:16px;padding:14px 16px;margin-bottom:12px}.coach b{font-size:19px;display:block}.coach em{font-style:normal;color:#34d399;font:700 12px "JetBrains Mono",monospace;letter-spacing:.06em}.coach span{display:block;margin-top:6px;font-size:16px;line-height:1.5;color:#b7c4d8}
+/* picker */
+#pk{background:#050a14;overflow:hidden}
+.pkbg{position:absolute;inset:-25%;background:radial-gradient(circle at 18% 22%,var(--g1,#10b98144),transparent 38%),radial-gradient(circle at 82% 68%,#2563eb44,transparent 42%),radial-gradient(circle at 60% 15%,#a855f733,transparent 35%);animation:pkd 22s ease-in-out infinite alternate;filter:blur(24px)}
+@keyframes pkd{from{transform:translate(-3%,-2%) scale(1)}to{transform:translate(4%,3%) scale(1.12)}}
+.pkgrid{position:absolute;inset:0;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(circle at 50% 25%,#000,transparent 78%);mask-image:radial-gradient(circle at 50% 25%,#000,transparent 78%)}
+.pkh2{position:relative;z-index:2;display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:16px 28px;border-bottom:1px solid #ffffff14;background:#060c18cc;backdrop-filter:blur(10px)}
+.pkt small{display:block;font:700 11px "JetBrains Mono",monospace;letter-spacing:.16em;color:#34d399}.pkt b{font-size:30px;letter-spacing:-.02em}
+.pkm2{display:flex;align-items:center;gap:14px;margin:0 auto}
+.slot{display:flex;align-items:center;gap:14px;padding:10px 20px 10px 12px;min-width:310px;border-radius:20px;background:linear-gradient(160deg,#0f1b30,#0a1322);border:1px solid #22304a;color:#e8edf5;cursor:pointer;text-align:left;transition:all .3s;font:inherit}
+.slot.on{border-color:var(--c,#34d399);box-shadow:0 0 0 1px var(--c,#34d399),0 12px 44px -8px var(--c,#34d399);transform:translateY(-2px)}
+.slt small{display:block;font:700 10px "JetBrains Mono",monospace;letter-spacing:.14em;color:#7f93ad}.slt b{display:block;font-size:22px;line-height:1.15}
+.slc{width:58px;height:58px;flex:none;display:grid;place-items:center}
+.slc .ph2{width:54px;height:54px;border-radius:50%;border:2px dashed #3a4d6d;display:grid;place-items:center;color:#5d718e;font-size:22px;animation:slp 2s ease-in-out infinite}
+@keyframes slp{50%{opacity:.45;transform:scale(.92)}}
+.vs{font:700 20px "JetBrains Mono",monospace;color:#7f93ad;width:46px;height:46px;border-radius:50%;border:1px solid #22304a;display:grid;place-items:center;background:#0a1322;animation:vsp 2.4s ease-in-out infinite}
+@keyframes vsp{50%{box-shadow:0 0 0 8px #34d39915;color:#34d399}}
+#pk .t{font-size:15px;padding:10px 16px}#pkg input{width:58px;text-align:center;font-size:18px;font-weight:700}
+.cols2{position:relative;z-index:1;flex:1;min-height:0;display:grid;grid-template-columns:340px 1fr;gap:22px;padding:20px 28px}.cols2 .col{overflow-y:auto;min-height:0}#c23{display:flex;flex-direction:column}#c3{flex:1;min-height:0;overflow-y:auto;padding:4px 6px 30px 2px}
+.ctry{display:flex;align-items:center;gap:14px;width:100%;padding:13px 16px;margin-bottom:10px;border-radius:18px;background:linear-gradient(120deg,#0e1a2e,#0a1322);border:1px solid #1e2d47;color:#e8edf5;cursor:pointer;text-align:left;font:inherit;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;animation:pkin .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.ctry:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--a);opacity:.35;transition:.3s}
+.ctry:hover{transform:translateX(6px);border-color:var(--a)}.ctry.on{border-color:var(--a);background:linear-gradient(120deg,color-mix(in srgb,var(--a) 24%,#0e1a2e),#0a1322);box-shadow:0 10px 36px -10px var(--a)}.ctry.on:before{opacity:1;width:6px}
+.flag{font-size:34px;line-height:1}.ct b{display:block;font-size:19px}.ct small{color:#8da2be;font-size:13px}.lgl{margin-left:auto;width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 6px #0008)}.lgl.ph{display:grid;place-items:center;border-radius:10px;background:#16263d;color:#8da2be;font:700 11px "JetBrains Mono",monospace}
+@keyframes pkin{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.ban{display:flex;align-items:center;gap:22px;padding:18px 24px;border-radius:24px;background:linear-gradient(120deg,color-mix(in srgb,var(--a) 30%,#0e1a2e),#0a1322 62%);border:1px solid color-mix(in srgb,var(--a) 50%,#1e2d47);margin-bottom:18px;animation:pkin .5s both;position:relative;overflow:hidden}
+.ban:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,var(--a),transparent 65%);opacity:.22}
+.bl{width:92px;height:92px;border-radius:24px;background:#ffffff10;border:1px solid #ffffff1c;display:grid;place-items:center;font-size:48px;flex:none}.bl img{width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 4px 10px #000a)}
+.bt small{font:700 12px "JetBrains Mono",monospace;letter-spacing:.14em;color:#9fb0c6}.bt h2{margin:4px 0 0!important;font:700 40px/1.05 "Space Grotesk",sans-serif!important;letter-spacing:-.02em!important;color:#fff!important}
+#pks{margin-left:auto;width:min(320px,34%);background:#0a1322cc!important;border:1px solid #2a3a5a!important;color:#e8edf5!important;border-radius:14px!important;padding:13px 16px!important;font-size:16px!important;position:relative;z-index:1}
+#c3 .add{display:flex;gap:8px;margin-bottom:16px}#c3 .add input:not([type=color]){flex:1;background:#0a1322;border:1px solid #22304a;color:#e8edf5;border-radius:12px;padding:11px 14px}
+#c3g{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px}
+.club2{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 12px 16px;border-radius:22px;background:linear-gradient(170deg,#101d33,#0a1322);border:1px solid #1e2d47;color:#e8edf5;cursor:pointer;font:inherit;overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s;animation:pkin .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.club2:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c);opacity:.8}
+.club2:hover{transform:translateY(-8px);border-color:var(--c);box-shadow:0 20px 44px -12px var(--c)}.club2:hover .cr{transform:scale(1.12) rotate(-4deg)}
+.club2 b{font-size:16px;text-align:center;line-height:1.2;min-height:38px;display:flex;align-items:center}
+.club2 .shine{position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#ffffff18 50%,transparent 60%);transform:translateX(-120%);transition:transform .7s}.club2:hover .shine{transform:translateX(120%)}
+.club2.sa,.club2.sb{border-color:var(--c);box-shadow:0 0 0 2px var(--c),0 16px 40px -10px var(--c)}
+.club2 em{position:absolute;right:10px;top:12px;font:700 10px "JetBrains Mono",monospace;letter-spacing:.1em;background:var(--c);color:#fff;border-radius:99px;padding:3px 8px;font-style:normal;text-shadow:0 1px 2px #0008}
+.cr{position:relative;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;flex:none;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--c) 75%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000));border:2px solid #ffffff55;box-shadow:inset 0 -6px 14px #0006,0 8px 18px #0006;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cr i{font:700 20px "Space Grotesk",sans-serif;font-style:normal;letter-spacing:-.02em;text-shadow:0 1px 3px #0006}.cr img{position:absolute;inset:11%;width:78%;height:78%;object-fit:contain}
+.cr.hasimg{background:radial-gradient(circle at 30% 25%,#22365a,#0b1424);border-color:#ffffff30}.cr.hasimg i{display:none}.cr.sm{width:54px;height:54px}.cr.sm i{font-size:15px}
 </style>
 </head>
 <body>
+<svg id="gdefs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <div id="home"><div class="wrap">
  <div class="hd"><div class="brand"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4" fill="#e8edf5" stroke="none"/><path d="M12 4v5M12 15v5M4 12h5M15 12h5"/></svg></i><div><b>Tacticx<em>Lab</em> <span class="sd">STUDIO 2.0</span></b><small>MATCH INTELLIGENCE &amp; TACTICAL BOARD</small></div></div><div class="hr"><span class="ws">LOCAL WORKSPACE</span><div class="lang"><button data-l="pt">PT</button><button data-l="en">EN</button></div></div></div>
  <section class="hero"><span class="tag">MOTOR DE ANÁLISE TÁTICA</span><h1>Analisa cada fase.<br>Domina o <em>campo tático</em>.</h1><p>Abre uma Clean Sheet livre para desenhar à vontade, ou cria um jogo com as duas equipas já posicionadas em 4-3-3.</p></section>
@@ -134,6 +205,7 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
  </div>
  <h2>OS TEUS QUADROS <span id="cnt"></span></h2><div class="grid" id="list"></div>
  <p class="note">Os quadros ficam guardados neste browser e neste dispositivo. Não são partilhados com outras pessoas.</p>
+ <div class="syh">APRENDE <span>SISTEMAS DE JOGO</span></div><p class="syp">Os sistemas táticos mais conhecidos do futebol, explicados com animações em loop: o que a equipa faz com bola e sem bola, os treinadores que os criaram e as equipas que ganharam com eles.</p><div id="sysg"></div>
 </div></div>
 <div id="app" hidden>
  <nav id="tb"></nav>
@@ -150,36 +222,54 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
    <button class="t" id="undo">↶ Desfazer</button><button class="t" id="clr">Limpar desenhos</button><button class="t" id="clA">Limpar tudo</button>
    <span class="st" id="st"></span>
   </header>
-  <div id="stage"><svg id="pitch" viewBox="-4 -4 113 76"><g id="bg"></g><g id="cr"></g><g id="fg"></g></svg><input id="ti" hidden maxlength="40" placeholder="Escreve e carrega Enter"><div id="hint" hidden></div><aside id="dr" hidden></aside><aside id="tcp" hidden></aside><div id="tut" hidden></div><div id="nmp" hidden></div><div id="szp" hidden><h3>Tamanho dos ícones</h3><label><i id="zA"></i><span>Equipa A</span><input type="range" id="rA" min=".8" max="3.2" step=".05"></label><label><i id="zB"></i><span>Equipa B</span><input type="range" id="rB" min=".8" max="3.2" step=".05"></label><label><i class="zb"></i><span>Bola</span><input type="range" id="rb" min=".6" max="3" step=".05"></label></div>
+  <div id="stage"><svg id="pitch" viewBox="-4 -14 113 86"><g id="sb" pointer-events="none"></g><g id="bg"></g><g id="cr"></g><g id="fg"></g></svg><input id="ti" hidden maxlength="40" placeholder="Escreve e carrega Enter"><div id="hint" hidden></div><aside id="dr" hidden></aside><aside id="tcp" hidden></aside><div id="tut" hidden></div><div id="nmp" hidden></div><div id="szp" hidden><h3>Tamanho dos ícones</h3><label><i id="zA"></i><span>Equipa A</span><input type="range" id="rA" min=".8" max="3.2" step=".05"></label><label><i id="zB"></i><span>Equipa B</span><input type="range" id="rB" min=".8" max="3.2" step=".05"></label><label><i class="zb"></i><span>Bola</span><input type="range" id="rb" min=".6" max="3" step=".05"></label></div>
 </div>
  </section>
 </div>
-<div id="pk" hidden><div class="pkh"><b>Escolher equipas</b><button class="t sl" data-s="A">Equipa A: <span id="pa">—</span></button><button class="t sl" data-s="B">Equipa B: <span id="pb">—</span></button><span id="pkg" hidden><input id="gsa" type="number" min="0" max="99" value="0"><span>–</span><input id="gsb" type="number" min="0" max="99" value="0"></span><span class="sp"></span><span class="st" id="pkm"></span><button class="t" id="pkc" hidden>Criar jogo</button><button class="t" id="pkx">Concluir</button></div><div class="cols"><div class="col" id="c1"></div><div class="col" id="c2"></div><div class="col" id="c3"></div></div></div>
+<div id="sysm" hidden></div>
+<div id="pk" hidden><div class="pkbg"></div><div class="pkgrid"></div>
+<div class="pkh2"><div class="pkt"><small>TACTICXLAB · SELEÇÃO</small><b>Escolher equipas</b></div>
+<div class="pkm2"><button class="slot sl" data-s="A"><span class="slc" id="pcA"></span><span class="slt"><small>EQUIPA A · CASA</small><b id="pa">—</b></span></button><div class="vs">VS</div><button class="slot sl" data-s="B"><span class="slc" id="pcB"></span><span class="slt"><small>EQUIPA B · FORA</small><b id="pb">—</b></span></button></div>
+<span id="pkg" hidden><input id="gsa" type="number" min="0" max="99" value="0"><span>–</span><input id="gsb" type="number" min="0" max="99" value="0"></span>
+<span class="st" id="pkm"></span><span class="sp"></span><button class="t" id="pkc" hidden>Criar jogo</button><button class="t" id="pkx">Concluir</button></div>
+<div class="cols2"><div class="col" id="c1"></div><div class="col" id="c23"><div id="c2"></div><div id="c3"></div></div></div></div>
 <script>
 const W=105,H=68,$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const TOOLS=[["move","Mover"],["pass","Passe"],["run","Corrida"],["drive","Condução"],["shot","Remate"],["zone","Zona"],["link","Ligação"],["line","Linha"],["spot","Holofote"],["pen","Caneta"],["ink","Tinta mágica"],["text","Texto"],["erase","Apagar"]];
+const TOOLS=[["move","Mover"],["pass","Passe"],["run","Corrida"],["drive","Condução"],["shot","Remate"],["arrow","Seta"],["zone","Zona"],["link","Ligação"],["line","Linha"],["spot","Holofote"],["pen","Caneta"],["ink","Tinta mágica"],["text","Texto"],["erase","Apagar"]];
 const A='<path d="M5 19L19 5M10 5h9v9"';
-const IC={move:'<path d="M6 3l12 8-5.2 1.3L10 18z" fill="currentColor"/>',pass:A+'/>',run:A+' stroke-dasharray="2.5 3"/>',drive:'<path d="M4 18c2-5 4 1 6-4s4 1 6-5M13 5h6v6"/>',shot:A+' stroke-width="3.2"/>',
+const IC={move:'<path d="M6 3l12 8-5.2 1.3L10 18z" fill="currentColor"/>',pass:A+'/>',run:A+' stroke-dasharray="2.5 3"/>',drive:'<path d="M4 18c2-5 4 1 6-4s4 1 6-5M13 5h6v6"/>',shot:A+' stroke-width="3.2"/>',arrow:'<path d="M4 12h14M13 6l6 6-6 6"/>',
 zone:'<rect x="4" y="6" width="16" height="12" rx="2" stroke-dasharray="3 3"/>',link:'<circle cx="6" cy="17" r="2.2"/><circle cx="18" cy="17" r="2.2"/><circle cx="12" cy="6" r="2.2"/><path d="M12 8.2v3.3M10.5 13l-3 2.5M13.5 13l3 2.5"/>',
 line:'<circle cx="5" cy="17" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="19" cy="15" r="2"/><path d="M6.5 15.5l4-5M13.5 10l4 3.8"/>',spot:'<path d="M9 4h6l3.5 13h-13z"/><ellipse cx="12" cy="19" rx="6.5" ry="2"/>',
 pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',ink:'<path d="M5 19l9-9"/><path d="M16 3l1.2 2.8L20 7l-2.8 1.2L16 11l-1.2-2.8L12 7l2.8-1.2z"/>',text:'<path d="M6 6h12M12 6v13"/>',erase:'<path d="M5 14l8-8 6 6-6 6H8zM11 18h8"/>'};
 $("#tb").innerHTML=TOOLS.map(t=>`<button data-t="${t[0]}"><svg viewBox="0 0 24 24">${IC[t[0]]}</svg><span>${t[1]}</span></button>`).join("");
 // campo com medidas reais (105 x 68 m)
-(function(){const L='fill="none" stroke="#fff" stroke-width=".2"';let h=`<defs><filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="2.6 1.8" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 .1 0 0 0 0 0 1.3 0 0 0 -.5"/></filter>
+let BGART="";
+(function(){const L='fill="none" stroke="#fff" stroke-width=".2"';
+const defs=`<defs><filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="2.6 1.8" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 .1 0 0 0 0 0 1.3 0 0 0 -.5"/></filter>
 <filter id="gr2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".25 .08" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .8 0 0 0 0 1 0 0 0 0 .5 0 0 0 .5 -.12"/></filter>
-<radialGradient id="vg" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient>
+<filter id="gr3" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1 1.1" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 .07 0 0 0 0 0 0 0 0 1.7 -.7"/></filter>
+<filter id="gr4" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".06 .9" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 .85 0 0 0 0 1 0 0 0 0 .5 0 0 0 1 -.42"/></filter>
+<filter id="gr5" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".03 .03" numOctaves="2" seed="21"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 .12 0 0 0 0 0 0 0 0 1.2 -.35"/></filter>
+<filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".32"/></filter>
+<linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".14"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
+<radialGradient id="vg" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>
+<radialGradient id="lt" cx=".5" cy=".38" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <radialGradient id="sp"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></radialGradient>
 <radialGradient id="bw" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#ececec"/><stop offset="1" stop-color="#8f8f8f"/></radialGradient><clipPath id="bc"><circle r="50"/></clipPath>
-<pattern id="net" width=".8" height=".8" patternUnits="userSpaceOnUse"><path d="M0 0H.8V.8" fill="none" stroke="#dbe4de" stroke-width=".08"/></pattern><radialGradient id="sgg"><stop offset="0" stop-color="#3dff8a" stop-opacity=".6"/><stop offset="1" stop-color="#3dff8a" stop-opacity="0"/></radialGradient><linearGradient id="shg"><stop offset="0" stop-color="#3dff8a" stop-opacity="0"/><stop offset=".5" stop-color="#8dffb8" stop-opacity=".9"/><stop offset="1" stop-color="#3dff8a" stop-opacity="0"/></linearGradient><linearGradient id="svg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="sbm" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#svg2)"/></mask></defs>
-<rect x="-4" y="-4" width="113" height="76" fill="#1f5a2b"/>`;
-for(let i=0;i<21;i++)h+=`<rect x="${i*5}" y="0" width="5.02" height="${H}" fill="${i%2?"#3a8a3d":"#33803a"}"/>`;
-h+=`<rect x="0" y="0" width="${W}" height="${H}" fill="#000" filter="url(#gr)" opacity=".35"/><rect x="0" y="0" width="${W}" height="${H}" fill="#fff" filter="url(#gr2)" opacity=".28"/><rect x="0" y="0" width="${W}" height="${H}" fill="url(#vg)"/>
+<radialGradient id="tg1" cx=".34" cy=".28" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="tg2" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".48"/></radialGradient>
+<pattern id="net" width=".8" height=".8" patternUnits="userSpaceOnUse"><path d="M0 0H.8V.8" fill="none" stroke="#dbe4de" stroke-width=".08"/></pattern>
+<radialGradient id="sgg"><stop offset="0" stop-color="#3dff8a" stop-opacity=".6"/><stop offset="1" stop-color="#3dff8a" stop-opacity="0"/></radialGradient><linearGradient id="shg"><stop offset="0" stop-color="#3dff8a" stop-opacity="0"/><stop offset=".5" stop-color="#8dffb8" stop-opacity=".9"/><stop offset="1" stop-color="#3dff8a" stop-opacity="0"/></linearGradient><linearGradient id="svg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="sbm" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#svg2)"/></mask></defs>`;
+const X0=-4,Y0=-4,WW=113,HH=76;let h=`<rect x="${X0}" y="${Y0}" width="${WW}" height="${HH}" fill="#1e5a2a"/>`;
+for(let i=-1;i<22;i++){const c=i%2?"#3e8e3e":"#348037";h+=`<rect x="${i*5}" y="${Y0}" width="5.03" height="${HH}" fill="${c}"/><rect x="${i*5}" y="${Y0}" width="5.03" height="${HH}" fill="url(#sg)"/>`}
+h+=`<rect x="${X0}" y="${Y0}" width="${WW}" height="${HH}" fill="#000" filter="url(#gr5)" opacity=".55"/><rect x="${X0}" y="${Y0}" width="${WW}" height="${HH}" fill="#fff" filter="url(#gr2)" opacity=".24"/><rect x="${X0}" y="${Y0}" width="${WW}" height="${HH}" fill="#000" filter="url(#gr)" opacity=".30"/><rect x="${X0}" y="${Y0}" width="${WW}" height="${HH}" fill="#000" filter="url(#gr3)" opacity=".34"/><rect x="${X0}" y="${Y0}" width="${WW}" height="${HH}" fill="#fff" filter="url(#gr4)" opacity=".18"/><rect x="${X0}" y="${Y0}" width="${WW}" height="${HH}" fill="url(#lt)"/><rect x="${X0}" y="${Y0}" width="${WW}" height="${HH}" fill="url(#vg)"/>
 <rect x="0" y="0" width="${W}" height="${H}" ${L}/><path d="M52.5 0V68" ${L}/><circle cx="52.5" cy="34" r="9.15" ${L}/><circle cx="52.5" cy="34" r=".35" fill="#fff"/>
 <rect x="0" y="13.84" width="16.5" height="40.32" ${L}/><rect x="88.5" y="13.84" width="16.5" height="40.32" ${L}/><rect x="0" y="24.84" width="5.5" height="18.32" ${L}/><rect x="99.5" y="24.84" width="5.5" height="18.32" ${L}/>
 <circle cx="11" cy="34" r=".35" fill="#fff"/><circle cx="94" cy="34" r=".35" fill="#fff"/><path d="M16.5 26.69A9.15 9.15 0 0 1 16.5 41.31M88.5 26.69A9.15 9.15 0 0 0 88.5 41.31" ${L}/>
 <path d="M0 1A1 1 0 0 0 1 0M104 0A1 1 0 0 0 105 1M105 67A1 1 0 0 0 104 68M1 68A1 1 0 0 0 0 67" ${L}/>
 <rect x="-2.1" y="30.34" width="2.1" height="7.32" fill="url(#net)" stroke="#e8efe9" stroke-width=".2"/><rect x="105" y="30.34" width="2.1" height="7.32" fill="url(#net)" stroke="#e8efe9" stroke-width=".2"/>`;
-$("#bg").innerHTML=h})();
+[[0,0,-1,-1],[W,0,1,-1],[0,H,-1,1],[W,H,1,1]].forEach(([cx,cy,sx,sy],k)=>{h+=`<g class="fl" style="transform-origin:${cx}px ${cy}px;animation-delay:-${k*.7}s"><polygon points="${cx+.3},${cy+.4*sy} ${cx+sx*2.9},${cy+sy*.3} ${cx+sx*1.6},${cy+sy*2.2}" fill="#000" opacity=".3" filter="url(#sh)"/><polygon points="${cx},${cy} ${cx+sx*2.7},${cy+sy*.1} ${cx+sx*1.4},${cy+sy*2}" fill="#f6c70c" stroke="#b78f00" stroke-width=".08"/><polygon points="${cx},${cy} ${cx+sx*1.5},${cy+sy*.05} ${cx+sx*.8},${cy+sy*1.1}" fill="#e63b2e" opacity=".9"/><circle cx="${cx}" cy="${cy}" r=".45" fill="#fff" stroke="#9aa" stroke-width=".1"/></g>`});
+$("#gdefs").innerHTML=defs;BGART=h;$("#bg").innerHTML=h})();
 let lang=(()=>{try{return localStorage.getItem("qt:lang")==="en"?"en":"pt"}catch(e){return"pt"}})(),saves=[],cur=null,S=null,tool="move",place=null,sel=null,drag=null,tmp=null,ink=[],tm;
 const svg=$("#pitch"),blank=()=>({pl:[],ball:null,items:[],cA:"#e02424",cB:"#2563eb"});
 let ch=null,isel=null,ms=new Set(),mq=null,gd0=null,dk=null,dtm=0,lastP={};
@@ -197,12 +287,12 @@ function flush(){try{localStorage.setItem("qt:saves",JSON.stringify(saves));$("#
 function save(){cur.data=S;cur.t=Date.now();$("#st").textContent="A guardar…";clearTimeout(tm);tm=setTimeout(flush,350)}
 const mt=v=>{const d=v.data,T=d&&d.tm;return d&&d.score&&T&&T.A&&T.B?`<small class="mt">${esc(T.A.club)} ${d.score[0]} – ${d.score[1]} ${esc(T.B.club)}</small>`:""};
 function home(){$("#app").hidden=true;$("#home").hidden=false;
- $("#list").innerHTML=saves.length?saves.slice().sort((a,b)=>b.t-a.t).map(s=>`<div class="card"><b>${esc(s.name)}</b>${mt(s)}<small>Atualizado ${new Date(s.t).toLocaleString(lang==="en"?"en-GB":"pt-PT",{dateStyle:"short",timeStyle:"short"})}</small><div class="row"><button class="btn" data-a="open" data-id="${s.id}">Abrir</button><button class="ghost" data-a="del" data-id="${s.id}">Eliminar</button></div></div>`).join(""):'<p class="sub">Ainda não tens quadros. Cria uma Clean Sheet ou adiciona um jogo.</p>';$("#cnt").textContent=saves.length+" quadros"}
+ $("#list").innerHTML=saves.length?saves.slice().sort((a,b)=>b.t-a.t).map(s=>`<div class="card"><b>${esc(s.name)}</b>${mt(s)}<small>Atualizado ${new Date(s.t).toLocaleString(lang==="en"?"en-GB":"pt-PT",{dateStyle:"short",timeStyle:"short"})}</small><div class="row"><button class="btn" data-a="open" data-id="${s.id}">Abrir</button><button class="ghost" data-a="del" data-id="${s.id}">Eliminar</button></div></div>`).join(""):'<p class="sub">Ainda não tens quadros. Cria uma Clean Sheet ou adiciona um jogo.</p>';$("#cnt").textContent=saves.length+" quadros";sysGrid()}
 $("#list").onclick=e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.id;
  if(b.dataset.a==="open")openSave(id);
  if(b.dataset.a==="del"){if(b.dataset.c){saves=saves.filter(s=>s.id!==id);flush();home()}else{b.dataset.c="1";b.textContent="Confirmar?";setTimeout(()=>{b.dataset.c="";b.textContent="Eliminar"},3000)}}};
 $("#mk").onclick=()=>{const s={id:Date.now().toString(36),name:$("#nn").value.trim()||"Clean Sheet",t:Date.now(),data:blank()};saves.push(s);$("#nn").value="";flush();openSave(s.id)};
-function openSave(id){cur=saves.find(s=>s.id===id);if(!cur)return;S=cur.data;S.tm=S.tm||{};S.fb=S.fb||{A:[],B:[]};if(!S.bi){S.bi=1;if(!S.ball)S.ball=[W/2,H/2]}S.items=S.items.filter(i=>i.k!=="spot"||i.a!==undefined);ms=new Set();isel=null;mq=null;ch=null;$("#tut").hidden=true;$("#tcp").hidden=true;$("#nmp").hidden=true;fsel=null;$("#szp").hidden=true;subSel=null;$("#dr").hidden=true;$("#pk").hidden=true;sel=null;place=null;tool="move";tmp=null;
+function openSave(id){cur=saves.find(s=>s.id===id);if(!cur)return;S=cur.data;S.tm=S.tm||{};S.fb=S.fb||{A:[],B:[]};if(!S.score)S.score=[0,0];if(!S.bi){S.bi=1;if(!S.ball)S.ball=[W/2,H/2]}S.items=S.items.filter(i=>i.k!=="spot"||i.a!==undefined);ms=new Set();isel=null;mq=null;ch=null;$("#tut").hidden=true;$("#tcp").hidden=true;$("#nmp").hidden=true;fsel=null;$("#szp").hidden=true;subSel=null;$("#dr").hidden=true;$("#pk").hidden=true;sel=null;place=null;tool="move";tmp=null;
  $("#home").hidden=true;$("#app").hidden=false;$("#sname").value=cur.name;$("#cA").value=S.cA;$("#cB").value=S.cB;ui();draw();getBadge("A");getBadge("B")}
 $("#back").onclick=()=>{finishChain();$("#tut").hidden=true;clearTimeout(tm);flush();home()};
 $("#sname").oninput=e=>{cur.name=e.target.value||"Sem nome";save()};
@@ -240,11 +330,11 @@ function item(it,i){const c=it.c||"#fff",d=i<0?' style="pointer-events:none"':` 
  let x1,y1,x2,y2;
  let gh="";
  if(it.a!==undefined){const a=S.pl[it.a],b=it.b!==undefined?S.pl[it.b]:{x:it.x2,y:it.y2};if(!a||!b)return"";x1=a.x;y1=a.y;x2=b.x;y2=b.y;
-  if(it.b===undefined&&["pass","run","drive","shot"].includes(it.k)){const f=a.t==="A"?S.cA:S.cB,r=a.t==="A"?(S.rA||1.5):(S.rB||1.5),L=Math.hypot(x2-x1,y2-y1),gx=x2,gy=y2;
-   gh=`<g opacity=".34" pointer-events="none"><circle cx="${gx}" cy="${gy}" r="${r}" fill="${f}" stroke="#fff" stroke-width=".25" stroke-dasharray=".8 .5"/>${a.n!==""?`<text x="${gx}" y="${gy+r*.37}" text-anchor="middle" font-size="${(r*.95).toFixed(2)}" font-weight="700" fill="${lum(f)>.6?"#111":"#fff"}" ${fam}>${esc(a.n)}</text>`:""}</g>`;
+  if(it.b===undefined&&["pass","run","drive","shot"].includes(it.k)){const bl=it.k==="pass"||it.k==="shot",f=a.t==="A"?S.cA:S.cB,r0=a.t==="A"?(S.rA||1.5):(S.rB||1.5),r=bl?(S.rb||1.3):r0,L=Math.hypot(x2-x1,y2-y1),gx=x2,gy=y2;
+   gh=bl?`<g opacity=".5" pointer-events="none"><g transform="translate(${gx} ${gy}) scale(${r/50})">${BL}</g></g>`:`<g opacity=".34" pointer-events="none"><circle cx="${gx}" cy="${gy}" r="${r}" fill="${f}" stroke="#fff" stroke-width=".25" stroke-dasharray=".8 .5"/>${a.n!==""?`<text x="${gx}" y="${gy+r*.37}" text-anchor="middle" font-size="${(r*.95).toFixed(2)}" font-weight="700" fill="${lum(f)>.6?"#111":"#fff"}" ${fam}>${esc(a.n)}</text>`:""}</g>`;
    if(L>r+1){x2=gx-(gx-x1)/L*r;y2=gy-(gy-y1)/L*r}}}
  else{x1=it.x1;y1=it.y1;x2=it.x2;y2=it.y2}
- const k=it.k,ar=["pass","run","drive","shot"].includes(k),w=k==="shot"?.75:k==="link"?.24:k==="line"?.45:.36,a=Math.atan2(y2-y1,x2-x1),l=k==="shot"?3.4:2.5,xe=ar?x2-.72*l*Math.cos(a):x2,ye=ar?y2-.72*l*Math.sin(a):y2,
+ const k=it.k,ar=["pass","run","drive","shot","arrow"].includes(k),w=k==="shot"?.75:k==="link"?.24:k==="line"?.45:.36,a=Math.atan2(y2-y1,x2-x1),l=k==="shot"?3.4:2.5,xe=ar?x2-.72*l*Math.cos(a):x2,ye=ar?y2-.72*l*Math.sin(a):y2,
   dp=k==="drive"?wave(x1,y1,xe,ye):`M${x1} ${y1}L${xe} ${ye}`,hit=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="transparent" stroke-width="3" fill="none"/>`,gid="ag"+(gu++),
   P=(sw,o,wd,ex)=>`<path d="${dp}" fill="none" stroke="${sw}" stroke-opacity="${o}" stroke-width="${wd}" stroke-linecap="round"${ex||""}/>`;let body;
  if(k==="run")body=P(c,.18,w*3.4)+P(c,1,w,` stroke-dasharray="1.5 1.1" class="mq" style="${ph(700)}"`);
@@ -254,10 +344,10 @@ function item(it,i){const c=it.c||"#fff",d=i<0?' style="pointer-events:none"':` 
  const q=t=>`${x2-l*Math.cos(a+t)},${y2-l*Math.sin(a+t)}`,hd=ar?`<polygon class="hd2" points="${x2},${y2} ${q(-.42)} ${x2-.72*l*Math.cos(a)},${y2-.72*l*Math.sin(a)} ${q(.42)}" fill="${c}" style="${ph(1300)}"/>`:"";
  return `<g class="${cl}"${d}>${hit}${body}${hd}${gh}</g>`}
 function tok(p,i,lb){const f=p.t==="A"?S.cA:S.cB,r=p.t==="A"?(S.rA||1.5):(S.rB||1.5),ns=S.ns||1,o=lb||{x:0,y:r+.5+.9*ns},nm=(p.t==="A"?S.hA:S.hB)?"":esc((p.name||"").toUpperCase()),w=nm.length*.78+1.5;
- return `<g class="tk" data-i="${i}"><circle cx="${p.x}" cy="${p.y}" r="${r+.8}" fill="transparent"/>${sel===i||ms.has(i)?`<circle cx="${p.x}" cy="${p.y}" r="${r+.8}" fill="none" stroke="#2bd96b" stroke-width=".35"/>`:""}<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${f}" stroke="${lum(f)>.6?"#555":"#fff"}" stroke-width=".22"/>${p.n!==""?`<text x="${p.x}" y="${p.y+r*.37}" text-anchor="middle" font-size="${(r*.95).toFixed(2)}" font-weight="700" fill="${lum(f)>.6?"#111":"#fff"}" font-family="Space Grotesk,system-ui,sans-serif" pointer-events="none">${esc(p.n)}</text>`:""}${nm?`<g transform="translate(${p.x+o.x} ${p.y+o.y}) skewX(-12) scale(${ns})" pointer-events="none"><rect x="${-w/2}" y="-.85" width="${w}" height="1.7" rx=".3" fill="#0a0a0a" fill-opacity=".92"/><text y=".42" text-anchor="middle" font-size="1.15" font-weight="700" font-style="italic" fill="#fff" font-family="Space Grotesk,system-ui,sans-serif">${nm}</text></g>`:""}</g>`}
+ return `<g class="tk" data-i="${i}"><circle cx="${p.x}" cy="${p.y}" r="${r+.8}" fill="transparent"/><ellipse cx="${p.x+.3}" cy="${p.y+r*.78+.15}" rx="${r*.98}" ry="${r*.5}" fill="#000" opacity=".5" filter="url(#sh)" pointer-events="none"/>${sel===i||ms.has(i)?`<circle cx="${p.x}" cy="${p.y}" r="${r+.8}" fill="none" stroke="#2bd96b" stroke-width=".35"/>`:""}<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${f}" stroke="${lum(f)>.6?"#555":"#fff"}" stroke-width=".22"/><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="url(#tg2)" pointer-events="none"/><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="url(#tg1)" pointer-events="none"/>${p.n!==""?`<text x="${p.x}" y="${p.y+r*.37}" text-anchor="middle" font-size="${(r*.95).toFixed(2)}" font-weight="700" fill="${lum(f)>.6?"#111":"#fff"}" font-family="Space Grotesk,system-ui,sans-serif" pointer-events="none">${esc(p.n)}</text>`:""}${nm?`<g transform="translate(${p.x+o.x} ${p.y+o.y}) skewX(-12) scale(${ns})" pointer-events="none"><rect x="${-w/2}" y="-.85" width="${w}" height="1.7" rx=".3" fill="#0a0a0a" fill-opacity=".92"/><text y=".42" text-anchor="middle" font-size="1.15" font-weight="700" font-style="italic" fill="#fff" font-family="Space Grotesk,system-ui,sans-serif">${nm}</text></g>`:""}</g>`}
 function draw(){const L=labels();crests();let h=S.items.map((it,i)=>it.k==="area"?item(it,i):"").join("")+S.items.map((it,i)=>it.k==="area"?"":item(it,i)).join("")+(ch?item({k:ch.k,a:ch.ps[ch.ps.length-1],x2:ch.x,y2:ch.y,c:ch.c},-1)+(ch.k==="link"&&new Set(ch.ps).size>=3?item({k:"area",ps:[...new Set(ch.ps)],c:ch.c},-1):""):"")+ink.map(o=>item(o,-1)).join("")+(tmp?item(tmp,-1):"")+S.pl.map((p,i)=>p.h?"":tok(p,i,L[i])).join("")+ghosts()+(mq?`<rect x="${Math.min(mq.x0,mq.x1)}" y="${Math.min(mq.y0,mq.y1)}" width="${Math.abs(mq.x1-mq.x0)}" height="${Math.abs(mq.y1-mq.y0)}" fill="#2bd96b" fill-opacity=".12" stroke="#2bd96b" stroke-width=".25" stroke-dasharray="1 .6" pointer-events="none"/>`:"");
- if(S.ball){const[x,y]=S.ball;h+=`<g class="tk" data-b="1"><circle cx="${x}" cy="${y}" r="${(S.rb||1.3)+1}" fill="transparent"/><ellipse cx="${x+.25}" cy="${y+(S.rb||1.3)*.95}" rx="${(S.rb||1.3)*.85}" ry="${(S.rb||1.3)*.27}" fill="#000" fill-opacity=".3"/><g transform="translate(${x} ${y}) scale(${(S.rb||1.3)/50})" pointer-events="none">${BL}</g></g>`}
- $("#fg").innerHTML=h}
+ if(S.ball){const[x,y]=S.ball;h+=`<g class="tk" data-b="1"><circle cx="${x}" cy="${y}" r="${(S.rb||1.3)+1}" fill="transparent"/><ellipse cx="${x+.25}" cy="${y+(S.rb||1.3)*.95}" rx="${(S.rb||1.3)*.85}" ry="${(S.rb||1.3)*.27}" fill="#000" fill-opacity=".3"/><g transform="translate(${x} ${y}) scale(${(S.rb||1.3)/50})" pointer-events="none">${BLB}<g transform="rotate(${brot.toFixed(1)})">${BLP}</g>${BLT}</g></g>`}
+ $("#fg").innerHTML=h;board()}
 function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return[q.x,q.y]}
 function openText(e,x,y){const r=$("#stage").getBoundingClientRect(),i=$("#ti");let ok=1;i.hidden=false;i.value="";i.style.left=(e.clientX-r.left)+"px";i.style.top=(e.clientY-r.top)+"px";setTimeout(()=>i.focus(),0);
  const done=c=>{if(!ok)return;ok=0;i.hidden=true;if(c&&i.value.trim()){S.items.push({k:"text",x,y,t:i.value.trim(),c:$("#dc").value});draw();save()}};
@@ -287,7 +377,7 @@ svg.addEventListener("pointerdown",e=>{if(e.button===2||fly)return;const[x,y]=pt
  else if(tool==="pen"||tool==="ink")tmp={k:tool,c,p:[[x,y]],f:1,dn:[x,y]};else tmp={k:tool,c,x1:x,y1:y,x2:x,y2:y,f:1,dn:[x,y]};draw()});
 svg.addEventListener("pointermove",e=>{if(drag===null&&!tmp&&!ch)return;let[x,y]=pt(e);x=Math.max(-3,Math.min(W+3,x));y=Math.max(-3,Math.min(H+3,y));if(ch&&!tmp&&drag===null){ch.x=x;ch.y=y;draw();return}
  if(tmp){if(tmp.p)tmp.p.push([x,y]);else{tmp.x2=x;tmp.y2=y}if(tmp.f&&Math.hypot(x-tmp.dn[0],y-tmp.dn[1])>3)tmp.dr=1}
- else if(drag==="b")S.ball=[x,y];
+ else if(drag==="b"){rollBy(x,y);S.ball=[x,y]}
  else if(drag==="g"){let lx=-1e9,hx=1e9,ly=-1e9,hy=1e9;gd0.o.forEach(([k,ox,oy])=>{lx=Math.max(lx,-3-ox);hx=Math.min(hx,W+3-ox);ly=Math.max(ly,-3-oy);hy=Math.min(hy,H+3-oy)});const dx=Math.max(lx,Math.min(hx,x-gd0.x)),dy=Math.max(ly,Math.min(hy,y-gd0.y));gd0.o.forEach(([k,ox,oy])=>{S.pl[k].x=ox+dx;S.pl[k].y=oy+dy})}
  else if(drag==="m"){mq.x1=x;mq.y1=y;const x0=Math.min(mq.x0,x),x1=Math.max(mq.x0,x),y0=Math.min(mq.y0,y),y1=Math.max(mq.y0,y);ms=new Set(mq.base);S.pl.forEach((p,i)=>{if(!p.h&&p.x>=x0&&p.x<=x1&&p.y>=y0&&p.y<=y1)ms.add(i)});sel=ms.size===1?[...ms][0]:null}
  else if(drag!==null)if(S.pl[drag]){S.pl[drag].x=x;S.pl[drag].y=y}
@@ -320,21 +410,38 @@ function gs(t){const T=S.tm[t];try{const g=G();g[T.club]={f:T.f,pl:T.pl};localSt
 function cl(i){let c=[];try{c=JSON.parse(localStorage.getItem("qt:custom")||"{}")[i]||[]}catch(e){}return LG[i][3].split("|").map(x=>({name:x.slice(0,-7),c:"#"+x.slice(-6)})).concat(c)}
 function build(t,an2){const T=S.tm[t],all=S.pl.slice(),old=S.pl.filter(p=>p.t===t&&p.s!==undefined);S.pl=S.pl.filter(p=>p.t!==t);ms=new Set();isel=null;sel=null;FM[T.f].forEach((q,i)=>S.pl.push({t,s:i,x:fx(t,q[0]*.68),y:q[1]*H,n:T.pl[i].n,name:T.pl[i].name}));remapItems(all.map(p=>{let j=S.pl.indexOf(p);if(j<0&&p.s!==undefined)j=S.pl.findIndex(q=>q.t===t&&q.s===p.s);return j}));if(an2)flyIn(t,old)}
 function setTeam(t,c){const g=G()[c.name];S.tm[t]={club:c.name,f:g?g.f:"4-3-3",pl:g?JSON.parse(JSON.stringify(g.pl)):Array.from({length:11},(_,i)=>({n:String(i+1),name:""}))};S["c"+t]=c.c;build(t,true);subSel=null;ui();draw();save();getBadge(t);if(!$("#dr").hidden)rd()}
-function rp(){$("#c1").innerHTML=LG.map((l,i)=>`<button class="o${i===pc?" on":""}" data-c="${i}">${l[0]} ${l[1]}</button>`).join("");
- $("#c2").innerHTML=`<button class="o on">${LG[pc][2]}</button>`;
- $("#c3").innerHTML=`<div class="add"><input id="an" placeholder="Outro clube (nome)"><input type="color" id="ac" value="#2563eb"><button class="t" id="aa">＋ Adicionar</button></div>`+cl(pc).map((x,i)=>`<button class="club" data-k="${i}"><i style="background:${x.c};color:${lum(x.c)>.6?"#111":"#fff"}">${esc(ini(x.name))}</i><span>${esc(x.name)}</span></button>`).join("");
- const nm=t=>(gm?gd[t]&&gd[t].name:S.tm[t]&&S.tm[t].club)||"—";$("#pkg").hidden=!gm;$("#pkc").hidden=!gm;$("#pkx").textContent=gm?"Cancelar":"Concluir";$("#pa").textContent=nm("A");$("#pb").textContent=nm("B");document.querySelectorAll("[data-s]").forEach(b=>b.classList.toggle("on",b.dataset.s===ps))}
+const LGID=[4344,4335,4328,4332,4331,4334,4351,4339],LCOL=["#16a34a","#ef4444","#a855f7","#2563eb","#e11d48","#0ea5e9","#22c55e","#f43f5e"];
+let LGB={},pks="",lgT=0,LGBT={};try{LGB=JSON.parse(localStorage.getItem("qt:lgb")||"{}")}catch(e){}
+const nrm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\b(fc|cf|sc|ac|as|cd|us|rc|sv|vfl|vfb|afc|ssc|club|de)\b/g,"").replace(/[^a-z0-9]/g,"");
+function crest(name,col,url,cls){return `<span class="cr ${cls||""}${url?"":""}" style="--c:${col}">${url?`<img src="${esc(url)}" alt="" loading="lazy" onload="this.parentElement.classList.add('hasimg')" onerror="this.remove()">`:""}<i style="color:${lum(col)>.6?"#111":"#fff"}">${esc(ini(name))}</i></span>`}
+async function loadPk(i){
+ if(!lgT){lgT=1;try{const r=await Promise.all(LGID.map(id=>fetch(`https://www.thesportsdb.com/api/v1/json/3/lookupleague.php?id=${id}`).then(x=>x.json()).catch(()=>null)));let ok=0;r.forEach((j,k)=>{const l=j&&j.leagues&&j.leagues[0];if(l&&(l.strBadge||l.strLogo)){LGB["l"+k]=l.strBadge||l.strLogo;ok=1}});if(ok){try{localStorage.setItem("qt:lgb",JSON.stringify(LGB))}catch(e){}if(!$("#pk").hidden)rp()}}catch(e){}}
+ if(!LGBT[i]){LGBT[i]=1;try{const j=await(await fetch(`https://www.thesportsdb.com/api/v1/json/3/lookup_all_teams.php?id=${LGID[i]}`)).json(),ts=j.teams||[],bd=BD();let ch=0;cl(i).forEach(c=>{const n=nrm(c.name);if(!n||bd[c.name])return;const m=ts.find(t=>{const q=nrm(t.strTeam||"");return q&&(q===n||(n.length>3&&q.includes(n))||(q.length>3&&n.includes(q)))});if(m&&(m.strBadge||m.strTeamBadge)){bd[c.name]=m.strBadge||m.strTeamBadge;ch=1}});if(ch){try{localStorage.setItem("qt:badges",JSON.stringify(bd))}catch(e){}if(!$("#pk").hidden)rg()}}catch(e){LGBT[i]=0}}}
+const pkSel=t=>gm?(gd[t]&&gd[t].name):(S&&S.tm&&S.tm[t]&&S.tm[t].club);
+function rg(){const q=nrm(pks),bd=BD(),A=pkSel("A"),B=pkSel("B"),g=$("#c3g");if(!g)return;
+ g.innerHTML=cl(pc).map((x,i)=>({x,i})).filter(o=>!q||nrm(o.x.name).includes(q)).map(({x,i},n)=>{const sa=x.name===A,sb=x.name===B;return `<button class="club2${sa?" sa":sb?" sb":""}" data-k="${i}" style="--c:${x.c};--d:${Math.min(n,24)*26}ms">${crest(x.name,x.c,bd[x.name])}<b>${esc(x.name)}</b>${sa?"<em>CASA</em>":sb?"<em>FORA</em>":""}<span class="shine"></span></button>`}).join("")}
+function rp(){const A=LG[pc],acc=LCOL[pc],lg=LGB["l"+pc],bd=BD();
+ $("#pk").style.setProperty("--g1",acc+"44");
+ $("#c1").innerHTML=LG.map((l,i)=>`<button class="ctry${i===pc?" on":""}" data-c="${i}" style="--a:${LCOL[i]};--d:${i*45}ms"><span class="flag">${l[0]}</span><span class="ct"><b>${esc(l[1])}</b><small>${esc(l[2])}</small></span>${LGB["l"+i]?`<img class="lgl" src="${esc(LGB["l"+i])}" alt="">`:`<span class="lgl ph">${esc(ini(l[2]))}</span>`}</button>`).join("");
+ if(!$("#pks")||$("#c2").dataset.pc!==String(pc)){$("#c2").dataset.pc=pc;$("#c2").innerHTML=`<div class="ban" style="--a:${acc}"><div class="bl">${lg?`<img src="${esc(lg)}" alt="">`:`<span>${A[0]}</span>`}</div><div class="bt"><small>${esc(A[1]).toUpperCase()} · ${cl(pc).length} CLUBES</small><h2>${esc(A[2])}</h2></div><input id="pks" placeholder="Procurar clube…" value="${esc(pks)}"></div>`}
+ else{const im=$("#c2 .bl");if(lg&&!im.querySelector("img"))im.innerHTML=`<img src="${esc(lg)}" alt="">`}
+ if(!$("#c3 .add"))$("#c3").innerHTML=`<div class="add"><input id="an" placeholder="Outro clube (nome)"><input type="color" id="ac" value="#2563eb"><button class="t" id="aa">＋ Adicionar</button></div><div id="c3g"></div>`;
+ rg();
+ const nm=t=>pkSel(t)||"—",col=t=>gm?(gd[t]&&gd[t].c):S&&S["c"+t],sl=t=>{const n=pkSel(t),c=col(t)||"#34d399";return n?crest(n,c,bd[n]||(!gm&&S.tm[t]&&S.tm[t].badge),""):'<span class="ph2">?</span>'};
+ $("#pkg").hidden=!gm;$("#pkc").hidden=!gm;$("#pkx").textContent=gm?"Cancelar":"Concluir";$("#pa").textContent=nm("A");$("#pb").textContent=nm("B");$("#pcA").innerHTML=sl("A");$("#pcB").innerHTML=sl("B");
+ document.querySelectorAll("[data-s]").forEach(b=>{b.classList.toggle("on",b.dataset.s===ps);b.style.setProperty("--c",col(b.dataset.s)||"#34d399")})}
+$("#pk").oninput=e=>{if(e.target.id==="pks"){pks=e.target.value;rg()}};
 $("#pk").onclick=e=>{const b=e.target.closest("button");if(!b)return;
- if(b.dataset.c!==undefined)pc=+b.dataset.c;else if(b.dataset.s)ps=b.dataset.s;
+ if(b.dataset.c!==undefined){pc=+b.dataset.c;pks="";loadPk(pc)}else if(b.dataset.s)ps=b.dataset.s;
  else if(b.dataset.k!==undefined){const c=cl(pc)[+b.dataset.k];if(gm)gd[ps]=c;else setTeam(ps,c);ps=ps==="A"?"B":"A"}
  else if(b.id==="aa"){const n=$("#an").value.trim();if(n){try{const o=JSON.parse(localStorage.getItem("qt:custom")||"{}");(o[pc]=o[pc]||[]).push({name:n,c:$("#ac").value});localStorage.setItem("qt:custom",JSON.stringify(o))}catch(x){}}}
  else if(b.id==="pkc"){if(!gd.A||!gd.B){$("#pkm").textContent="Escolhe as duas equipas.";return}
   const sc=[Math.max(0,+$("#gsa").value||0),Math.max(0,+$("#gsb").value||0)],sv={id:Date.now().toString(36),name:gd.A.name+" vs "+gd.B.name,t:Date.now(),data:blank()};saves.push(sv);flush();gm=0;$("#pk").hidden=true;openSave(sv.id);S.score=sc;setTeam("A",gd.A);setTeam("B",gd.B);ui();return}
  else if(b.id==="pkx"){$("#pk").hidden=true;gm=0;if(!$("#app").hidden){ui();draw()}return}
  rp()};
-$("#bpk").onclick=()=>{gm=0;$("#pk").hidden=false;rp()};
-$("#mg").onclick=()=>{gm=1;gd={A:null,B:null};ps="A";$("#pkm").textContent="";$("#pk").hidden=false;rp()};
-$("#s1").oninput=$("#s2").oninput=()=>{S.score=[+$("#s1").value||0,+$("#s2").value||0];save()};
+$("#bpk").onclick=()=>{gm=0;$("#pk").hidden=false;rp();loadPk(pc)};
+$("#mg").onclick=()=>{gm=1;gd={A:null,B:null};ps="A";$("#pkm").textContent="";$("#pk").hidden=false;rp();loadPk(pc)};
+$("#s1").oninput=$("#s2").oninput=()=>{S.score=[+$("#s1").value||0,+$("#s2").value||0];draw();save()};
 $("#bsz").onclick=()=>{const d=$("#szp");d.hidden=!d.hidden;if(!d.hidden)$("#nmp").hidden=true;if(!d.hidden){$("#rA").value=S.rA||1.5;$("#rB").value=S.rB||1.5;$("#rb").value=S.rb||1.3;$("#zA").style.background=S.cA;$("#zB").style.background=S.cB}};
 ["rA","rB","rb"].forEach(k=>$("#"+k).oninput=e=>{S[k]=+e.target.value;draw();save()});
 $("#bdr").onclick=()=>{const d=$("#dr");d.hidden=!d.hidden;if(!d.hidden){$("#tcp").hidden=true;rd()}};
@@ -367,12 +474,14 @@ function imp(t,txt){const T=S.tm[t],M={GK:0,DF:1,DEF:1,MF:2,MID:2,FW:3,FWD:3,ST:
 $("#dr").onchange=e=>{if(e.target.id==="bf"){upBadge(e.target.files[0]);return}if(e.target.id==="fm"){S.tm[dt].f=e.target.value;build(dt,true);gs(dt);ui();draw();save()}};
 $("#dr").oninput=e=>{const f=e.target.dataset.f;if(!f)return;if(!S.tm[dt]){frInput(e);return}const i=+e.target.dataset.i;S.tm[dt].pl[i][f]=e.target.value;if(i<11){const p=S.pl.find(q=>q.t===dt&&q.s===i);if(p)p[f]=e.target.value;draw()}gs(dt);save()};
 let fly=0;
-const BL=(()=>{const R=Math.PI/180,pg=(cx,cy,r,a0)=>[0,1,2,3,4].map(j=>(cx+r*Math.cos((a0+72*j)*R)).toFixed(1)+","+(cy+r*Math.sin((a0+72*j)*R)).toFixed(1)).join(" ");
- let o='<circle r="50" fill="url(#bw)"/><g clip-path="url(#bc)"><g fill="#1b1b1b">';
+const BLP=(()=>{const R=Math.PI/180,pg=(cx,cy,r,a0)=>[0,1,2,3,4].map(j=>(cx+r*Math.cos((a0+72*j)*R)).toFixed(1)+","+(cy+r*Math.sin((a0+72*j)*R)).toFixed(1)).join(" ");
+ let o='<g clip-path="url(#bc)"><g fill="#1b1b1b">';
  for(let k=0;k<5;k++){const a=-90+72*k;o+=`<polygon points="${pg(45*Math.cos(a*R),45*Math.sin(a*R),17,a+180)}"/>`}
  o+='</g><g stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round">';
  for(let k=0;k<5;k++){const a=(-90+72*k)*R;o+=`<path d="M${(17*Math.cos(a)).toFixed(1)} ${(17*Math.sin(a)).toFixed(1)}L${(30*Math.cos(a)).toFixed(1)} ${(30*Math.sin(a)).toFixed(1)}"/>`}
- return o+`</g></g><polygon points="${pg(0,0,18,-90)}" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="-16" cy="-24" rx="14" ry="8" fill="#fff" fill-opacity=".35" transform="rotate(-35 -16 -24)"/><circle r="49.3" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.4"/>`})();
+ return o+`</g></g><polygon points="${pg(0,0,18,-90)}" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.4" stroke-linejoin="round"/>`})();
+const BLB='<circle r="50" fill="url(#bw)"/>',BLT='<ellipse cx="-16" cy="-24" rx="14" ry="8" fill="#fff" fill-opacity=".35" transform="rotate(-35 -16 -24)"/><circle r="49.3" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.4"/>',BL=BLB+BLP+BLT;let brot=0;
+const rollBy=(x,y)=>{const b=S.ball;if(b){const d=Math.hypot(x-b[0],y-b[1]);brot+=(Math.abs(x-b[0])>=Math.abs(y-b[1])?Math.sign(x-b[0]):Math.sign(y-b[1]))*d/(S.rb||1.3)*57.3}};
 function flyIn(t,old){const ps=S.pl.filter(p=>p.t===t&&p.s!==undefined).sort((a,b)=>a.s-b.s),t0=performance.now(),D=560,GP=70;
  const st=ps.map((p,i)=>{const o=old.find(q=>q.s===p.s);return{p,tx:p.x,ty:p.y,fx:o?o.x:(dirOf(t)>0?-6:W+6),fy:o?o.y:p.y,d:i*GP}});
  st.forEach(q=>{q.p.x=q.fx;q.p.y=q.fy});fly++;
@@ -400,7 +509,7 @@ const EN={"ANÁLISE DE JOGO · QUADRO TÁTICO":"MATCH ANALYSIS · TACTICAL BOARD
 "Ainda não tens quadros. Cria uma Clean Sheet ou adiciona um jogo.":"No boards yet. Create a Clean Sheet or add a match.","Abrir":"Open","Eliminar":"Delete","Confirmar?":"Confirm?",
 "← Início":"← Home","Nome do quadro":"Board name","Equipa A":"Team A","Equipa B":"Team B","⚽ Bola":"⚽ Ball","Escolher equipas":"Choose teams","Gestão de plantel":"Squad management","↶ Desfazer":"↶ Undo","Limpar desenhos":"Clear drawings","Limpar tudo":"Clear all",
 "Guardado ✓":"Saved ✓","A guardar…":"Saving…","Não foi possível guardar neste browser":"Could not save in this browser","Cor da equipa A":"Team A colour","Cor da equipa B":"Team B colour","Cor dos desenhos":"Drawing colour","Nº":"No.","Nome (opcional)":"Name (optional)",
-"Mover":"Move","Passe":"Pass","Corrida":"Run","Condução":"Carry","Remate":"Shot","Zona":"Zone","Ligação":"Link","Linha":"Line","Holofote":"Spotlight","Caneta":"Pen","Tinta mágica":"Magic ink","Texto":"Text","Apagar":"Erase",
+"Mover":"Move","Passe":"Pass","Corrida":"Run","Condução":"Carry","Remate":"Shot","Seta":"Arrow","Nomes":"Names","Zona":"Zone","Ligação":"Link","Linha":"Line","Holofote":"Spotlight","Caneta":"Pen","Tinta mágica":"Magic ink","Texto":"Text","Apagar":"Erase",
 "Clica no campo para largar peças. Esc para sair.":"Click the pitch to drop pieces. Esc to exit.","Clica para começar, move o rato e clica outra vez para fixar no sítio exato. Esc cancela.":"Click to start, move the mouse and click again to fix it in place. Esc cancels.","Escreve e carrega Enter":"Type and press Enter",
 "Equipa A:":"Team A:","Equipa B:":"Team B:","Concluir":"Done","Cancelar":"Cancel","Criar jogo":"Create match","Escolhe as duas equipas.":"Choose both teams.","Outro clube (nome)":"Other club (name)","＋ Adicionar":"＋ Add",
 "Portugal":"Portugal","Espanha":"Spain","Inglaterra":"England","Itália":"Italy","Alemanha":"Germany","França":"France","Brasil":"Brazil","Turquia":"Turkey","Brasileirão Série A":"Brazilian Série A",
@@ -445,6 +554,18 @@ function frClick(b){const a=b.dataset.a,i=+b.dataset.i,F=S.fb[dt];
   const f=()=>{draw();if(performance.now()-an.t0<an.D)requestAnimationFrame(f);else{an=null;p.h=0;draw();save()}};f();return}}
  rd()}
 function frInput(e){const t=e.target,i=+t.dataset.i,f=t.dataset.f;if(t.dataset.b)S.fb[dt][i][f]=t.value;else{S.pl[i][f]=t.value;draw()}save()}
+let lsb="";
+function board(){const T=S.tm||{},sc=S.score||[0,0],Lt=dirOf("A")>0?"A":"B",Rt=Lt==="A"?"B":"A",nm=t=>(T[t]&&T[t].club)||("Equipa "+t),col=t=>S["c"+t],val=t=>t==="A"?sc[0]:sc[1];
+ const cr=(t,cx)=>{const u=T[t]&&(T[t].badge||BD()[T[t].club]);return `<circle cx="${cx}" cy="-9.4" r="3.9" fill="#fff" fill-opacity=".07" stroke="${col(t)}" stroke-width=".35"/>`+(u?`<image href="${esc(u)}" x="${cx-3}" y="-12.4" width="6" height="6" preserveAspectRatio="xMidYMid meet"/>`:`<circle cx="${cx}" cy="-9.4" r="3.2" fill="${col(t)}"/><text x="${cx}" y="-8.5" text-anchor="middle" font-size="2.3" font-weight="700" fill="${lum(col(t))>.6?"#111":"#fff"}" font-family="Space Grotesk,sans-serif">${esc(T[t]&&T[t].club?ini(T[t].club):t)}</text>`)};
+ const fs=n=>Math.min(3.3,24/Math.max(1,n.length*.64)).toFixed(2),fam='font-family="Space Grotesk,system-ui,sans-serif"';
+ const side=(t,anchor,x)=>{const n=nm(t).toUpperCase(),f=T[t]&&T[t].f;return `<text x="${x}" y="${f?-9.2:-8.6}" text-anchor="${anchor}" font-size="${fs(n)}" font-weight="700" fill="#fff" letter-spacing=".08" ${fam}>${esc(n)}</text>${f?`<text x="${x}" y="-6.4" text-anchor="${anchor}" font-size="1.6" font-weight="700" fill="#8da2be" letter-spacing=".25" ${fam}>${esc(f)}</text>`:""}`};
+ const hh=`<defs><linearGradient id="sbA" x1="0" x2="1"><stop offset="0" stop-color="${col(Lt)}" stop-opacity=".62"/><stop offset="1" stop-color="${col(Lt)}" stop-opacity="0"/></linearGradient><linearGradient id="sbB" x1="1" x2="0"><stop offset="0" stop-color="${col(Rt)}" stop-opacity=".62"/><stop offset="1" stop-color="${col(Rt)}" stop-opacity="0"/></linearGradient><linearGradient id="sbP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a2f"/><stop offset="1" stop-color="#060b15"/></linearGradient></defs>
+<rect x="-4" y="-14" width="113" height="9.6" fill="url(#sbP)"/><rect x="-4" y="-14" width="56.5" height="9.6" fill="url(#sbA)"/><rect x="52.5" y="-14" width="56.5" height="9.6" fill="url(#sbB)"/><rect x="-4" y="-4.7" width="113" height=".35" fill="#fff" fill-opacity=".14"/>
+<rect x="-4" y="-14" width=".9" height="9.6" fill="${col(Lt)}"/><rect x="108.1" y="-14" width=".9" height="9.6" fill="${col(Rt)}"/>
+<path d="M40.5 -13.2H64.5L66 -11.6V-6.9L64.5 -5.3H40.5L39 -6.9V-11.6Z" fill="#04070d" fill-opacity=".92" stroke="#fff" stroke-opacity=".16" stroke-width=".18"/>
+<text x="46.6" y="-6.9" text-anchor="middle" font-size="6.6" font-weight="700" fill="#fff" ${fam}>${val(Lt)}</text><text x="52.5" y="-7.3" text-anchor="middle" font-size="5" font-weight="700" fill="#5d718e" ${fam}>:</text><text x="58.4" y="-6.9" text-anchor="middle" font-size="6.6" font-weight="700" fill="#fff" ${fam}>${val(Rt)}</text>
+${cr(Lt,34)}${cr(Rt,71)}${side(Lt,"end",28.6)}${side(Rt,"start",76.4)}`;
+ if(hh!==lsb){lsb=hh;$("#sb").innerHTML=hh}}
 let lcr="";
 function BD(){try{return JSON.parse(localStorage.getItem("qt:badges")||"{}")}catch(e){return{}}}
 function crests(){let h="";["A","B"].forEach(t=>{const T=S.tm&&S.tm[t],u=T&&(T.badge||BD()[T.club]);if(u)h+=`<image href="${esc(u)}" x="${dirOf(t)>0?1.3:W-15.3}" y="${H/2-7}" width="14" height="14" opacity=".42" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>`});if(h!==lcr){lcr=h;$("#cr").innerHTML=h}}
@@ -460,7 +581,7 @@ const FOF=t=>S.tm[t]?S.tm[t].f:((S.fo&&S.fo[t])||"4-3-3");
 const clx=v=>Math.max(1,Math.min(W-1,v)),cly=v=>Math.max(1,Math.min(H-1,v));
 function tplayers(t){return S.pl.map((p,i)=>({p,k:p.s!==undefined?p.s:100+i})).filter(o=>o.p.t===t).sort((a,b)=>a.k-b.k).map(o=>o.p)}
 const mvP=(p,tx,ty,raw)=>({get:()=>[p.x,p.y],set:(x,y)=>{p.x=x;p.y=y},tx:raw?tx:clx(tx),ty:raw?ty:cly(ty)});
-const mvB=(tx,ty)=>({get:()=>S.ball,set:(x,y)=>{S.ball=[x,y]},tx,ty});
+const mvB=(tx,ty)=>({get:()=>S.ball,set:(x,y)=>{rollBy(x,y);S.ball=[x,y]},tx,ty});
 function animMoves(L,D,cb){if(!L.length)return;D=D||800;fly++;const t0=performance.now(),st=L.map(m=>({m,x0:m.get()[0],y0:m.get()[1]}));
  const f=()=>{const u=Math.min(1,(performance.now()-t0)/D),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;st.forEach(q=>q.m.set(q.x0+(q.m.tx-q.x0)*e,q.y0+(q.m.ty-q.y0)*e));if(u>=1&&cb)cb();draw();if(u<1)requestAnimationFrame(f);else{fly--;save()}};requestAnimationFrame(f)}
 const basePos=(t,f)=>FM[f].map(q=>[fx(t,q[0]*.68),q[1]*H]);
@@ -488,9 +609,106 @@ function rn(){$("#nmp").innerHTML=`<h3>Nomes dos jogadores</h3><label><span>Tama
 $("#bnm").onclick=()=>{const d=$("#nmp");d.hidden=!d.hidden;if(!d.hidden){$("#szp").hidden=true;rn()}};
 $("#nmp").onclick=e=>{const b=e.target.closest("button");if(!b)return;const n=b.dataset.n;if(n==="all"){const v=!(S.hA&&S.hB);S.hA=S.hB=v}else if(n==="A")S.hA=!S.hA;else S.hB=!S.hB;rn();draw();save()};
 $("#nmp").oninput=e=>{if(e.target.id==="rn"){S.ns=+e.target.value;draw();save()}};
+
+// ===== sistemas de jogo =====
+const SYS=[
+{id:"442",f:"4-4-2",ofm:"4-3-3",prof:"media",hi:[1,4],bw:[0,2,6,8],shot:9,bn:[0,2,5,8],
+ tag:["Duas linhas de quatro e dois avançados","Two banks of four and two strikers"],
+ desc:["Quatro defesas, quatro médios (dois centrais e dois alas) e dois avançados. É o sistema mais simétrico: duas linhas compactas de quatro defendem o espaço (defesa à zona) e a dupla de ataque complementa-se — um ataca a profundidade, o outro apoia.","Four defenders, four midfielders (two central, two wide) and two strikers. The most symmetrical system: two compact banks of four defend space (zonal marking) and the strike pair complement each other — one runs in behind, the other drops to link."],
+ w:[["Saída com os dois centrais e os laterais; os médios centrais oferecem-se em apoio.","Os alas abrem na linha lateral e os laterais sobem para dar largura.","Bola no ala: cruzamento para a dupla de avançados, um no primeiro poste e outro no segundo.","Os médios centrais chegam à zona da segunda bola para recuperar e voltar a atacar."],["Build-up through the two centre-backs and full-backs; central midfielders offer support.","Wingers stay wide on the touchline and full-backs push up to add width.","Ball to the winger: cross for the strike pair, one at the near post, one at the far post.","Central midfielders arrive for the second ball to recover it and attack again."]],
+ n:[["As duas linhas de quatro ficam a cerca de 10 m uma da outra: compactas, sem espaço entre linhas.","A equipa desliza em bloco para o lado da bola; o lado contrário fecha por dentro.","Os avançados condicionam o passe central e empurram o adversário para a lateral.","Dentro da área, as duas linhas recuam juntas e protegem o corredor central."],["The two banks of four stay about 10 m apart: compact, no space between the lines.","The team slides as a block towards the ball side; the far side tucks inside.","The strikers block the central pass and force the opponent wide.","Inside the box both lines drop together and protect the central corridor."]],
+ co:[["Arrigo Sacchi","AC Milan · 1987–91",["Levou o 4-4-2 à zona a outro nível: Scudetto 1987-88 e duas Taças dos Campeões seguidas (1989 e 1990). Na meia-final de 1989 o Milan venceu o Real Madrid por 5-0.","Took the zonal 4-4-2 to another level: 1987-88 Scudetto and back-to-back European Cups (1989, 1990). In the 1989 semi-final Milan beat Real Madrid 5-0."]],
+  ["Alex Ferguson","Manchester United · 1998-99",["Triplete: Premier League, Taça de Inglaterra e Liga dos Campeões. A final de 1999 foi ganha ao Bayern por 2-1, com os dois golos marcados nos descontos.","Treble: Premier League, FA Cup and Champions League. The 1999 final was won 2-1 against Bayern, both goals scored in stoppage time."]],
+  ["Claudio Ranieri","Leicester City · 2015-16",["Campeão inglês com 81 pontos, depois de começar a época com apostas de 5000-1 no título: o título mais improvável da história da Premier League.","English champions with 81 points after starting the season at 5000-1 to win the title: the most improbable title in Premier League history."]]]},
+{id:"433",f:"4-3-3",ofm:"4-4-2",prof:"alta",hi:[1,4],bw:[0,2,6,10],shot:9,bn:[0,2,5,8],
+ tag:["Largura nos extremos e triângulos no meio","Width on the wings and triangles in midfield"],
+ desc:["Quatro defesas, um médio-defensivo e dois interiores, com dois extremos e um avançado-centro. Cria triângulos por todo o campo e permite pressão alta, largura nos extremos e superioridade no meio-campo.","Four defenders, a holding midfielder and two interiors, two wingers and a centre-forward. It creates triangles all over the pitch and allows high pressing, width from the wingers and midfield superiority."],
+ w:[["O guarda-redes participa na saída; o médio-defensivo baixa entre os centrais para criar superioridade.","Os interiores ocupam os espaços entre linhas e os laterais sobem por dentro ou por fora.","Os extremos fixam os laterais adversários; o ponta de lança ataca a profundidade.","Triângulos à volta da bola: combinação rápida, rutura nas costas da defesa e finalização."],["The goalkeeper joins the build-up; the holding midfielder drops between the centre-backs to create superiority.","Interiors occupy the spaces between the lines and full-backs overlap or underlap.","Wingers pin the opposing full-backs; the centre-forward attacks the space in behind.","Triangles around the ball: quick combinations, runs in behind and the finish."]],
+ n:[["Pressão alta: avançados e extremos fecham a saída de bola do adversário.","O médio-defensivo cobre o espaço central atrás da pressão.","Se a pressão é batida, a equipa recua para um bloco médio, com os extremos a fechar por dentro.","Perdida a bola, contra-pressão imediata (gegenpressing) para recuperar nos primeiros segundos."],["High press: forwards and wingers close down the opponent's build-up.","The holding midfielder covers the central space behind the press.","If the press is beaten, the team drops into a mid block with wingers tucking inside.","On losing the ball, immediate counter-press (gegenpressing) to win it back within seconds."]],
+ co:[["Johan Cruyff","FC Barcelona · 1988–96",["O \"Dream Team\": quatro campeonatos espanhóis seguidos (1991-94) e a primeira Taça dos Campeões do clube (1992, 1-0 à Sampdoria em Wembley).","The \"Dream Team\": four straight La Liga titles (1991-94) and the club's first European Cup (1992, 1-0 v Sampdoria at Wembley)."]],
+  ["Pep Guardiola","FC Barcelona · 2008–12",["14 troféus em quatro anos. Em 2008-09 ganhou os seis títulos possíveis (sextuple), com um estilo assente na posse de bola.","14 trophies in four years. In 2008-09 it won all six available titles (the sextuple) with a possession-based style."]],
+  ["Jürgen Klopp","Liverpool · 2015–24",["Liga dos Campeões em 2019 e Premier League 2019-20 com 99 pontos, o primeiro título inglês do clube em 30 anos, com pressão alta e transições rápidas.","Champions League in 2019 and the 2019-20 Premier League with 99 points, the club's first league title in 30 years, built on a high press and fast transitions."]]]},
+{id:"4231",f:"4-2-3-1",ofm:"4-4-2",prof:"media",hi:[1,4],bw:[0,2,5,8],shot:10,bn:[0,2,5,8],
+ tag:["Duplo pivô e um 10 entre linhas","Double pivot and a number 10 between the lines"],
+ desc:["Quatro defesas, dois médios-defensivos (duplo pivô), três médios ofensivos atrás de um único avançado. O duplo pivô dá equilíbrio e o trio criativo liga o jogo ao ponta de lança.","Four defenders, two holding midfielders (double pivot), three attacking midfielders behind a lone striker. The double pivot gives balance and the creative trio links play to the striker."],
+ w:[["O duplo pivô recebe dos centrais e distribui; um dos dois pode baixar para ajudar na saída.","O número 10 recebe nas costas dos médios adversários, entre linhas.","Os alas jogam por dentro ou por fora e os laterais dão a largura.","O avançado fixa os centrais; o 10 e os alas atacam o espaço: cruzamento, remate de fora ou passe de rutura."],["The double pivot receives from the centre-backs and distributes; one of them may drop to help the build-up.","The number 10 receives behind the opposing midfield, between the lines.","Wide players cut inside or stay wide while the full-backs provide the width.","The striker pins the centre-backs; the 10 and wide players attack the space: cross, long shot or through ball."]],
+ n:[["Quatro jogadores (o avançado e o trio de trás) pressionam; o duplo pivô fica atrás como cobertura.","O 10 condiciona o médio adversário que organiza o jogo.","Os alas recuam e formam duas linhas de quatro quando o adversário passa o meio-campo (4-4-1-1).","O duplo pivô protege a frente da área, deixando pouco espaço entre linhas."],["Four players (the striker and the attacking trio) press; the double pivot stays behind as cover.","The 10 marks the opposing midfielder who organises play.","Wide players drop back to form two banks of four once the opponent crosses halfway (4-4-1-1).","The double pivot protects the front of the box, leaving little space between the lines."]],
+ co:[["Vicente del Bosque","Espanha · Mundial 2010",["Campeã do Mundo com Busquets e Xabi Alonso no pivô: apenas 8 golos marcados e 2 sofridos, e todas as eliminatórias ganhas por 1-0.","World champions with Busquets and Xabi Alonso as the pivot: only 8 goals scored and 2 conceded, with every knockout tie won 1-0."]],
+  ["Jupp Heynckes","Bayern München · 2012-13",["Triplete (Bundesliga, Taça da Alemanha e Liga dos Campeões). Na Bundesliga: recorde de 91 pontos, 29 vitórias e só 18 golos sofridos.","Treble (Bundesliga, DFB-Pokal and Champions League). In the Bundesliga: a record 91 points, 29 wins and only 18 goals conceded."]],
+  ["José Mourinho","Inter · 2009-10",["Triplete: Serie A, Taça de Itália e Liga dos Campeões (2-0 ao Bayern na final, com dois golos de Milito).","Treble: Serie A, Coppa Italia and Champions League (2-0 v Bayern in the final, two goals from Milito)."]]]},
+{id:"352",f:"3-5-2",ofm:"4-3-3",prof:"baixa",hi:[4,8],bw:[0,2,6,4],shot:10,bn:[0,2,6,9],
+ tag:["Três centrais e alas a todo o corredor","Three centre-backs and wing-backs on the whole flank"],
+ desc:["Três centrais, cinco médios (dois alas e três no meio) e dois avançados. Domina o centro do campo e a largura é feita pelos alas, que sobem e descem todo o corredor.","Three centre-backs, five midfielders (two wing-backs and three in the middle) and two strikers. It dominates the centre and the width comes from the wing-backs, who cover the whole flank."],
+ w:[["Os três centrais iniciam a construção; o central do meio pode sair com bola.","Os alas sobem para a linha lateral e a equipa fica larga.","Os três médios criam superioridade no centro e um deles aparece entre linhas.","Os dois avançados atacam a área; os alas cruzam para o primeiro e segundo poste."],["The three centre-backs start the build-up; the middle one can step out with the ball.","Wing-backs push up to the touchline and the team becomes wide.","The three midfielders create central superiority and one appears between the lines.","The two strikers attack the box; wing-backs cross to the near and far post."]],
+ n:[["Os alas recuam e a equipa passa a 5-3-2: cinco defesas e três médios.","Os três médios fecham o corredor central e obrigam o adversário a ir pelos lados.","Os dois avançados mantêm-se como referência para o contra-ataque.","O bloco fica muito compacto à frente da área: difícil de penetrar por dentro."],["Wing-backs drop and the team becomes a 5-3-2: five defenders and three midfielders.","The three midfielders close the central corridor and force the opponent wide.","The two strikers stay as the outlet for the counter-attack.","The block is very compact in front of the box: hard to break down through the middle."]],
+ co:[["Carlos Bilardo","Argentina · Mundial 1986",["Campeã do Mundo no México com três centrais, cinco médios e Maradona como figura central da equipa.","World champions in Mexico with three centre-backs, five midfielders and Maradona as the team's centrepiece."]],
+  ["Franz Beckenbauer","Alemanha · Mundial 1990",["Campeã do Mundo com um 3-5-2: final ganha por 1-0 à Argentina, golo de Brehme de penálti.","World champions with a 3-5-2: the final was won 1-0 against Argentina, Brehme scoring from the penalty spot."]],
+  ["Antonio Conte","Juventus · 2011–14",["Três Scudetti seguidos. Em 2011-12 terminou a época sem perder e em 2013-14 fez 102 pontos, recorde da Serie A.","Three straight Scudetti. In 2011-12 it finished unbeaten and in 2013-14 it collected 102 points, a Serie A record."]]]},
+{id:"343",f:"3-4-3",ofm:"4-4-2",prof:"media",hi:[4,7],bw:[0,2,5,4],shot:9,bn:[0,2,5,8],
+ tag:["Cinco jogadores na área e alas altos","Five players in the box and high wing-backs"],
+ desc:["Três centrais, quatro médios (dois centrais e dois alas) e três avançados. Grande presença ofensiva: os alas dão largura e os três da frente atacam a área em simultâneo.","Three centre-backs, four midfielders (two central, two wide) and three forwards. Strong attacking presence: wing-backs give width and the front three attack the box together."],
+ w:[["Três centrais e dois médios circulam a bola; os alas ficam altos e largos.","O avançado central fixa os centrais; os extremos descaem por dentro.","Os alas cruzam ou combinam com os extremos, e chegam cinco jogadores à área.","Muitos jogadores perto da área: remate, ressalto e segunda bola."],["Three centre-backs and two midfielders circulate the ball; wing-backs stay high and wide.","The centre-forward pins the centre-backs; the wide forwards drift inside.","Wing-backs cross or combine with the wide forwards, getting five players into the box.","Many players around the box: shot, rebound and second ball."]],
+ n:[["Os alas recuam para formar uma linha de cinco (5-2-3 ou 5-4-1).","Os três da frente fecham os corredores interiores do adversário.","Dois médios protegem a zona central, onde a equipa quer forçar o erro.","Roubada a bola, os três da frente saem em transição rápida."],["Wing-backs drop to form a back five (5-2-3 or 5-4-1).","The front three close the opponent's inside channels.","Two midfielders protect the central zone, where the team wants to force errors.","Once the ball is won, the front three break in fast transition."]],
+ co:[["Antonio Conte","Chelsea · 2016-17",["Campeão inglês com 93 pontos e 30 vitórias, depois de mudar para o 3-4-3 em setembro. Fez uma série de 13 vitórias consecutivas, recorde do clube.","English champions with 93 points and 30 wins after switching to a 3-4-3 in September, including a club-record run of 13 consecutive wins."]],
+  ["Thomas Tuchel","Chelsea · 2020-21",["Campeão da Europa com uma variante 3-4-2-1: final ganha por 1-0 ao Manchester City, golo de Havertz.","European champions with a 3-4-2-1 variant: the final was won 1-0 against Manchester City, Havertz scoring."]],
+  ["Gian Piero Gasperini","Atalanta · 2023-24",["Campeã da Liga Europa com marcação individual em todo o campo: final ganha por 3-0 ao Bayer Leverkusen, com três golos de Lookman.","Europa League winners with all-pitch man-marking: the final was won 3-0 against Bayer Leverkusen, Lookman scoring a hat-trick."]]]},
+{id:"442d",f:"4-4-2 losango",ofm:"4-3-3",prof:"media",hi:[1,4],bw:[0,2,5,8],shot:9,bn:[0,2,5,8],
+ tag:["Sem alas: superioridade no centro","No wingers: superiority in the centre"],
+ desc:["Quatro defesas, um médio-defensivo, dois interiores, um médio ofensivo (o 10) e dois avançados. Sem alas, ganha superioridade no centro; a largura vem dos laterais.","Four defenders, a holding midfielder, two interiors, an attacking midfielder (the 10) and two strikers. With no wingers it wins central superiority; width comes from the full-backs."],
+ w:[["O vértice defensivo (o 6) recebe dos centrais e solta rápido.","Os interiores jogam por dentro e o 10 recebe entre linhas.","Os laterais sobem para dar largura, porque não há alas.","Os dois avançados combinam com o 10 em triângulos curtos dentro da área."],["The base of the diamond (the 6) receives from the centre-backs and releases quickly.","The interiors play inside and the 10 receives between the lines.","Full-backs push up to give width because there are no wingers.","The two strikers combine with the 10 in short triangles inside the box."]],
+ n:[["O losango fecha o centro: quatro jogadores num corredor curto.","O adversário é forçado a jogar pelos lados, onde os laterais o esperam.","O 10 e os avançados pressionam a saída; o 6 cobre atrás.","Em bloco baixo, a equipa recompõe-se num 4-4-2 clássico (os interiores abrem)."],["The diamond shuts the centre: four players in a short corridor.","The opponent is forced wide, where the full-backs wait.","The 10 and strikers press the build-up; the 6 covers behind.","In a low block the team reshapes into a classic 4-4-2 (the interiors move wide)."]],
+ co:[["Carlo Ancelotti","AC Milan · 2002-03",["Liga dos Campeões de 2003, ganha à Juventus nos penáltis em Old Trafford, com Pirlo a pivô e Gattuso, Seedorf e Rui Costa à volta.","2003 Champions League, won on penalties against Juventus at Old Trafford, with Pirlo as the pivot and Gattuso, Seedorf and Rui Costa around him."]],
+  ["Luis Aragonés","Espanha · Euro 2008",["Campeã da Europa com Marcos Senna no vértice do losango: final ganha por 1-0 à Alemanha, golo de Fernando Torres.","European champions with Marcos Senna at the base of the diamond: the final was won 1-0 against Germany, Fernando Torres scoring."]]]},
+{id:"532",f:"5-3-2",ofm:"4-3-3",prof:"baixa",hi:[1,5],bw:[0,3,7,9],shot:10,bn:[0,2,5,8],
+ tag:["Bloco baixo e contra-ataque","Low block and counter-attack"],
+ desc:["Cinco defesas (três centrais e dois alas-laterais), três médios e dois avançados. Sistema de contenção: maior número no último terço defensivo e saída rápida em contra-ataque.","Five defenders (three centre-backs and two wing-backs), three midfielders and two strikers. A containment system: more bodies in the defensive third and a quick exit on the counter-attack."],
+ w:[["Saída pelos três centrais; os alas só sobem quando há espaço.","Os médios ligam rápido aos avançados para saltar a pressão.","Os alas sobem em apoio depois do passe longo ou da bola nas costas.","Dois avançados e um médio chegam à área: transições curtas e verticais."],["Build-up through the three centre-backs; wing-backs only push up when space appears.","Midfielders link quickly to the strikers to skip the press.","Wing-backs join after the long pass or the ball in behind.","Two strikers and a midfielder reach the box: short, vertical transitions."]],
+ n:[["Cinco defesas ocupam toda a largura da área, sem espaços laterais.","Três médios compactos à frente dos centrais protegem o corredor interior.","O líbero (ou central do meio) faz a cobertura das marcações.","Bola recuperada: passe vertical para os dois avançados em contra-ataque."],["Five defenders cover the full width of the box, leaving no space on the flanks.","Three compact midfielders in front of the centre-backs protect the inside channel.","The sweeper (or middle centre-back) covers the markers.","Ball won: vertical pass to the two strikers on the counter-attack."]],
+ co:[["Helenio Herrera","Inter · anos 60",["A \"Grande Inter\" e o catenaccio com líbero: Taças dos Campeões em 1964 (3-1 ao Real Madrid) e 1965 (1-0 ao Benfica), mais duas Taças Intercontinentais.","The \"Grande Inter\" and catenaccio with a sweeper: European Cups in 1964 (3-1 v Real Madrid) and 1965 (1-0 v Benfica), plus two Intercontinental Cups."]],
+  ["Otto Rehhagel","Grécia · Euro 2004",["Campeã da Europa como outsider, com marcação individual e líbero: final ganha por 1-0 a Portugal, golo de Charisteas.","European champions as outsiders, with man-marking and a sweeper: the final was won 1-0 against Portugal, Charisteas scoring."]]]}
+];
+const tx=a=>a[lang==="en"?1:0];
+// geração das cenas da animação
+const DEPS=[[.05,.07,.1,.12],[.2,.34,.46,.54],[.38,.48,.62,.7],[.56,.62,.78,.9]];
+function fpos(f,r,mir,shy){return FM[f].map((q,i)=>{const u0=i===0?r.gk:r.back+Math.max(0,(q[0]-.2)/.48)*r.span,y=Math.max(2,Math.min(H-2,H*(.5+(q[1]-.5)*r.wf)+(shy||0)));return[mir?(1-u0)*W:u0*W,y]})}
+function apos(f,k,hi,mir,sc){const Q=FM[f],pa=f.split(" ")[0].split("-").map(Number),d=pa[0],fw=pa[pa.length-1],g=i=>i===0?0:i<=d?1:i>10-fw?3:2,mn=[0,0,0,0],ct=[0,0,0,0];Q.forEach((q,i)=>{mn[g(i)]+=q[0];ct[g(i)]++});
+ return Q.map((q,i)=>{const gg=g(i);let dp=DEPS[gg][k]+(q[0]-mn[gg]/ct[gg])*.9;if(hi.includes(i))dp+=[0,.04,.1,.1][k];dp*=(sc||1);let y=q[1];if(Math.abs(y-.5)>.25)y=.5+(y-.5)*(1+.08*k);y=Math.max(.06,Math.min(.94,y));return[mir?(1-dp)*W:dp*W,y*H]})}
+function sysScenes(s,mode){const out=[];
+ if(mode==="w"){for(let k=0;k<4;k++){const me=apos(s.f,k,s.hi,false),h=s.bw[k],ball=[me[h][0]+1.4,me[h][1]],r={gk:.04,back:[.3,.26,.2,.16][k],span:[.3,.28,.24,.2][k],wf:[.9,.85,.8,.75][k]},op=fpos(s.ofm==="4-3-3"?"4-4-2":s.ofm,r,true,(ball[1]-H/2)*.28);out.push({me,op,ball,txt:k,h})}
+  const l=out[3];out.push({me:l.me,op:l.op,ball:[W+.6,H/2],txt:3,h:s.shot,goal:1})}
+ else{const P=PR[s.prof];for(let k=0;k<4;k++){const op=apos(s.ofm,k,[1,4],true,.82),h=s.bn[k],ball=[op[h][0]-1.4,op[h][1]],pg=P.back>.3?.08:.012,r={gk:P.gk,back:Math.max(.07,P.back-k*pg),span:Math.max(.2,P.span-k*.03),wf:P.wf},me=fpos(s.f,r,false,(ball[1]-H/2)*.35);
+   let bi=-1,bd=1e9;me.forEach((p,i)=>{if(i===0)return;const dd=Math.hypot(p[0]-ball[0],p[1]-ball[1]);if(dd<bd){bd=dd;bi=i}});me[bi]=[Math.max(2,ball[0]-2.6),ball[1]];out.push({me,op,ball,txt:k,h:bi,pr:1})}
+  const l=out[3];out.push({me:l.me,op:l.op,ball:[l.me[10][0]+1.4,l.me[10][1]],txt:3,h:10,clear:1})}
+ return out}
+let SD=null;
+function sysGrid(){const g=$("#sysg");if(!g)return;g.innerHTML=SYS.map(s=>{const dots=FM[s.f].map((q,i)=>`<circle cx="${(q[0]*.68*105).toFixed(1)}" cy="${(q[1]*68).toFixed(1)}" r="2.6" fill="#2f7bff" stroke="#fff" stroke-width=".5"/>`).join("");
+ return `<button class="sc2" data-sy="${s.id}"><svg viewBox="-3 -3 111 74"><rect x="-3" y="-3" width="111" height="74" fill="#2b7a3a"/>${[...Array(11)].map((_,i)=>i%2?"":`<rect x="${i*10}" y="-3" width="10" height="74" fill="#2f8340"/>`).join("")}<rect x="0" y="0" width="105" height="68" fill="none" stroke="#fff" stroke-width=".5"/><path d="M52.5 0V68" stroke="#fff" stroke-width=".5"/><circle cx="52.5" cy="34" r="9.15" fill="none" stroke="#fff" stroke-width=".5"/>${dots}</svg><em>${lang==="en"?"SEE IT IN ACTION ▶":"VER EM AÇÃO ▶"}</em><b>${s.f}</b><small>${esc(tx(s.tag))}</small></button>`}).join("")}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sy]");if(b)openSys(b.dataset.sy)});
+let sraf=0;
+function openSys(id,mode){const s=SYS.find(x=>x.id===id);if(!s)return;mode=mode||"w";SD={s,mode,sc:sysScenes(s,mode),t0:performance.now(),ci:-1};const m=$("#sysm"),W2=lang==="en";
+ m.hidden=false;m.scrollTop=0;
+ m.innerHTML=`<div class="sysbox"><div class="sysh"><h3>${s.f}</h3><small>${esc(tx(s.tag))}</small><div class="systabs"><button data-sm="w" class="${mode==="w"?"on":""}">${W2?"WITH BALL":"COM BOLA"}</button><button data-sm="n" class="${mode==="n"?"on":""}">${W2?"WITHOUT BALL":"SEM BOLA"}</button></div><button class="sysx" data-sx="1">✕</button></div>
+<div class="sysg2"><div class="sysp"><svg viewBox="-4 -4 113 76" id="sysv">${BGART}<g id="dg"></g></svg><div class="cap" id="syc"></div><div class="stp" id="sys">${[0,1,2,3].map(()=>"<i></i>").join("")}</div></div>
+<div class="sysi"><h4>${W2?"WHAT IS HAPPENING":"O QUE ESTÁ A ACONTECER"}</h4><p>${esc(tx(s.desc))}</p><h4>${mode==="w"?(W2?"WITH THE BALL":"COM BOLA"):(W2?"WITHOUT THE BALL":"SEM BOLA")}</h4><ol id="syo">${tx(s[mode]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol><h4>${W2?"COACHES AND TEAMS":"TREINADORES E EQUIPAS"}</h4>${s.co.map(c=>`<div class="coach"><b>${esc(c[0])}</b><em>${esc(c[1])}</em><span>${esc(tx(c[2]))}</span></div>`).join("")}</div></div></div>`;
+ cancelAnimationFrame(sraf);sraf=requestAnimationFrame(sysFrame)}
+function closeSys(){cancelAnimationFrame(sraf);$("#sysm").hidden=true;SD=null}
+$("#sysm").onclick=e=>{if(e.target.id==="sysm"||e.target.closest("[data-sx]"))closeSys();const b=e.target.closest("[data-sm]");if(b&&SD)openSys(SD.s.id,b.dataset.sm)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#sysm").hidden)closeSys()});
+const sTok=(x,y,n,c,r)=>`<ellipse cx="${(x+.3).toFixed(2)}" cy="${(y+r*.78+.15).toFixed(2)}" rx="${r*.98}" ry="${r*.5}" fill="#000" opacity=".5" filter="url(#sh)"/><circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r}" fill="${c}" stroke="#fff" stroke-width=".22"/><circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r}" fill="url(#tg2)"/><circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r}" fill="url(#tg1)"/><text x="${x.toFixed(2)}" y="${(y+r*.37).toFixed(2)}" text-anchor="middle" font-size="${(r*.95).toFixed(2)}" font-weight="700" fill="#fff" font-family="Space Grotesk,system-ui,sans-serif">${n}</text>`;
+function sysFrame(now){if(!SD||$("#sysm").hidden)return;const sc=SD.sc,n=sc.length,HOLD=700,MV=2300,T=HOLD+MV,tt=(now-SD.t0)%(n*T),i=Math.floor(tt/T),r=tt-i*T,A=sc[i],B=sc[(i+1)%n];
+ let u=r<HOLD?0:(r-HOLD)/MV;const e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,e2=Math.min(1,u/.42),eb=1-Math.pow(1-e2,3),mx=(a,b,k)=>a+(b-a)*k;
+ const me=A.me.map((p,j)=>[mx(p[0],B.me[j][0],e),mx(p[1],B.me[j][1],e)]),op=A.op.map((p,j)=>[mx(p[0],B.op[j][0],e),mx(p[1],B.op[j][1],e)]),ba=[mx(A.ball[0],B.ball[0],eb),mx(A.ball[1],B.ball[1],eb)];
+ const rr=1.5,mode=SD.mode;let h="";
+ // linhas de apoio / pressão
+ if(mode==="w"){const hp=me[A.h]||me[0];const near=me.map((p,j)=>({p,j,d:Math.hypot(p[0]-hp[0],p[1]-hp[1])})).filter(o=>o.j!==A.h&&o.p[0]>=hp[0]-6).sort((a,b)=>a.d-b.d).slice(0,2);near.forEach(o=>{h+=`<path d="M${hp[0]} ${hp[1]}L${o.p[0]} ${o.p[1]}" stroke="#fff" stroke-opacity=".55" stroke-width=".3" stroke-dasharray="1 .8" class="mq" style="${ph(900)}" fill="none"/>`})}
+ else{const L=me.slice(1,1+(SD.s.f.split("-")[0]*1||4));const ds=[...L].sort((a,b)=>a[1]-b[1]);h+=`<polyline points="${ds.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#7dd3fc" stroke-opacity=".7" stroke-width=".35" stroke-dasharray="1.2 .8" class="mq" style="${ph(1100)}"/>`;
+  const pr=me[A.h];if(pr)h+=`<circle cx="${pr[0]}" cy="${pr[1]}" r="${rr+1.1}" fill="none" stroke="#fde047" stroke-width=".35" class="hd2" style="${ph(900)}"/><path d="M${pr[0]} ${pr[1]}L${ba[0]} ${ba[1]}" stroke="#fde047" stroke-opacity=".8" stroke-width=".3" stroke-dasharray=".8 .6" fill="none"/>`}
+ h+=op.map((p,j)=>sTok(p[0],p[1],j+1,"#e5484d",rr)).join("")+me.map((p,j)=>sTok(p[0],p[1],j+1,"#2f7bff",rr)).join("");
+ h+=`<ellipse cx="${(ba[0]+.25).toFixed(2)}" cy="${(ba[1]+1.2).toFixed(2)}" rx="1.1" ry=".35" fill="#000" fill-opacity=".35"/><g transform="translate(${ba[0].toFixed(2)} ${ba[1].toFixed(2)}) scale(${1.3/50})">${BLB}<g transform="rotate(${((now/6)%360).toFixed(1)})">${BLP}</g>${BLT}</g>`;
+ $("#dg").innerHTML=h;
+ if(SD.ci!==A.txt||SD.ck!==i){SD.ci=A.txt;SD.ck=i;const k=A.txt,txt=tx(SD.s[SD.mode])[k];$("#syc").innerHTML=`<b>${lang==="en"?"STEP":"FASE"} ${k+1}/4</b>${esc(txt)}`;document.querySelectorAll("#sys i").forEach((el,j)=>el.classList.toggle("on",j<=k));document.querySelectorAll("#syo li").forEach((el,j)=>el.classList.toggle("on",j===k))}
+ sraf=requestAnimationFrame(sysFrame)}
 load();home();setLang(lang);
 </script>
 </body>
 </html>
-
-</body></html>
