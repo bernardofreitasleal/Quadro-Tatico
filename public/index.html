@@ -44,7 +44,7 @@ h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);m
 #sel{display:flex;gap:6px;align-items:center}#sel input{width:90px}#sel #pn{width:56px}
 #stage{flex:1;min-height:0;position:relative;background:radial-gradient(ellipse at center,#0f1a2e,#070c16)}
 svg#pitch{width:100%;height:100%;display:block;touch-action:none}
-.tk{cursor:grab}.it{pointer-events:none}svg.er .it{pointer-events:all;cursor:pointer}
+.tk{cursor:grab}.it{pointer-events:all;cursor:pointer}
 #ti{position:absolute;z-index:5;width:180px;transform:translate(-4px,-50%)}
 #hint{position:absolute;left:12px;bottom:10px;background:#0b1220e6;color:#cbd5e1;padding:6px 11px;border-radius:8px;font-size:12px;pointer-events:none}
 #dr{position:absolute;right:0;top:0;bottom:0;width:330px;max-width:92%;overflow-y:auto;background:#0f1626f2;border-left:1px solid #22304a;padding:12px;z-index:4}
@@ -93,6 +93,28 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
 #szp h3{margin:0 0 8px;font:700 10px "JetBrains Mono",monospace;letter-spacing:.12em;color:#7f93ad;text-transform:uppercase}
 #szp label{display:grid;grid-template-columns:14px 62px 1fr;gap:8px;align-items:center;margin:8px 0;font-size:13px}#szp i{width:12px;height:12px;border-radius:50%;background:#fff}#szp input{padding:0;accent-color:#10b981}
 #dr label.up{background:#18223a;border:1px solid #2a3a5a;border-radius:8px;padding:6px 9px;cursor:pointer;display:inline-flex;margin-bottom:6px;font-size:13px}
+.it.isl{filter:drop-shadow(0 0 .3px #2bd96b) drop-shadow(0 0 .9px #2bd96b)}
+@keyframes pv{from{stroke-dashoffset:8}to{stroke-dashoffset:-92}}
+@keyframes mq{to{stroke-dashoffset:-2.6}}
+@keyframes hp{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@keyframes zp{0%,100%{fill-opacity:.14}50%{fill-opacity:.32}}
+@keyframes sb{0%,100%{opacity:.72}50%{opacity:1}}
+.pv{stroke-dasharray:8 92;animation:pv 1.7s linear infinite}
+.mq{animation:mq .7s linear infinite}
+.hd2{transform-box:fill-box;transform-origin:center;animation:hp 1.3s ease-in-out infinite}
+.zp{animation:zp 2.4s ease-in-out infinite}
+.sb{animation:sb 1.8s ease-in-out infinite}
+#hint{max-width:62%}
+#stage:has(#dr:not([hidden])) svg#pitch,#stage:has(#tcp:not([hidden])) svg#pitch{width:calc(100% - 330px)}
+#dr,#tcp{position:absolute;right:0;top:0;bottom:0;width:330px;max-width:92%;overflow-y:auto;background:#0f1626f2;border-left:1px solid #22304a;padding:12px;z-index:4}
+#tcp h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#93a0b4;margin:12px 0 6px;display:flex;gap:8px;align-items:center}#tcp h3 i{width:12px;height:12px;border-radius:50%;display:inline-block}
+#tcp select{width:100%;margin:2px 0 8px;background:#18223a;color:#e8edf5;border:1px solid #2a3a5a;border-radius:8px;padding:6px}
+#tcp .tsec{border:1px solid #17233a;background:#0b1424;border-radius:12px;padding:10px;margin-bottom:12px}#tcp .tsec h3{margin-top:0;color:#e8edf5}
+#tcp label{display:block;font:700 10px "JetBrains Mono",monospace;letter-spacing:.1em;color:#7f93ad;text-transform:uppercase;margin:8px 0 4px}
+.tg{display:flex;flex-wrap:wrap;gap:6px}.tg button{font-size:12px!important}
+#nmp{position:absolute;left:12px;top:12px;z-index:6;width:250px;background:#0b1424f2;border:1px solid #1b2c46;border-radius:14px;padding:12px}
+#nmp h3{margin:0 0 8px;font:700 10px "JetBrains Mono",monospace;letter-spacing:.12em;color:#7f93ad;text-transform:uppercase}
+#nmp label{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;margin:8px 0;font-size:13px}#nmp input{padding:0;accent-color:#10b981}#nmp .tg{flex-direction:column}
 </style>
 </head>
 <body>
@@ -114,14 +136,14 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
    <input id="sname" placeholder="Nome do quadro">
    <span class="grp"><button class="t" data-p="A"><i id="dA"></i><span id="lA">Equipa A</span></button><input type="color" id="cA" title="Cor da equipa A"><button class="t" data-p="B"><i id="dB"></i><span id="lB">Equipa B</span></button><input type="color" id="cB" title="Cor da equipa B"><button class="t" data-p="ball">⚽ Bola</button></span>
    <span id="sc" class="grp" hidden><b id="scA"></b><input type="number" id="s1" min="0" max="99"><span>–</span><input type="number" id="s2" min="0" max="99"><b id="scB"></b></span>
-   <span class="grp"><button class="t" id="bpk">Escolher equipas</button><button class="t" id="bdr">Gestão de plantel</button><button class="t" id="bsz">Tamanhos</button><button class="t" id="bex">Exportar plantéis</button></span>
+   <span class="grp"><button class="t" id="bpk">Escolher equipas</button><button class="t" id="bdr">Gestão de plantel</button><button class="t" id="bsz">Tamanhos</button><button class="t" id="bnm">Nomes</button><button class="t" id="btc">Tático</button><button class="t" id="bex">Exportar plantéis</button></span>
    <input type="color" id="dc" value="#ffffff" title="Cor dos desenhos">
    <span id="sel" hidden><input id="pn" type="number" min="0" max="99" placeholder="Nº"><input id="pm" placeholder="Nome (opcional)"></span>
    <span class="sp"></span>
    <button class="t" id="undo">↶ Desfazer</button><button class="t" id="clr">Limpar desenhos</button><button class="t" id="clA">Limpar tudo</button>
    <span class="st" id="st"></span>
   </header>
-  <div id="stage"><svg id="pitch" viewBox="-4 -4 113 76"><g id="bg"></g><g id="cr"></g><g id="fg"></g></svg><input id="ti" hidden maxlength="40" placeholder="Escreve e carrega Enter"><div id="hint" hidden></div><aside id="dr" hidden></aside><div id="szp" hidden><h3>Tamanho dos ícones</h3><label><i id="zA"></i><span>Equipa A</span><input type="range" id="rA" min=".8" max="3.2" step=".05"></label><label><i id="zB"></i><span>Equipa B</span><input type="range" id="rB" min=".8" max="3.2" step=".05"></label><label><i class="zb"></i><span>Bola</span><input type="range" id="rb" min=".6" max="3" step=".05"></label></div>
+  <div id="stage"><svg id="pitch" viewBox="-4 -4 113 76"><g id="bg"></g><g id="cr"></g><g id="fg"></g></svg><input id="ti" hidden maxlength="40" placeholder="Escreve e carrega Enter"><div id="hint" hidden></div><aside id="dr" hidden></aside><aside id="tcp" hidden></aside><div id="nmp" hidden></div><div id="szp" hidden><h3>Tamanho dos ícones</h3><label><i id="zA"></i><span>Equipa A</span><input type="range" id="rA" min=".8" max="3.2" step=".05"></label><label><i id="zB"></i><span>Equipa B</span><input type="range" id="rB" min=".8" max="3.2" step=".05"></label><label><i class="zb"></i><span>Bola</span><input type="range" id="rb" min=".6" max="3" step=".05"></label></div>
 </div>
  </section>
 </div>
@@ -141,7 +163,7 @@ $("#tb").innerHTML=TOOLS.map(t=>`<button data-t="${t[0]}"><svg viewBox="0 0 24 2
 <radialGradient id="vg" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient>
 <radialGradient id="sp"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></radialGradient>
 <radialGradient id="bw" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#ececec"/><stop offset="1" stop-color="#8f8f8f"/></radialGradient><clipPath id="bc"><circle r="50"/></clipPath>
-<pattern id="net" width=".8" height=".8" patternUnits="userSpaceOnUse"><path d="M0 0H.8V.8" fill="none" stroke="#dbe4de" stroke-width=".08"/></pattern></defs>
+<pattern id="net" width=".8" height=".8" patternUnits="userSpaceOnUse"><path d="M0 0H.8V.8" fill="none" stroke="#dbe4de" stroke-width=".08"/></pattern><radialGradient id="sgg"><stop offset="0" stop-color="#3dff8a" stop-opacity=".6"/><stop offset="1" stop-color="#3dff8a" stop-opacity="0"/></radialGradient><linearGradient id="shg"><stop offset="0" stop-color="#3dff8a" stop-opacity="0"/><stop offset=".5" stop-color="#8dffb8" stop-opacity=".9"/><stop offset="1" stop-color="#3dff8a" stop-opacity="0"/></linearGradient><linearGradient id="svg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="sbm" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#svg2)"/></mask></defs>
 <rect x="-4" y="-4" width="113" height="76" fill="#1f5a2b"/>`;
 for(let i=0;i<21;i++)h+=`<rect x="${i*5}" y="0" width="5.02" height="${H}" fill="${i%2?"#3a8a3d":"#33803a"}"/>`;
 h+=`<rect x="0" y="0" width="${W}" height="${H}" fill="#000" filter="url(#gr)" opacity=".35"/><rect x="0" y="0" width="${W}" height="${H}" fill="#fff" filter="url(#gr2)" opacity=".28"/><rect x="0" y="0" width="${W}" height="${H}" fill="url(#vg)"/>
@@ -153,6 +175,8 @@ h+=`<rect x="0" y="0" width="${W}" height="${H}" fill="#000" filter="url(#gr)" o
 $("#bg").innerHTML=h})();
 let lang=(()=>{try{return localStorage.getItem("qt:lang")==="en"?"en":"pt"}catch(e){return"pt"}})(),saves=[],cur=null,S=null,tool="move",place=null,sel=null,drag=null,tmp=null,ink=[],tm;
 const svg=$("#pitch"),blank=()=>({pl:[],ball:null,items:[],cA:"#e02424",cB:"#2563eb"});
+let isel=null,ms=new Set(),mq=null,gd0=null,dk=null,dtm=0,lastP={};
+const dirOf=t=>(S.dir&&S.dir[t])||(t==="A"?1:-1),fx=(t,u)=>dirOf(t)>0?u*W:(1-u)*W;
 function load(){try{saves=JSON.parse(localStorage.getItem("qt:saves")||"[]")}catch(e){saves=[]}}
 function flush(){try{localStorage.setItem("qt:saves",JSON.stringify(saves));$("#st").textContent="Guardado ✓"}catch(e){$("#st").textContent="Não foi possível guardar neste browser"}}
 function save(){cur.data=S;cur.t=Date.now();$("#st").textContent="A guardar…";clearTimeout(tm);tm=setTimeout(flush,350)}
@@ -163,7 +187,7 @@ $("#list").onclick=e=>{const b=e.target.closest("button");if(!b)return;const id=
  if(b.dataset.a==="open")openSave(id);
  if(b.dataset.a==="del"){if(b.dataset.c){saves=saves.filter(s=>s.id!==id);flush();home()}else{b.dataset.c="1";b.textContent="Confirmar?";setTimeout(()=>{b.dataset.c="";b.textContent="Eliminar"},3000)}}};
 $("#mk").onclick=()=>{const s={id:Date.now().toString(36),name:$("#nn").value.trim()||"Clean Sheet",t:Date.now(),data:blank()};saves.push(s);$("#nn").value="";flush();openSave(s.id)};
-function openSave(id){cur=saves.find(s=>s.id===id);if(!cur)return;S=cur.data;S.tm=S.tm||{};S.fb=S.fb||{A:[],B:[]};fsel=null;$("#szp").hidden=true;subSel=null;$("#dr").hidden=true;$("#pk").hidden=true;sel=null;place=null;tool="move";tmp=null;
+function openSave(id){cur=saves.find(s=>s.id===id);if(!cur)return;S=cur.data;S.tm=S.tm||{};S.fb=S.fb||{A:[],B:[]};if(!S.bi){S.bi=1;if(!S.ball)S.ball=[W/2,H/2]}S.items=S.items.filter(i=>i.k!=="spot"||i.a!==undefined);ms=new Set();isel=null;mq=null;$("#tcp").hidden=true;$("#nmp").hidden=true;fsel=null;$("#szp").hidden=true;subSel=null;$("#dr").hidden=true;$("#pk").hidden=true;sel=null;place=null;tool="move";tmp=null;
  $("#home").hidden=true;$("#app").hidden=false;$("#sname").value=cur.name;$("#cA").value=S.cA;$("#cB").value=S.cB;ui();draw();getBadge("A");getBadge("B")}
 $("#back").onclick=()=>{clearTimeout(tm);flush();home()};
 $("#sname").oninput=e=>{cur.name=e.target.value||"Sem nome";save()};
@@ -171,7 +195,7 @@ function ui(){document.querySelectorAll("#tb button").forEach(b=>b.classList.tog
  document.querySelectorAll("[data-p]").forEach(b=>b.classList.toggle("on",b.dataset.p===place));
  $("#dA").style.background=S.cA;$("#dB").style.background=S.cB;$("#cA").value=S.cA;$("#cB").value=S.cB;$("#lA").textContent=(S.tm&&S.tm.A&&S.tm.A.club)||"Equipa A";$("#lB").textContent=(S.tm&&S.tm.B&&S.tm.B.club)||"Equipa B";svg.classList.toggle("er",tool==="erase");{const sc=S.score;$("#sc").hidden=!sc;if(sc){$("#scA").textContent=(S.tm.A&&S.tm.A.club)||"A";$("#scB").textContent=(S.tm.B&&S.tm.B.club)||"B";$("#s1").value=sc[0];$("#s2").value=sc[1]}}
  svg.style.cursor=place?"copy":tool==="move"||tool==="erase"?"default":"crosshair";
- const hm=place?"Clica no campo para largar peças. Esc para sair.":["move","erase","spot","text"].includes(tool)?"":"Clica para começar, move o rato e clica outra vez para fixar no sítio exato. Esc cancela.";$("#hint").textContent=hm;$("#hint").hidden=!hm;
+ const hm=place?"Clica no campo para largar peças. Esc para sair.":tool==="move"?"Arrasta no campo vazio para selecionar vários jogadores. Shift+clique soma ao grupo. Clica numa seta e carrega Delete (ou botão direito) para a apagar.":tool==="spot"?"Clica num jogador ou na bola para ligar o holofote. Duplo clique no jogador apaga-o.":["erase","text"].includes(tool)?"":"Clica para começar, move o rato e clica outra vez para fixar no sítio exato. Esc cancela.";$("#hint").textContent=hm;$("#hint").hidden=!hm;
  const p=S.pl[sel];$("#sel").hidden=!p;if(p){$("#pn").value=p.n;$("#pm").value=p.name}}
 $("#tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;tool=b.dataset.t;place=null;tmp=null;ui();draw()};
 document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{place=place===b.dataset.p?null:b.dataset.p;tool="move";ui()});
@@ -181,46 +205,74 @@ $("#undo").onclick=()=>{S.items.pop();draw();save()};
 const cf=(b,t,f)=>b.onclick=()=>{if(b.dataset.c){b.dataset.c="";b.textContent=t;f()}else{b.dataset.c="1";b.textContent="Confirmar?";setTimeout(()=>{b.dataset.c="";b.textContent=t},3000)}};
 cf($("#clr"),"Limpar desenhos",()=>{S.items=[];draw();save()});cf($("#clA"),"Limpar tudo",()=>{S.pl=[];S.ball=null;S.items=[];sel=null;ui();draw();save()});
 document.addEventListener("keydown",e=>{if($("#app").hidden||e.target.tagName==="INPUT")return;
- if(e.key==="Escape"){tmp=null;place=null;tool="move";ui();draw()}if((e.key==="Delete"||e.key==="Backspace")&&S.pl[sel]){rm(sel);sel=null;ui();draw();save()}});
-function rm(i){if(fsel===i)fsel=null;else if(fsel>i)fsel--;S.pl.splice(i,1);setTimeout(()=>{if(!$("#dr").hidden)rd()},0);S.items=S.items.filter(t=>!(t.k==="link"&&(t.a===i||t.b===i)));S.items.forEach(t=>{if(t.k==="link"){if(t.a>i)t.a--;if(t.b>i)t.b--}})}
+ if(e.key==="Escape"){tmp=null;place=null;tool="move";isel=null;ms=new Set();sel=null;ui();draw()}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="a"){e.preventDefault();ms=new Set(S.pl.map((p,i)=>i));sel=null;isel=null;ui();draw();return}
+ if(e.key==="Delete"||e.key==="Backspace"){if(isel!==null&&S.items[isel]){S.items.splice(isel,1);isel=null;draw();save()}else{const L=ms.size?[...ms]:(S.pl[sel]?[sel]:[]);if(L.length){L.sort((a,b)=>b-a).forEach(i=>rm(i));sel=null;ms=new Set();ui();draw();save()}}}});
+function rm(i){if(fsel===i)fsel=null;else if(fsel>i)fsel--;S.pl.splice(i,1);setTimeout(()=>{if(!$("#dr").hidden)rd()},0);S.items=S.items.filter(t=>!(t.k==="link"&&(t.a===i||t.b===i)));S.items.forEach(t=>{if(t.k==="link"){if(t.a>i)t.a--;if(t.b>i)t.b--}});S.items=S.items.filter(t=>!(t.k==="spot"&&t.a===i));S.items.forEach(t=>{if(t.k==="spot"&&typeof t.a==="number"&&t.a>i)t.a--});ms=new Set();isel=null}
 // desenho
 function wave(a,b,c,d){const L=Math.hypot(c-a,d-b)||1,n=Math.max(6,Math.round(L/.6)),nx=-(d-b)/L,ny=(c-a)/L;let s=`M${a} ${b}`;
  for(let k=1;k<=n;k++){const u=k/n,o=.6*Math.sin(2*Math.PI*u*L/3);s+=`L${a+(c-a)*u+nx*o} ${b+(d-b)*u+ny*o}`}return s}
-function item(it,i){const c=it.c||"#fff",d=` data-d="${i}"`,fam='font-family="Space Grotesk,system-ui,sans-serif"';
- if(it.k==="text")return `<text class="it"${d} x="${it.x}" y="${it.y}" font-size="2.4" font-weight="700" fill="${c}" stroke="#000" stroke-width=".35" paint-order="stroke" ${fam}>${esc(it.t)}</text>`;
- if(it.k==="spot")return `<ellipse class="it"${d} cx="${it.x}" cy="${it.y}" rx="6.5" ry="4.2" fill="url(#sp)" stroke="#fff" stroke-opacity=".6" stroke-width=".15"/>`;
- if(it.k==="zone")return `<rect class="it"${d} x="${Math.min(it.x1,it.x2)}" y="${Math.min(it.y1,it.y2)}" width="${Math.abs(it.x2-it.x1)}" height="${Math.abs(it.y2-it.y1)}" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width=".3"/>`;
- if(it.k==="pen"||it.k==="ink"){const p=it.p.map(q=>q.join(",")).join(" ");return `<g class="it"${d}><polyline points="${p}" fill="none" stroke="transparent" stroke-width="3"/><polyline points="${p}" fill="none" stroke="${c}" stroke-width="${it.k==="ink"?.8:.4}" stroke-opacity="${it.k==="ink"?.8:1}" stroke-linecap="round" stroke-linejoin="round"/></g>`}
+const ph=P=>`animation-duration:${P}ms;animation-delay:-${(performance.now()%P).toFixed(0)}ms`;let gu=0;
+function spotG(it,cl,d){let x,y,r;if(it.a==="b"){if(!S.ball)return"";x=S.ball[0];y=S.ball[1];r=S.rb||1.3}else{const p=S.pl[it.a];if(!p||p.h)return"";x=p.x;y=p.y;r=p.t==="A"?(S.rA||1.5):(S.rB||1.5)}
+ const bw=r*1.7,col="#3dff8a",top=y-30;
+ return `<g class="${cl}"${d}><ellipse cx="${x}" cy="${y+r*.5}" rx="${r*3}" ry="${r*1.3}" fill="url(#sgg)"/><rect x="${x-bw}" y="${top}" width="${bw*2}" height="${y-top}" fill="url(#shg)" mask="url(#sbm)" class="sb" style="${ph(2000)}"/><circle cx="${x}" cy="${y}" r="${r+.9}" fill="none" stroke="${col}" stroke-width=".32" stroke-opacity=".95" class="hd2" style="${ph(1500)}"/><circle cx="${x}" cy="${y}" r="${r+1.6}" fill="none" stroke="${col}" stroke-width=".18" stroke-opacity=".4"/></g>`}
+function item(it,i){const c=it.c||"#fff",d=i<0?' style="pointer-events:none"':` data-d="${i}"`,cl="it"+(i>=0&&i===isel?" isl":""),fam='font-family="Space Grotesk,system-ui,sans-serif"';
+ if(it.k==="text")return `<text class="${cl}"${d} x="${it.x}" y="${it.y}" font-size="2.4" font-weight="700" fill="${c}" stroke="#000" stroke-width=".35" paint-order="stroke" ${fam}>${esc(it.t)}</text>`;
+ if(it.k==="spot")return spotG(it,cl,d);
+ if(it.k==="zone"){const x=Math.min(it.x1,it.x2),y=Math.min(it.y1,it.y2),w=Math.abs(it.x2-it.x1),h=Math.abs(it.y2-it.y1);return `<g class="${cl}"${d}><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" class="zp" style="${ph(2600)}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${c}" stroke-width=".3" stroke-dasharray="1.4 .9" class="mq" style="${ph(900)}"/></g>`}
+ if(it.k==="pen"||it.k==="ink"){const p=it.p.map(q=>q.join(",")).join(" ");return `<g class="${cl}"${d}><polyline points="${p}" fill="none" stroke="transparent" stroke-width="3"/><polyline points="${p}" fill="none" stroke="${c}" stroke-width="${it.k==="ink"?.8:.4}" stroke-opacity="${it.k==="ink"?.8:1}" stroke-linecap="round" stroke-linejoin="round"/>${it.k==="pen"?`<polyline class="pv" pathLength="100" points="${p}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".22" stroke-linecap="round" style="${ph(2600)}"/>`:""}</g>`}
  let x1,y1,x2,y2;
  if(it.k==="link"){const a=S.pl[it.a],b=it.b!==undefined?S.pl[it.b]:{x:it.x2,y:it.y2};if(!a||!b)return"";x1=a.x;y1=a.y;x2=b.x;y2=b.y}else{x1=it.x1;y1=it.y1;x2=it.x2;y2=it.y2}
- const ar=["pass","run","drive","shot"].includes(it.k),w=it.k==="shot"?.7:it.k==="link"?.22:.35,a=Math.atan2(y2-y1,x2-x1),l=it.k==="shot"?3.2:2.3,q=t=>`${x2-l*Math.cos(a+t)},${y2-l*Math.sin(a+t)}`;
- return `<g class="it"${d}><path d="M${x1} ${y1}L${x2} ${y2}" stroke="transparent" stroke-width="3" fill="none"/><path d="${it.k==="drive"?wave(x1,y1,x2,y2):`M${x1} ${y1}L${x2} ${y2}`}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${it.k==="run"?' stroke-dasharray="1.6 1.1"':""}/>${ar?`<polygon points="${x2},${y2} ${q(-.45)} ${q(.45)}" fill="${c}"/>`:""}</g>`}
-function tok(p,i,lb){const f=p.t==="A"?S.cA:S.cB,r=p.t==="A"?(S.rA||1.5):(S.rB||1.5),o=lb||{x:0,y:r+1.4},nm=esc((p.name||"").toUpperCase()),w=nm.length*.78+1.5;
- return `<g class="tk" data-i="${i}"><circle cx="${p.x}" cy="${p.y}" r="${r+.8}" fill="transparent"/>${sel===i?`<circle cx="${p.x}" cy="${p.y}" r="${r+.8}" fill="none" stroke="#2bd96b" stroke-width=".35"/>`:""}<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${f}" stroke="${lum(f)>.6?"#555":"#fff"}" stroke-width=".22"/>${p.n!==""?`<text x="${p.x}" y="${p.y+r*.37}" text-anchor="middle" font-size="${(r*.95).toFixed(2)}" font-weight="700" fill="${lum(f)>.6?"#111":"#fff"}" font-family="Space Grotesk,system-ui,sans-serif" pointer-events="none">${esc(p.n)}</text>`:""}${nm?`<g transform="translate(${p.x+o.x} ${p.y+o.y}) skewX(-12)" pointer-events="none"><rect x="${-w/2}" y="-.85" width="${w}" height="1.7" rx=".3" fill="#0a0a0a" fill-opacity=".92"/><text y=".42" text-anchor="middle" font-size="1.15" font-weight="700" font-style="italic" fill="#fff" font-family="Space Grotesk,system-ui,sans-serif">${nm}</text></g>`:""}</g>`}
-function draw(){const L=labels();crests();let h=S.items.map(item).join("")+ink.map(item).join("")+(tmp?item(tmp,-1):"")+S.pl.map((p,i)=>p.h?"":tok(p,i,L[i])).join("")+ghosts();
+ const k=it.k,ar=["pass","run","drive","shot"].includes(k),w=k==="shot"?.75:k==="link"?.24:k==="line"?.3:.36,a=Math.atan2(y2-y1,x2-x1),l=k==="shot"?3.4:2.5,xe=ar?x2-.72*l*Math.cos(a):x2,ye=ar?y2-.72*l*Math.sin(a):y2,
+  dp=k==="drive"?wave(x1,y1,xe,ye):`M${x1} ${y1}L${xe} ${ye}`,hit=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="transparent" stroke-width="3" fill="none"/>`,gid="ag"+(gu++),
+  P=(sw,o,wd,ex)=>`<path d="${dp}" fill="none" stroke="${sw}" stroke-opacity="${o}" stroke-width="${wd}" stroke-linecap="round"${ex||""}/>`;let body;
+ if(k==="run")body=P(c,.18,w*3.4)+P(c,1,w,` stroke-dasharray="1.5 1.1" class="mq" style="${ph(700)}"`);
+ else if(k==="link")body=P(c,.9,w,` stroke-dasharray=".5 .9" class="mq" style="${ph(900)}"`);
+ else{const st=k==="shot"?`url(#${gid})`:c,df=k==="shot"?`<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${c}" stop-opacity=".25"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>`:"",pp=k==="shot"?900:1700;
+  body=df+P(c,.16,w*3.6)+P(c,.2,w*2)+P(st,1,w)+P(c,.5,w*2.4,` pathLength="100" class="pv" style="${ph(pp)}"`)+P("#fff",.9,w*.75,` pathLength="100" class="pv" style="${ph(pp)}"`)}
+ const q=t=>`${x2-l*Math.cos(a+t)},${y2-l*Math.sin(a+t)}`,hd=ar?`<polygon class="hd2" points="${x2},${y2} ${q(-.42)} ${x2-.72*l*Math.cos(a)},${y2-.72*l*Math.sin(a)} ${q(.42)}" fill="${c}" style="${ph(1300)}"/>`:"";
+ return `<g class="${cl}"${d}>${hit}${body}${hd}</g>`}
+function tok(p,i,lb){const f=p.t==="A"?S.cA:S.cB,r=p.t==="A"?(S.rA||1.5):(S.rB||1.5),ns=S.ns||1,o=lb||{x:0,y:r+.5+.9*ns},nm=(p.t==="A"?S.hA:S.hB)?"":esc((p.name||"").toUpperCase()),w=nm.length*.78+1.5;
+ return `<g class="tk" data-i="${i}"><circle cx="${p.x}" cy="${p.y}" r="${r+.8}" fill="transparent"/>${sel===i||ms.has(i)?`<circle cx="${p.x}" cy="${p.y}" r="${r+.8}" fill="none" stroke="#2bd96b" stroke-width=".35"/>`:""}<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${f}" stroke="${lum(f)>.6?"#555":"#fff"}" stroke-width=".22"/>${p.n!==""?`<text x="${p.x}" y="${p.y+r*.37}" text-anchor="middle" font-size="${(r*.95).toFixed(2)}" font-weight="700" fill="${lum(f)>.6?"#111":"#fff"}" font-family="Space Grotesk,system-ui,sans-serif" pointer-events="none">${esc(p.n)}</text>`:""}${nm?`<g transform="translate(${p.x+o.x} ${p.y+o.y}) skewX(-12) scale(${ns})" pointer-events="none"><rect x="${-w/2}" y="-.85" width="${w}" height="1.7" rx=".3" fill="#0a0a0a" fill-opacity=".92"/><text y=".42" text-anchor="middle" font-size="1.15" font-weight="700" font-style="italic" fill="#fff" font-family="Space Grotesk,system-ui,sans-serif">${nm}</text></g>`:""}</g>`}
+function draw(){const L=labels();crests();let h=S.items.map(item).join("")+ink.map(o=>item(o,-1)).join("")+(tmp?item(tmp,-1):"")+S.pl.map((p,i)=>p.h?"":tok(p,i,L[i])).join("")+ghosts()+(mq?`<rect x="${Math.min(mq.x0,mq.x1)}" y="${Math.min(mq.y0,mq.y1)}" width="${Math.abs(mq.x1-mq.x0)}" height="${Math.abs(mq.y1-mq.y0)}" fill="#2bd96b" fill-opacity=".12" stroke="#2bd96b" stroke-width=".25" stroke-dasharray="1 .6" pointer-events="none"/>`:"");
  if(S.ball){const[x,y]=S.ball;h+=`<g class="tk" data-b="1"><circle cx="${x}" cy="${y}" r="${(S.rb||1.3)+1}" fill="transparent"/><ellipse cx="${x+.25}" cy="${y+(S.rb||1.3)*.95}" rx="${(S.rb||1.3)*.85}" ry="${(S.rb||1.3)*.27}" fill="#000" fill-opacity=".3"/><g transform="translate(${x} ${y}) scale(${(S.rb||1.3)/50})" pointer-events="none">${BL}</g></g>`}
  $("#fg").innerHTML=h}
 function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return[q.x,q.y]}
 function openText(e,x,y){const r=$("#stage").getBoundingClientRect(),i=$("#ti");let ok=1;i.hidden=false;i.value="";i.style.left=(e.clientX-r.left)+"px";i.style.top=(e.clientY-r.top)+"px";setTimeout(()=>i.focus(),0);
  const done=c=>{if(!ok)return;ok=0;i.hidden=true;if(c&&i.value.trim()){S.items.push({k:"text",x,y,t:i.value.trim(),c:$("#dc").value});draw();save()}};
  i.onkeydown=v=>{if(v.key==="Enter")done(1);if(v.key==="Escape")done(0)};i.onblur=()=>done(1)}
-svg.addEventListener("pointerdown",e=>{if(fly)return;const[x,y]=pt(e),t=e.target.closest("[data-i],[data-b],[data-d]"),c=$("#dc").value;
- if(place){if(place==="ball")S.ball=[x,y];else{S.pl.push({t:place,x,y,n:String(S.pl.filter(q=>q.t===place).length+1),name:""});sel=S.pl.length-1;ui();if(!$("#dr").hidden){dt=place;rd()}}draw();save();return}
- if(tool==="erase"){if(!t)return;if(t.dataset.i!==undefined){rm(+t.dataset.i);sel=null;ui()}else if(t.dataset.b)S.ball=null;else S.items.splice(+t.dataset.d,1);draw();save();return}
+svg.addEventListener("pointerdown",e=>{if(e.button===2||fly)return;const[x,y]=pt(e),t=e.target.closest("[data-i],[data-b],[data-d]"),c=$("#dc").value;
+ if(place){if(place==="ball")S.ball=[x,y];else{S.pl.push({t:place,x,y,n:String(S.pl.filter(q=>q.t===place).length+1),name:""});sel=S.pl.length-1;ms=new Set([sel]);ui();if(!$("#dr").hidden){dt=place;rd()}}draw();save();return}
+ if(t&&(t.dataset.i!==undefined||t.dataset.b)&&(tool==="move"||tool==="spot")){const k=t.dataset.b?"b":+t.dataset.i,n=performance.now();if(dk===k&&n-dtm<420){dk=null;const j=S.items.findIndex(q=>q.k==="spot"&&q.a===k);if(j>=0){S.items.splice(j,1);isel=null;draw();save();return}}else{dk=k;dtm=n}}
+ if(tool==="erase"){if(!t)return;if(t.dataset.i!==undefined){rm(+t.dataset.i);sel=null;ui()}else if(t.dataset.b){S.ball=null;S.items=S.items.filter(q=>!(q.k==="spot"&&q.a==="b"))}else if(+t.dataset.d>=0)S.items.splice(+t.dataset.d,1);isel=null;draw();save();return}
  if(tool==="text"){e.preventDefault();openText(e,x,y);return}
- if(tool==="spot"){S.items.push({k:"spot",x,y});draw();save();return}
+ if(tool==="spot"){const k=t&&t.dataset.b?"b":t&&t.dataset.i!==undefined?+t.dataset.i:null;if(k!==null&&!S.items.some(q=>q.k==="spot"&&q.a===k))S.items.push({k:"spot",a:k});draw();save();return}
  if(tmp&&tool!=="move"){if(tmp.p)tmp.p.push([x,y]);else{tmp.x2=x;tmp.y2=y}fin(e);return}
  svg.setPointerCapture(e.pointerId);
- if(tool==="move"){if(t&&t.dataset.i!==undefined){sel=drag=+t.dataset.i;pickTok(sel)}else if(t&&t.dataset.b)drag="b";else sel=null;ui();draw();return}
+ if(tool==="move"){const ak=e.shiftKey||e.ctrlKey||e.metaKey;
+  if(t&&t.dataset.i!==undefined){const i=+t.dataset.i;isel=null;
+   if(ak){ms.has(i)?ms.delete(i):ms.add(i);sel=ms.has(i)?i:null;ui();draw();return}
+   if(ms.size>1&&ms.has(i)){sel=i;drag="g";gd0={x,y,o:[...ms].map(k=>[k,S.pl[k].x,S.pl[k].y])}}
+   else{ms=new Set([i]);sel=drag=i;pickTok(i)}}
+  else if(t&&t.dataset.b){drag="b";isel=null}
+  else if(t&&t.dataset.d!==undefined){isel=+t.dataset.d;ms=new Set();sel=null}
+  else{isel=null;if(!ak){ms=new Set();sel=null}mq={x0:x,y0:y,x1:x,y1:y,base:new Set(ms)};drag="m"}
+  ui();draw();return}
  if(tool==="link"){if(t&&t.dataset.i!==undefined)tmp={k:"link",a:+t.dataset.i,c,x2:x,y2:y,f:1,dn:[x,y]}}
  else if(tool==="pen"||tool==="ink")tmp={k:tool,c,p:[[x,y]],f:1,dn:[x,y]};else tmp={k:tool,c,x1:x,y1:y,x2:x,y2:y,f:1,dn:[x,y]};draw()});
 svg.addEventListener("pointermove",e=>{if(drag===null&&!tmp)return;let[x,y]=pt(e);x=Math.max(-3,Math.min(W+3,x));y=Math.max(-3,Math.min(H+3,y));
- if(tmp){if(tmp.p)tmp.p.push([x,y]);else{tmp.x2=x;tmp.y2=y}if(tmp.f&&Math.hypot(x-tmp.dn[0],y-tmp.dn[1])>3)tmp.dr=1}else if(drag==="b")S.ball=[x,y];else{S.pl[drag].x=x;S.pl[drag].y=y}draw()});
+ if(tmp){if(tmp.p)tmp.p.push([x,y]);else{tmp.x2=x;tmp.y2=y}if(tmp.f&&Math.hypot(x-tmp.dn[0],y-tmp.dn[1])>3)tmp.dr=1}
+ else if(drag==="b")S.ball=[x,y];
+ else if(drag==="g"){let lx=-1e9,hx=1e9,ly=-1e9,hy=1e9;gd0.o.forEach(([k,ox,oy])=>{lx=Math.max(lx,-3-ox);hx=Math.min(hx,W+3-ox);ly=Math.max(ly,-3-oy);hy=Math.min(hy,H+3-oy)});const dx=Math.max(lx,Math.min(hx,x-gd0.x)),dy=Math.max(ly,Math.min(hy,y-gd0.y));gd0.o.forEach(([k,ox,oy])=>{S.pl[k].x=ox+dx;S.pl[k].y=oy+dy})}
+ else if(drag==="m"){mq.x1=x;mq.y1=y;const x0=Math.min(mq.x0,x),x1=Math.max(mq.x0,x),y0=Math.min(mq.y0,y),y1=Math.max(mq.y0,y);ms=new Set(mq.base);S.pl.forEach((p,i)=>{if(!p.h&&p.x>=x0&&p.x<=x1&&p.y>=y0&&p.y<=y1)ms.add(i)});sel=ms.size===1?[...ms][0]:null}
+ else if(drag!==null)if(S.pl[drag]){S.pl[drag].x=x;S.pl[drag].y=y}
+ draw()});
 function fin(e){const o=tmp;tmp=null;delete o.f;delete o.dn;delete o.dr;if(o.k==="link"){const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&el.closest("[data-i]");if(g&&+g.dataset.i!==o.a)S.items.push({k:"link",a:o.a,b:+g.dataset.i,c:o.c})}
  else if(o.k==="ink"){ink.push(o);setTimeout(()=>{ink=ink.filter(v=>v!==o);draw()},2500)}
  else if(o.p?o.p.length>2:Math.hypot(o.x2-o.x1,o.y2-o.y1)>1.2)S.items.push(o);save();draw()}
 const up=e=>{if(tmp&&tmp.f){tmp.f=0;if(tmp.dr)fin(e)}
- if(drag!==null)save();drag=null;draw()};
+ if(drag!==null)save();const wd=drag;drag=null;mq=null;gd0=null;if(wd==="m")ui();draw()};
+svg.addEventListener("contextmenu",e=>{e.preventDefault();const t=e.target.closest("[data-d]");if(!t)return;const d=+t.dataset.d;if(d>=0&&S.items[d]){S.items.splice(d,1);isel=null;draw();save()}});
 svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
 const LG=[["🇵🇹","Portugal","Liga Portugal","Benfica e30613|Sporting CP 00985f|FC Porto 003f87|SC Braga e2001a|Vitória SC f2f2f2|Rio Ave 008a3e|FC Famalicão 0a3b8f|Gil Vicente d6001c|Moreirense 007a3d|Estoril Praia ffd400|Casa Pia 111111|Arouca f5d000|Nacional 111111|Santa Clara d71920|Alverca e11b22|Estrela da Amadora 00843d|AVS 003b7a|Tondela 00a650"],
 ["🇪🇸","Espanha","LaLiga","Real Madrid f2f2f2|FC Barcelona a50044|Atlético de Madrid cb3524|Athletic Club ee2523|Real Sociedad 0067b1|Villarreal ffe114|Real Betis 0bb363|Sevilla f2f2f2|Valencia f2f2f2|Celta de Vigo 8ac3ee|Osasuna d91a21|Getafe 005999|Rayo Vallecano f2f2f2|Girona e1121b|Mallorca e20613|Alavés 0761af|Espanyol 007fc8|Elche f2f2f2|Levante b4001e|Real Oviedo 0050a5"],
@@ -240,7 +292,7 @@ function exportSq(){const txt=JSON.stringify(G());let o=document.getElementById(
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#bex"))exportSq()});
 function gs(t){const T=S.tm[t];try{const g=G();g[T.club]={f:T.f,pl:T.pl};localStorage.setItem("qt:squads",JSON.stringify(g))}catch(e){}}
 function cl(i){let c=[];try{c=JSON.parse(localStorage.getItem("qt:custom")||"{}")[i]||[]}catch(e){}return LG[i][3].split("|").map(x=>({name:x.slice(0,-7),c:"#"+x.slice(-6)})).concat(c)}
-function build(t,an2){const T=S.tm[t],old=S.pl.filter(p=>p.t===t&&p.s!==undefined);S.pl=S.pl.filter(p=>p.t!==t);S.items=S.items.filter(i=>i.k!=="link");sel=null;FM[T.f].forEach((q,i)=>S.pl.push({t,s:i,x:(t==="A"?q[0]*.68:1-q[0]*.68)*W,y:q[1]*H,n:T.pl[i].n,name:T.pl[i].name}));if(an2)flyIn(t,old)}
+function build(t,an2){const T=S.tm[t],old=S.pl.filter(p=>p.t===t&&p.s!==undefined);S.pl=S.pl.filter(p=>p.t!==t);S.items=S.items.filter(i=>i.k!=="link"&&!(i.k==="spot"&&i.a!=="b"));ms=new Set();isel=null;sel=null;FM[T.f].forEach((q,i)=>S.pl.push({t,s:i,x:fx(t,q[0]*.68),y:q[1]*H,n:T.pl[i].n,name:T.pl[i].name}));if(an2)flyIn(t,old)}
 function setTeam(t,c){const g=G()[c.name];S.tm[t]={club:c.name,f:g?g.f:"4-3-3",pl:g?JSON.parse(JSON.stringify(g.pl)):Array.from({length:11},(_,i)=>({n:String(i+1),name:""}))};S["c"+t]=c.c;build(t,true);subSel=null;ui();draw();save();getBadge(t);if(!$("#dr").hidden)rd()}
 function rp(){$("#c1").innerHTML=LG.map((l,i)=>`<button class="o${i===pc?" on":""}" data-c="${i}">${l[0]} ${l[1]}</button>`).join("");
  $("#c2").innerHTML=`<button class="o on">${LG[pc][2]}</button>`;
@@ -257,9 +309,9 @@ $("#pk").onclick=e=>{const b=e.target.closest("button");if(!b)return;
 $("#bpk").onclick=()=>{gm=0;$("#pk").hidden=false;rp()};
 $("#mg").onclick=()=>{gm=1;gd={A:null,B:null};ps="A";$("#pkm").textContent="";$("#pk").hidden=false;rp()};
 $("#s1").oninput=$("#s2").oninput=()=>{S.score=[+$("#s1").value||0,+$("#s2").value||0];save()};
-$("#bsz").onclick=()=>{const d=$("#szp");d.hidden=!d.hidden;if(!d.hidden){$("#rA").value=S.rA||1.5;$("#rB").value=S.rB||1.5;$("#rb").value=S.rb||1.3;$("#zA").style.background=S.cA;$("#zB").style.background=S.cB}};
+$("#bsz").onclick=()=>{const d=$("#szp");d.hidden=!d.hidden;if(!d.hidden)$("#nmp").hidden=true;if(!d.hidden){$("#rA").value=S.rA||1.5;$("#rB").value=S.rB||1.5;$("#rb").value=S.rb||1.3;$("#zA").style.background=S.cA;$("#zB").style.background=S.cB}};
 ["rA","rB","rb"].forEach(k=>$("#"+k).oninput=e=>{S[k]=+e.target.value;draw();save()});
-$("#bdr").onclick=()=>{const d=$("#dr");d.hidden=!d.hidden;if(!d.hidden)rd()};
+$("#bdr").onclick=()=>{const d=$("#dr");d.hidden=!d.hidden;if(!d.hidden){$("#tcp").hidden=true;rd()}};
 // substituições com animação
 function ghosts(){if(!an)return"";const u=Math.min((performance.now()-an.t0)/an.D,1),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,g=(q,fy,ty,o)=>`<g opacity="${o}" pointer-events="none">${tok({...q,x:an.x,y:fy+(ty-fy)*e},-1)}</g>`;
  return g(an.o,an.y,an.ey,1-e)+g(an.n,an.ey,an.y,e)}
@@ -295,10 +347,10 @@ const BL=(()=>{const R=Math.PI/180,pg=(cx,cy,r,a0)=>[0,1,2,3,4].map(j=>(cx+r*Mat
  o+='</g><g stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round">';
  for(let k=0;k<5;k++){const a=(-90+72*k)*R;o+=`<path d="M${(17*Math.cos(a)).toFixed(1)} ${(17*Math.sin(a)).toFixed(1)}L${(30*Math.cos(a)).toFixed(1)} ${(30*Math.sin(a)).toFixed(1)}"/>`}
  return o+`</g></g><polygon points="${pg(0,0,18,-90)}" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="-16" cy="-24" rx="14" ry="8" fill="#fff" fill-opacity=".35" transform="rotate(-35 -16 -24)"/><circle r="49.3" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.4"/>`})();
-function flyIn(t,old){const ps=S.pl.filter(p=>p.t===t&&p.s!==undefined).sort((a,b)=>a.s-b.s),t0=performance.now(),D=800,GP=190;
- const st=ps.map((p,i)=>{const o=old.find(q=>q.s===p.s);return{p,tx:p.x,ty:p.y,fx:o?o.x:(t==="A"?-6:W+6),fy:o?o.y:p.y,d:i*GP}});
+function flyIn(t,old){const ps=S.pl.filter(p=>p.t===t&&p.s!==undefined).sort((a,b)=>a.s-b.s),t0=performance.now(),D=560,GP=70;
+ const st=ps.map((p,i)=>{const o=old.find(q=>q.s===p.s);return{p,tx:p.x,ty:p.y,fx:o?o.x:(dirOf(t)>0?-6:W+6),fy:o?o.y:p.y,d:i*GP}});
  st.forEach(q=>{q.p.x=q.fx;q.p.y=q.fy});fly++;
- const end=t0+(ps.length-1)*GP+D,f=()=>{const n=performance.now();st.forEach(q=>{const u=Math.max(0,Math.min(1,(n-t0-q.d)/D)),c=1.3,e=1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2);q.p.x=q.fx+(q.tx-q.fx)*e;q.p.y=q.fy+(q.ty-q.fy)*e});draw();
+ const end=t0+(ps.length-1)*GP+D,f=()=>{const n=performance.now();st.forEach(q=>{const u=Math.max(0,Math.min(1,(n-t0-q.d)/D)),e=1-Math.pow(1-u,4);q.p.x=q.fx+(q.tx-q.fx)*e;q.p.y=q.fy+(q.ty-q.fy)*e});draw();
   if(n<end)requestAnimationFrame(f);else{st.forEach(q=>{q.p.x=q.tx;q.p.y=q.ty});fly--;draw();save()}};requestAnimationFrame(f)}
 document.addEventListener("selectstart",e=>{const n=e.target.nodeType===3?e.target.parentElement:e.target;if(!n||!n.closest("input,textarea"))e.preventDefault()});
 document.addEventListener("dragstart",e=>e.preventDefault());
@@ -330,6 +382,10 @@ const EN={"ANÁLISE DE JOGO · QUADRO TÁTICO":"MATCH ANALYSIS · TACTICAL BOARD
 "Cola aqui a lista copiada de um site: número, posição e nome, um jogador por linha":"Paste a list copied from a website: number, position and name, one player per line",
 "Escolhe primeiro as equipas em “Escolher equipas”.":"First pick the teams under “Choose teams”.","Agora carrega em ⇄ de um suplente.":"Now click ⇄ on a substitute.","Carrega em ⇄ de um titular (ou no jogador no campo) e depois em ⇄ de um suplente.":"Click ⇄ on a starter (or the player on the pitch), then ⇄ on a substitute.",
 "A procurar na Wikipédia…":"Searching Wikipedia…","Jogadores em campo":"Players on pitch","Banco":"Bench","＋ Adicionar ao banco":"＋ Add to bench","Tamanhos":"Sizes","Carregar emblema":"Upload crest","Tamanho dos ícones":"Icon size","Bola":"Ball","Agora carrega em ⇄ de um jogador do banco.":"Now click ⇄ on a bench player.","Carrega em ⇄ num jogador do campo e depois em ⇄ num jogador do banco.":"Click ⇄ on a pitch player, then ⇄ on a bench player.","Os jogadores aparecem aqui à medida que os colocas no campo.":"Players appear here as you place them on the pitch.","A Wikipédia não respondeu. Isto só funciona no teu site da Cloudflare, não no link do Claude.":"Wikipedia did not respond. This only works on your own Cloudflare site, not on the Claude link."};
+Object.assign(EN,{"Nomes":"Names","Tático":"Tactics","Nomes dos jogadores":"Player names","Tamanho":"Size","Ocultar todos os nomes":"Hide all names","Ocultar nomes da Equipa A":"Hide Team A names","Ocultar nomes da Equipa B":"Hide Team B names","Campo":"Pitch","⇄ Inverter lados":"⇄ Swap sides","Sem equipas escolhidas, o 1.º jogador colocado de cada equipa é o guarda-redes.":"With no teams chosen, the first player placed for each team is the goalkeeper.","Formação":"Formation","Pressão":"Pressing","Cantos (a equipa ataca)":"Corners (team attacking)","Canto esquerdo":"Left corner","Canto direito":"Right corner","Bloco da equipa":"Team block","▲ Subir equipa":"▲ Push team up","▼ Descer equipa":"▼ Drop team back",
+"Posição base":"Base position","Pressão alta":"High press","Gegenpressing":"Gegenpressing","Bloco médio":"Mid block","Bloco baixo":"Low block","Pressão individual":"Man-to-man press","Armadilha ↑":"Trap ↑","Armadilha ↓":"Trap ↓",
+"Volta à formação inicial, com a equipa no seu meio-campo.":"Back to the starting formation, with the team in its own half.","Linha defensiva subida e avançados a pressionar a saída de bola adversária junto à área dela. Recupera-se a bola perto da baliza contrária, mas há risco nas costas da defesa.":"High defensive line and forwards pressing the opponent's build-up near their box. The ball is won near the opposition goal, but there is risk behind the defence.","Reação imediata à perda da bola: a equipa fecha-se junto à bola, compacta e subida, para recuperar nos primeiros segundos.":"Immediate reaction to losing the ball: the team closes in around it, compact and high, to win it back within seconds.","Equipa organizada à volta do meio-campo; só pressiona quando a bola entra na sua zona, com linhas curtas e compactas.":"Team organised around the halfway line; it only presses when the ball enters its zone, with short, compact lines.","Equipa recuada perto da própria área, muito compacta e estreita, a proteger o espaço nas costas e à frente da defesa.":"Team deep near its own box, very compact and narrow, protecting the space behind and in front of the defence.","Cada jogador marca um adversário (homem a homem), colocado do lado da própria baliza.":"Each player marks an opponent (man to man), positioned goal-side.","Bloco médio-alto deslocado para o flanco de cima: empurra o adversário para a linha lateral e fecha o centro.":"Mid-high block shifted to the top flank: pushes the opponent towards the touchline and closes the centre.","Bloco médio-alto deslocado para o flanco de baixo: empurra o adversário para a linha lateral e fecha o centro.":"Mid-high block shifted to the bottom flank: pushes the opponent towards the touchline and closes the centre.",
+"Arrasta no campo vazio para selecionar vários jogadores. Shift+clique soma ao grupo. Clica numa seta e carrega Delete (ou botão direito) para a apagar.":"Drag on the empty pitch to select several players. Shift+click adds to the group. Click an arrow and press Delete (or right-click) to remove it.","Clica num jogador ou na bola para ligar o holofote. Duplo clique no jogador apaga-o.":"Click a player or the ball to turn the spotlight on. Double-click the player to remove it."});
 const RX=[[/^Atualizado (.+)$/,"Updated $1"],[/^(\d+) quadros$/,"$1 boards"],[/^Importados da Wikipédia \((.+)\): (\d+) jogadores\. Confirma os nomes\.$/,"Imported from Wikipedia ($1): $2 players. Please check the names."],[/^Importados (\d+) jogadores\.$/,"Imported $1 players."],[/^Só consegui ler (\d+) jogadores\..*$/,"I could only read $1 players. Use one line per player, starting with the number."],[/^Não encontrei o plantel de (.+) \((.+)\)\. Usa Colar plantel\.$/,"Could not find the squad of $1 ($2). Use Paste squad."]];
 function toEN(t){if(EN[t])return EN[t];const f=/^([\u{1F1E6}-\u{1F1FF}]{2}) (.+)$/u.exec(t);if(f&&EN[f[2]])return f[1]+" "+EN[f[2]];for(const[r,v]of RX)if(r.test(t))return t.replace(r,v);return null}
 function trT(n){const v=n.nodeValue;if(!v||!v.trim())return;if(lang==="en"){if(n.__en===v)return;const t=toEN(v.trim());if(t){n.__pt=v;n.__en=v.replace(v.trim(),()=>t);n.nodeValue=n.__en}}else if(n.__en!==undefined&&n.__en===v){n.nodeValue=n.__pt;n.__en=undefined}}
@@ -340,11 +396,11 @@ new MutationObserver(ms=>ms.forEach(m=>{if(m.type==="childList")m.addedNodes.for
 function setLang(l){lang=l;try{localStorage.setItem("qt:lang",l)}catch(e){}document.documentElement.lang=l;document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));walk(document.body);if(!$("#home").hidden)home()}
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 const LP=new WeakMap();let lraf=0;
-const cand=(r,w)=>{const a=r+1.4,q=r+w/2+.5;return[[0,a],[0,-a],[q,0],[-q,0],[0,a+2],[0,-a-2],[q,a],[-q,a],[q,-a],[-q,-a],[0,a+4],[0,-a-4]]};
+const cand=(r,w,ns)=>{const a=r+.5+.9*ns,q=r+w/2+.5;return[[0,a],[0,-a],[q,0],[-q,0],[0,a+2],[0,-a-2],[q,a],[-q,a],[q,-a],[-q,-a],[0,a+4],[0,-a-4]]};
 function labels(){const out=[],boxes=[],rr=p=>p.t==="A"?(S.rA||1.5):(S.rB||1.5),C=S.pl.map(p=>p.h?null:{x:p.x,y:p.y,r:rr(p)});let mv=0;
- if(S.ball)C.push({x:S.ball[0],y:S.ball[1],r:S.rb||1.3});
- S.pl.forEach((p,i)=>{if(p.h||!p.name)return;const r=rr(p),w=p.name.length*.78+1.5,h=1.7;let best=null,bs=1e9;
-  for(const[dx,dy]of cand(r,w)){const bx=p.x+dx,by=p.y+dy;let sc=0;
+
+ S.pl.forEach((p,i)=>{if(p.h||!p.name||(p.t==="A"?S.hA:S.hB))return;const r=rr(p),ns=S.ns||1,w=(p.name.length*.78+1.5)*ns,h=1.7*ns;let best=null,bs=1e9;
+  for(const[dx,dy]of cand(r,w,ns)){const bx=p.x+dx,by=p.y+dy;let sc=0;
    boxes.forEach(b=>{if(Math.abs(bx-b.x)<(w+b.w)/2+.3&&Math.abs(by-b.y)<(h+b.h)/2+.2)sc++});
    C.forEach((c,j)=>{if(j===i||!c)return;const nx=Math.max(bx-w/2,Math.min(c.x,bx+w/2)),ny=Math.max(by-h/2,Math.min(c.y,by+h/2));if(Math.hypot(c.x-nx,c.y-ny)<c.r+.2)sc++});
    if(sc<bs){bs=sc;best=[dx,dy]}if(!sc)break}
@@ -365,11 +421,47 @@ function frClick(b){const a=b.dataset.a,i=+b.dataset.i,F=S.fb[dt];
 function frInput(e){const t=e.target,i=+t.dataset.i,f=t.dataset.f;if(t.dataset.b)S.fb[dt][i][f]=t.value;else{S.pl[i][f]=t.value;draw()}save()}
 let lcr="";
 function BD(){try{return JSON.parse(localStorage.getItem("qt:badges")||"{}")}catch(e){return{}}}
-function crests(){let h="";["A","B"].forEach(t=>{const T=S.tm&&S.tm[t],u=T&&(T.badge||BD()[T.club]);if(u)h+=`<image href="${esc(u)}" x="${t==="A"?1.3:W-15.3}" y="${H/2-7}" width="14" height="14" opacity=".42" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>`});if(h!==lcr){lcr=h;$("#cr").innerHTML=h}}
+function crests(){let h="";["A","B"].forEach(t=>{const T=S.tm&&S.tm[t],u=T&&(T.badge||BD()[T.club]);if(u)h+=`<image href="${esc(u)}" x="${dirOf(t)>0?1.3:W-15.3}" y="${H/2-7}" width="14" height="14" opacity=".42" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>`});if(h!==lcr){lcr=h;$("#cr").innerHTML=h}}
 async function getBadge(t){const T=S.tm[t];if(!T||T.badge||BD()[T.club])return;const n=T.club,vs=[n,n.replace(/^(FC|SC|AC|CD|AS|SS|US|RC|SV|VfL|VfB|1\. FC) /,"")];
  for(const k of["123","3"])for(const v of vs){try{const r=await(await fetch(`https://www.thesportsdb.com/api/v1/json/${k}/searchteams.php?t=${encodeURIComponent(v)}`)).json(),m=(r.teams||[]).find(x=>x.strSport==="Soccer");
   if(m&&(m.strBadge||m.strTeamBadge)){const b=BD();b[n]=m.strBadge||m.strTeamBadge;localStorage.setItem("qt:badges",JSON.stringify(b));draw();return}}catch(e){}}}
 function upBadge(f){const T=S.tm[dt];if(!f||!T)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,160/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,im.width*k|0);c.height=Math.max(1,im.height*k|0);c.getContext("2d").drawImage(im,0,0,c.width,c.height);T.badge=c.toDataURL("image/png");try{const b=BD();b[T.club]=T.badge;localStorage.setItem("qt:badges",JSON.stringify(b))}catch(e){}draw();save()};im.src=r.result};r.readAsDataURL(f)}
+
+// ===== menu Tático =====
+const PR={alta:{gk:.14,back:.40,span:.40,wf:1},gegen:{gk:.12,back:.36,span:.30,wf:.82},media:{gk:.05,back:.24,span:.30,wf:.88},baixa:{gk:.04,back:.12,span:.22,wf:.74},tu:{gk:.08,back:.30,span:.34,wf:.66,sy:-.13},td:{gk:.08,back:.30,span:.34,wf:.66,sy:.13}};
+const PRESS=[["base","Posição base","Volta à formação inicial, com a equipa no seu meio-campo."],["alta","Pressão alta","Linha defensiva subida e avançados a pressionar a saída de bola adversária junto à área dela. Recupera-se a bola perto da baliza contrária, mas há risco nas costas da defesa."],["gegen","Gegenpressing","Reação imediata à perda da bola: a equipa fecha-se junto à bola, compacta e subida, para recuperar nos primeiros segundos."],["media","Bloco médio","Equipa organizada à volta do meio-campo; só pressiona quando a bola entra na sua zona, com linhas curtas e compactas."],["baixa","Bloco baixo","Equipa recuada perto da própria área, muito compacta e estreita, a proteger o espaço nas costas e à frente da defesa."],["ind","Pressão individual","Cada jogador marca um adversário (homem a homem), colocado do lado da própria baliza."],["tu","Armadilha ↑","Bloco médio-alto deslocado para o flanco de cima: empurra o adversário para a linha lateral e fecha o centro."],["td","Armadilha ↓","Bloco médio-alto deslocado para o flanco de baixo: empurra o adversário para a linha lateral e fecha o centro."]];
+const FOF=t=>S.tm[t]?S.tm[t].f:((S.fo&&S.fo[t])||"4-3-3");
+const clx=v=>Math.max(1,Math.min(W-1,v)),cly=v=>Math.max(1,Math.min(H-1,v));
+function tplayers(t){return S.pl.map((p,i)=>({p,k:p.s!==undefined?p.s:100+i})).filter(o=>o.p.t===t).sort((a,b)=>a.k-b.k).map(o=>o.p)}
+const mvP=(p,tx,ty,raw)=>({get:()=>[p.x,p.y],set:(x,y)=>{p.x=x;p.y=y},tx:raw?tx:clx(tx),ty:raw?ty:cly(ty)});
+const mvB=(tx,ty)=>({get:()=>S.ball,set:(x,y)=>{S.ball=[x,y]},tx,ty});
+function animMoves(L,D,cb){if(!L.length)return;D=D||800;fly++;const t0=performance.now(),st=L.map(m=>({m,x0:m.get()[0],y0:m.get()[1]}));
+ const f=()=>{const u=Math.min(1,(performance.now()-t0)/D),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;st.forEach(q=>q.m.set(q.x0+(q.m.tx-q.x0)*e,q.y0+(q.m.ty-q.y0)*e));if(u>=1&&cb)cb();draw();if(u<1)requestAnimationFrame(f);else{fly--;save()}};requestAnimationFrame(f)}
+const basePos=(t,f)=>FM[f].map(q=>[fx(t,q[0]*.68),q[1]*H]);
+function formPos(t,f,r){return FM[f].map((q,i)=>{const u0=i===0?r.gk:r.back+Math.max(0,(q[0]-.2)/.48)*r.span;return[fx(t,u0),H*(.5+(q[1]-.5)*r.wf+(r.sy||0))]})}
+function manPress(t){const o=t==="A"?"B":"A",opp=tplayers(o),me=tplayers(t),d=dirOf(t),base=formPos(t,FOF(t),PR.media),used=new Set();
+ return me.map((p,i)=>{const b=base[i]||[p.x,p.y];if(i===0||!opp.length)return b;let bj=-1,bd=1e9;opp.forEach((q,j)=>{if(j===0||used.has(j))return;const dd=Math.hypot(q.x-b[0],q.y-b[1]);if(dd<bd){bd=dd;bj=j}});if(bj<0)return b;used.add(bj);const q=opp[bj];return[q.x-d*2.2,q.y]})}
+function press(t,k){const me=tplayers(t);if(!me.length)return;lastP[t]=k;const pos=k==="base"?basePos(t,FOF(t)):k==="ind"?manPress(t):formPos(t,FOF(t),PR[k]);animMoves(me.map((p,i)=>pos[i]?mvP(p,pos[i][0],pos[i][1]):null).filter(Boolean),850);rt()}
+function setForm(t,f){if(S.tm[t]){S.tm[t].f=f;gs(t)}else{S.fo=S.fo||{};S.fo[t]=f}const me=tplayers(t),pos=basePos(t,f);lastP[t]="base";animMoves(me.map((p,i)=>pos[i]?mvP(p,pos[i][0],pos[i][1]):null).filter(Boolean),850);rt()}
+function shiftTeam(t,dir){const me=tplayers(t).slice(1);if(!me.length)return;const d=dirOf(t)*dir*6;let dx=d;me.forEach(p=>{dx=d>0?Math.min(dx,W-1.5-p.x):Math.max(dx,1.5-p.x)});animMoves(me.map(p=>mvP(p,p.x+dx,p.y,1)),650)}
+function assign(pl,roles){const left=pl.slice(),out=[];roles.forEach(r=>{if(!left.length)return;let bi=0,bd=1e9;left.forEach((p,i)=>{const dd=Math.hypot(p.x-r[0],p.y-r[1]);if(dd<bd){bd=dd;bi=i}});out.push(mvP(left[bi],r[0],r[1],1));left.splice(bi,1)});return out}
+function corner(t,side){const o=t==="A"?"B":"A",d=dirOf(t),gx=d>0?W:0,inw=d>0?-1:1,top=(side==="L")===(d>0),cs=top?-1:1,X=v=>gx+inw*v,Y=v=>H/2+cs*v,yc=top?.5:H-.5;
+ const att=tplayers(t).slice(1),def=tplayers(o),mv=[];
+ mv.push(...assign(att,[[X(.6),yc],[X(4.5),top?4.5:H-4.5],[X(6),Y(4)],[X(8),Y(1)],[X(6.5),Y(-4.5)],[X(11.5),Y(-1.5)],[X(14),Y(-7)],[X(18.5),Y(6)],[X(21.5),Y(-2)],[X(36),Y(-4)]]));
+ if(def.length){mv.push(mvP(def[0],X(1.1),Y(.8),1));mv.push(...assign(def.slice(1),[[X(.8),Y(3.3)],[X(.8),Y(-3.3)],[X(5.5),Y(5.5)],[X(5.5),Y(1.8)],[X(5.5),Y(-1.8)],[X(5.5),Y(-5.5)],[X(10),Y(3)],[X(10),Y(-3)],[X(12.5),Y(0)],[X(17.5),Y(-7)]]))}
+ mv.push(mvB(X(.5),yc));animMoves(mv,1100)}
+function mirrorItem(it){["x","x1","x2"].forEach(k=>{if(typeof it[k]==="number")it[k]=W-it[k]});if(it.p)it.p=it.p.map(q=>[W-q[0],q[1]])}
+function flipSides(){const mv=S.pl.map(p=>mvP(p,W-p.x,p.y,1));if(S.ball)mv.push(mvB(W-S.ball[0],S.ball[1]));S.dir={A:-dirOf("A"),B:-dirOf("B")};animMoves(mv,950,()=>{S.items.forEach(mirrorItem)})}
+function rt(){const sc=$("#tcp").scrollTop,sec=t=>`<div class="tsec"><h3><i style="background:${S["c"+t]}"></i>${esc((S.tm[t]&&S.tm[t].club)||"Equipa "+t)}</h3><label>Formação</label><select data-tf="${t}">${Object.keys(FM).map(f=>`<option${f===FOF(t)?" selected":""}>${f}</option>`).join("")}</select><label>Pressão</label><div class="tg">${PRESS.map(p=>`<button class="t${lastP[t]===p[0]?" on":""}" data-ta="press" data-t="${t}" data-k="${p[0]}" title="${esc(p[2])}">${p[1]}</button>`).join("")}</div>${lastP[t]?`<p class="st">${esc(PRESS.find(p=>p[0]===lastP[t])[2])}</p>`:""}<label>Cantos (a equipa ataca)</label><div class="tg"><button class="t" data-ta="corner" data-t="${t}" data-s="L">Canto esquerdo</button><button class="t" data-ta="corner" data-t="${t}" data-s="R">Canto direito</button></div><label>Bloco da equipa</label><div class="tg"><button class="t" data-ta="up" data-t="${t}">▲ Subir equipa</button><button class="t" data-ta="down" data-t="${t}">▼ Descer equipa</button></div></div>`;
+ $("#tcp").innerHTML=`<h3>Campo</h3><div class="tg"><button class="t" data-ta="flip">⇄ Inverter lados</button></div><p class="st">Sem equipas escolhidas, o 1.º jogador colocado de cada equipa é o guarda-redes.</p>`+sec("A")+sec("B");$("#tcp").scrollTop=sc}
+$("#btc").onclick=()=>{const d=$("#tcp");d.hidden=!d.hidden;if(!d.hidden){$("#dr").hidden=true;rt()}};
+$("#tcp").onclick=e=>{const b=e.target.closest("button");if(!b||fly)return;const a=b.dataset.ta,t=b.dataset.t;if(a==="flip")flipSides();else if(a==="press")press(t,b.dataset.k);else if(a==="corner")corner(t,b.dataset.s);else if(a==="up")shiftTeam(t,1);else if(a==="down")shiftTeam(t,-1)};
+$("#tcp").onchange=e=>{if(e.target.dataset.tf&&!fly)setForm(e.target.dataset.tf,e.target.value)};
+// ===== nomes =====
+function rn(){$("#nmp").innerHTML=`<h3>Nomes dos jogadores</h3><label><span>Tamanho</span><input type="range" id="rn" min=".5" max="1.8" step=".05" value="${S.ns||1}"></label><div class="tg"><button class="t${S.hA&&S.hB?" on":""}" data-n="all">Ocultar todos os nomes</button><button class="t${S.hA?" on":""}" data-n="A">Ocultar nomes da Equipa A</button><button class="t${S.hB?" on":""}" data-n="B">Ocultar nomes da Equipa B</button></div>`}
+$("#bnm").onclick=()=>{const d=$("#nmp");d.hidden=!d.hidden;if(!d.hidden){$("#szp").hidden=true;rn()}};
+$("#nmp").onclick=e=>{const b=e.target.closest("button");if(!b)return;const n=b.dataset.n;if(n==="all"){const v=!(S.hA&&S.hB);S.hA=S.hB=v}else if(n==="A")S.hA=!S.hA;else S.hB=!S.hB;rn();draw();save()};
+$("#nmp").oninput=e=>{if(e.target.id==="rn"){S.ns=+e.target.value;draw();save()}};
 load();home();setLang(lang);
 </script>
 </body>
