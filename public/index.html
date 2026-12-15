@@ -329,6 +329,214 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
 #anl .pos{color:#4ade80}#anl .neg{color:#f87171}
 #anl .mt{border-top-color:#222a27}#anl .mt .s{background:#ffffff14}
 @media(max-width:900px){.xh{grid-template-columns:1fr;padding:30px 0}.xd{max-width:520px}.xcs{grid-template-columns:1fr}.xt button{padding:0 12px}.xr{grid-template-columns:1fr auto}.xr small{display:none}.xi{gap:12px}.xvs{padding:0 2vw}}
+/* ===== TacticxLab · pele "dossier" para o quadro e a escolha de equipas ===== */
+:root{--k0:#0c0f0e;--k1:#131816;--k2:#1a201e;--l1:#2a3330;--l2:#3a4540;--ink:#eceae3;--mu:#8d8a80;--mu2:#6a746f;--ac:#e2461d;--gr:#4caf7a}
+#app,#pk{background:var(--k0);color:var(--ink);font-family:"Archivo","Space Grotesk",system-ui,sans-serif}
+#app button,#app input,#app select,#app textarea,#pk button,#pk input{font-family:inherit}
+/* botões */
+#app button.t,#pk button.t{background:none;border:1px solid var(--l2);color:#c9c6bc;border-radius:2px;padding:7px 12px;font:700 12px "Archivo",sans-serif;letter-spacing:.05em;text-transform:uppercase;display:inline-flex;gap:7px;align-items:center;cursor:pointer;transition:background .15s,color .15s,border-color .15s;white-space:nowrap}
+#app button.t:hover,#pk button.t:hover{background:var(--ink);color:var(--k0);border-color:var(--ink)}
+#app button.t.on,#pk button.t.on{background:#e2461d1f;border-color:var(--ac);color:var(--ink)}
+#app button.t.on:hover{background:var(--ac);color:var(--k0)}
+#app input,#app select,#app textarea,#pk input{background:var(--k1);border:1px solid var(--l2);color:var(--ink);border-radius:2px;padding:7px 10px;font:500 14px "Archivo",sans-serif}
+#app input:focus,#app select:focus,#app textarea:focus,#pk input:focus{outline:2px solid #e2461d66;border-color:var(--ac)}
+#app input[type=color]{padding:0;width:24px;height:24px;border-radius:2px;border:1px solid var(--l2);background:none;cursor:pointer}
+#app input[type=range]{padding:0;accent-color:var(--ac);background:none;border:0}
+#app input[type=checkbox]{accent-color:var(--ac)}
+::selection{background:#e2461d55}
+/* barra lateral de ferramentas */
+#tb{width:78px;background:var(--k0);border-right:1px solid var(--l1);padding:10px 8px;gap:2px}
+#tb button{position:relative;color:#9a978c;border-radius:2px;padding:9px 2px 8px;font:700 9.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;gap:5px;transition:background .15s,color .15s}
+#tb button svg{width:21px;height:21px;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
+#tb button:hover{background:var(--k1);color:var(--ink)}
+#tb button.on{background:var(--k1);color:var(--ink)}
+#tb button.on:before{content:"";position:absolute;left:-8px;top:6px;bottom:6px;width:3px;background:var(--ac)}
+#tb button.on svg{color:var(--ac)}
+/* barra de cima */
+#top{background:var(--k0);border-bottom:1px solid var(--l1);padding:10px 14px;gap:10px;row-gap:8px}
+.bk{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font:800 18px "Archivo",sans-serif;letter-spacing:.02em;margin-right:4px}.bk b{color:var(--ac);font-weight:800}
+#back{border-color:transparent!important;color:var(--mu)!important;padding-left:4px!important}#back:hover{background:none!important;color:var(--ink)!important}
+#sname{width:190px;font:800 15px "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.02em;border-color:transparent;background:none;border-bottom:1px solid var(--l2);border-radius:0;padding-left:2px}
+#sname:focus{border-color:var(--ac);outline:0}
+.grp{background:var(--k1);border:1px solid var(--l1);border-radius:2px;padding:4px;gap:4px}
+.grp button.t{border-color:transparent}
+.grp button.t:hover{border-color:var(--ink)}
+.grp button.t.on{border-color:var(--ac)}
+#dA,#dB{width:10px;height:10px;border-radius:0;display:inline-block}
+#sc{font:800 15px "Archivo",sans-serif;text-transform:uppercase;gap:8px}
+#sc input{width:50px;text-align:center;font:800 16px "JetBrains Mono",monospace;padding:5px 2px}
+#sel input{width:90px}
+.st{color:var(--mu);font:500 12px "JetBrains Mono",monospace;letter-spacing:.04em}
+/* palco */
+#stage{background:var(--k0);background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:44px 44px}
+#hint{background:var(--k1);border:1px solid var(--l1);border-left:3px solid var(--ac);border-radius:2px;color:#c9c6bc;padding:8px 13px;font:500 12px/1.45 "JetBrains Mono",monospace}
+/* painéis laterais */
+#dr,#tcp{background:#0c0f0ef7;border-left:1px solid var(--l1);padding:16px;backdrop-filter:blur(6px)}
+#dr h3,#tcp h3{font:700 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin:20px 0 8px;display:flex;gap:8px;align-items:center}
+#dr h3:before{content:"";width:14px;height:1px;background:var(--ac)}
+#dr select,#tcp select{width:100%;margin:6px 0 10px;background:var(--k1);color:var(--ink);border:1px solid var(--l2);border-radius:2px;padding:8px}
+.tabs{display:flex;gap:0;border:1px solid var(--l2);border-radius:2px;overflow:hidden}.tabs button{flex:1;justify-content:center;border:0!important;border-radius:0!important}.tabs button+button{border-left:1px solid var(--l2)!important}
+.r{border-radius:2px;padding:3px;gap:5px}.r.on{background:#e2461d1a;outline:1px solid var(--ac)}.r .nn{width:46px;text-align:center;font-family:"JetBrains Mono",monospace;font-weight:700}
+.r button.t{padding:6px 8px}
+#dr textarea{background:var(--k1);color:var(--ink);border:1px solid var(--l2);border-radius:2px;font:500 12px "JetBrains Mono",monospace}
+#dr label.up{background:none;border:1px dashed var(--l2);border-radius:2px;color:#c9c6bc;padding:8px 12px;font:700 12px "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.05em;transition:.15s}
+#dr label.up:hover{border-color:var(--ac);color:var(--ink)}
+#tcp .tsec{background:var(--k1);border:1px solid var(--l1);border-top:3px solid var(--ac);border-radius:2px;padding:12px 12px 6px;margin-bottom:14px}
+#tcp .tsec h3{color:var(--ink);font:800 16px "Archivo",sans-serif;letter-spacing:.02em;text-transform:uppercase;margin:0 0 6px}#tcp .tsec h3 i{width:10px;height:10px;border-radius:0}
+#tcp label{font:700 10px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--mu);text-transform:uppercase}
+.tg{gap:5px}.tg button{padding:6px 9px!important;font-size:11.5px!important}
+/* painéis flutuantes */
+#szp,#nmp,#tut{background:#131816f7;border:1px solid var(--l1);border-top:3px solid var(--ac);border-radius:2px;box-shadow:0 14px 40px #000a}
+#szp h3,#nmp h3{font:700 10px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--ac)}
+#szp i{border-radius:0}
+#tut h4{font:800 15px "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.02em}#tut ol{color:#c9c6bc}#tut svg{border-radius:0}
+/* linha do tempo (Jogada) */
+#tl{background:var(--k1);border-top:3px solid var(--ac);padding:10px 16px 12px;display:flex;flex-direction:column;gap:9px;max-height:36vh;overflow-y:auto;font:500 12px "Archivo",sans-serif;color:#c9c6bc;order:9;flex:none}
+#tl[hidden]{display:none!important}
+#tl .r1,#tl .r2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#tl button{background:none;border:1px solid var(--l2);color:#c9c6bc;border-radius:2px;padding:6px 11px;font:700 12px "Archivo",sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;min-width:34px;transition:.15s}
+#tl button:hover{background:var(--ink);color:var(--k0);border-color:var(--ink)}
+#tl button.pl{background:var(--ac);border-color:var(--ac);color:var(--k0);min-width:46px;font-size:14px}#tl button.pl:hover{background:#ff5a2e;border-color:#ff5a2e}
+#tl button.on{background:#e2461d1f;border-color:var(--ac);color:var(--ink)}
+#tl .sp{display:flex;align-items:center;gap:8px;font:700 10px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);flex:none}
+#tl .sp b{color:var(--ink);font-size:13px;min-width:46px}
+#tl input[type=range]{width:130px;accent-color:var(--ac);padding:0;border:0;background:none}
+#tl input.sc{flex:1;min-width:160px;width:auto}
+#tl .tm{font:700 13px "JetBrains Mono",monospace;color:var(--ink);min-width:110px;text-align:right}
+#tl .fs{display:flex;gap:5px;flex-wrap:wrap}
+#tl .fc{min-width:36px;padding:6px 0;font-family:"JetBrains Mono",monospace!important}
+#tl .fc.on{background:var(--ac);border-color:var(--ac);color:var(--k0)}
+#tl label{display:flex;align-items:center;gap:7px;font:700 10px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+#tl label input{width:70px;padding:5px 7px;font:700 13px "JetBrains Mono",monospace}
+#tl .hp{color:var(--mu2);font:500 12px "JetBrains Mono",monospace}
+/* janelas (publicar / exportar) */
+#pbo>div,#exo>div{background:var(--k1)!important;color:var(--ink)!important;border:1px solid var(--l1);border-top:3px solid var(--ac)!important;border-radius:2px!important;font-family:"Archivo",sans-serif!important;box-shadow:0 30px 80px #000c}
+#pbo b,#exo b{font:800 20px "Archivo",sans-serif!important;text-transform:uppercase;letter-spacing:.01em}
+#pbo p,#exo p{color:#a9a69b!important}#pbo #pbm{color:var(--gr)!important;font:500 12px "JetBrains Mono",monospace}
+#pbo input,#exo input,#exo textarea{background:var(--k0)!important;border:1px solid var(--l2)!important;color:var(--ink)!important;border-radius:2px!important}
+#sysm .sysbox{border-radius:2px}
+/* ===== ESCOLHA DE EQUIPAS ===== */
+#pk{background:var(--k0)}
+.pkbg,.pkgrid{display:none}
+.pkh2{background:var(--k0);border-bottom:1px solid var(--l1);padding:16px 3vw;gap:26px;backdrop-filter:none}
+.pkt small{font:500 12px "JetBrains Mono",monospace;letter-spacing:.16em;color:var(--ac)}
+.pkt b{font:800 clamp(26px,2.6vw,38px)/1 "Archivo",sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:var(--ink);display:block;margin-top:6px}
+.pkm2{gap:0;margin:0 auto}
+.slot{min-width:300px;background:var(--k1);border:1px solid var(--l1);border-top:3px solid var(--l2);border-radius:2px;padding:10px 20px 10px 12px;gap:14px;transition:border-color .2s,background .2s,transform .2s}
+.slot:hover{background:var(--k2);border-top-color:var(--ac)}
+.slot.on{border-color:var(--l2);border-top-color:var(--c,var(--ac));box-shadow:none;transform:none;background:var(--k2)}
+.slt small{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--mu)}.slt b{font:800 22px/1.15 "Archivo",sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.slc .ph2{border:2px dashed var(--l2);color:var(--mu2);animation:none}.slot:hover .ph2,.slot.on .ph2{border-color:var(--ac);color:var(--ac)}
+.vs{border:0;background:none;color:var(--ac);font:800 28px "Archivo",sans-serif;animation:none;width:64px;height:auto}
+#pkg{gap:6px}#pkg input{width:56px;text-align:center;font:800 20px "JetBrains Mono",monospace;padding:8px 2px}
+#pk #pkc{background:var(--ac);border-color:var(--ac);color:var(--k0);font-size:14px;padding:12px 22px}#pk #pkc:hover{background:#ff5a2e;border-color:#ff5a2e;color:var(--k0)}
+#pk #pkx{font-size:13px;padding:12px 18px}
+.cols2{gap:3vw;padding:22px 3vw}
+.ctry{background:var(--k1);border:1px solid var(--l1);border-radius:2px;padding:12px 14px 12px 18px;margin-bottom:8px;gap:14px;transition:background .15s,border-color .15s,transform .15s}
+.ctry:before{width:3px;opacity:.55}
+.ctry:hover{transform:translateX(4px);background:var(--k2);border-color:var(--l2)}
+.ctry.on{background:var(--k2);border-color:var(--a);box-shadow:none}.ctry.on:before{width:5px;opacity:1}
+.flag{font-size:30px}.ct b{font:800 18px "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.01em}.ct small{font:500 11px "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--mu)}
+.lgl{filter:none}.lgl.ph{border-radius:2px;background:var(--k0);border:1px solid var(--l1);color:var(--mu)}
+.ban{background:var(--k1);border:1px solid var(--l1);border-top:3px solid var(--a);border-radius:2px;padding:18px 24px;gap:22px}
+.ban:after{display:none}
+.bl{width:84px;height:84px;border-radius:2px;background:var(--k0);border:1px solid var(--l1)}.bl img{filter:none}
+.bt small{font:500 12px "JetBrains Mono",monospace;letter-spacing:.16em;color:var(--ac)}
+.bt h2{font:800 clamp(28px,3vw,44px)/1 "Archivo",sans-serif!important;text-transform:uppercase;letter-spacing:-.015em!important;color:var(--ink)!important;margin-top:6px!important}
+#pks{background:var(--k0)!important;border:1px solid var(--l2)!important;border-radius:2px!important;color:var(--ink)!important;padding:12px 14px!important;font:500 16px "Archivo",sans-serif!important}
+#c3 .add input:not([type=color]){background:var(--k1);border:1px solid var(--l2);border-radius:2px;padding:11px 14px}
+#c3 .add{align-items:center}
+#c3g{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.club2{background:var(--k1);border:1px solid var(--l1);border-radius:2px;padding:22px 12px 16px;gap:12px;transition:transform .15s,border-color .15s,background .15s}
+.club2:before{height:3px;opacity:1}
+.club2:hover{transform:translateY(-4px);border-color:var(--c);background:var(--k2);box-shadow:none}.club2:hover .cr{transform:none}
+.club2 .shine{display:none}
+.club2 b{font:800 15px/1.2 "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.club2.sa,.club2.sb{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background:var(--k2)}
+.club2 em{right:8px;top:12px;border-radius:2px;font:700 10px "JetBrains Mono",monospace;letter-spacing:.12em;padding:3px 7px;text-shadow:none}
+.cr{background:var(--c);border:2px solid #ffffff40;box-shadow:none}
+.cr.hasimg{background:#ffffff0d;border-color:var(--l2)}
+.cr i{text-shadow:none}
+#c1,#c3{scrollbar-width:thin;scrollbar-color:var(--l2) transparent}
+
+#top .brk{flex-basis:100%;height:0;order:19;margin:-2px 0}
+#top .tools{order:20}#top #dc{order:21}#top #sel{order:22}
+#top .tools button.t{padding:6px 10px;font-size:11.5px}
+#sname{width:160px}
+#pk #c3{display:block}
+#pk input[type=color]{width:46px;height:44px;padding:3px;border-radius:2px;border:1px solid var(--l2);background:var(--k1);cursor:pointer}
+.slc .cr{width:54px;height:54px}.slc .cr i{font-size:15px}
+.pkh2{flex-wrap:nowrap}.pkt{flex:none}.pkm2{flex:none}.slot{min-width:260px}
+#pkm{flex:1;min-width:0}
+@media(max-width:1100px){.pkh2{flex-wrap:wrap}}
+#scA,#scB{display:none}
+#top #st{order:23;margin-left:auto}
+#sname{width:140px}
+#dr .st,#tcp .st{font:500 12.5px/1.5 "Archivo",sans-serif;color:#a9a69b;letter-spacing:0}
+.pkh2{gap:16px;padding:14px 2.4vw}
+.pkt b{font-size:clamp(22px,2vw,30px)}
+.slot{min-width:232px;padding:9px 14px 9px 10px;gap:10px}.slt b{font-size:19px}.vs{width:48px;font-size:24px}
+#pk .t{padding:10px 14px}
+@media(max-width:900px){.pkm2{margin:0}.cols2{grid-template-columns:1fr}.slot{min-width:0}}
+/* ===== escolha de equipas · conceito "cartaz de jogo" ===== */
+.pkbar{position:relative;z-index:2;display:flex;align-items:center;gap:20px;padding:12px 3vw;border-bottom:1px solid var(--l1);flex:none}
+.pkbar .pkt b{font-size:clamp(20px,1.8vw,26px);margin-top:3px}
+.poster{--ca:#2a3330;--cb:#2a3330;position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;min-height:218px;flex:none;border-bottom:1px solid var(--l1);background:linear-gradient(104deg,color-mix(in srgb,var(--ca) 40%,#0c0f0e) 0 50%,color-mix(in srgb,var(--cb) 40%,#0c0f0e) 50% 100%);overflow:hidden;transition:background .6s}
+.poster:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(104deg,transparent 0 22px,#ffffff06 22px 23px);pointer-events:none}
+.poster .slot{background:none;border:0;border-radius:0;min-width:0;padding:22px 3vw;display:flex;align-items:center;gap:28px;box-shadow:none;transform:none;position:relative;z-index:1;cursor:pointer}
+.poster .slot[data-s=B]{flex-direction:row-reverse;text-align:right}
+.poster .slot:after{content:"";position:absolute;left:3vw;right:3vw;bottom:0;height:4px;background:var(--c,var(--ac));transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.poster .slot[data-s=B]:after{transform-origin:right}
+.poster .slot.on:after{transform:scaleX(1)}
+.poster .slot:not(.on){opacity:.78}.poster .slot:hover{opacity:1;background:#ffffff06}
+.poster .slot.on .slt small:after{content:"  ·  A ESCOLHER";color:var(--ac);animation:blk 1.1s steps(2,jump-none) infinite}
+@keyframes blk{50%{opacity:.15}}
+.poster .slt{min-width:0}.poster .slt small{font:500 12px "JetBrains Mono",monospace;letter-spacing:.16em;color:#b9b6ab}
+.poster .slt b{font:800 clamp(26px,3.4vw,54px)/1 "Archivo",sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin-top:8px;overflow-wrap:anywhere}
+.slc{width:132px;height:132px;flex:none;display:grid;place-items:center}.slc .cr{width:132px;height:132px}.slc .cr i{font-size:34px}
+.slc .ph2{width:112px;height:112px;font-size:46px;border:2px dashed #ffffff40;color:#ffffff66;display:grid;place-items:center;border-radius:50%;animation:none}
+.poster .slot.on .ph2{border-color:var(--ac);color:var(--ac);animation:slp 1.6s ease-in-out infinite}
+.pmid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 1.6vw;z-index:1;min-width:150px}
+.pmid .vs{font:800 clamp(34px,3.4vw,52px)/1 "Archivo",sans-serif;color:var(--ac);width:auto;height:auto;border:0;background:none;animation:none}
+#pkg{display:flex;gap:6px;align-items:center}
+.poster.rdy .vs{animation:vsr 1.6s ease-in-out infinite}@keyframes vsr{50%{transform:scale(1.14)}}
+#pk #pkc{font-size:14px;padding:12px 20px;opacity:.45;pointer-events:none;transition:opacity .3s}
+#pk #pkc:after{content:" →"}
+#pk .poster.rdy #pkc{opacity:1;pointer-events:auto;animation:cta 1.8s ease-in-out infinite}
+@keyframes cta{0%,100%{box-shadow:0 0 0 0 #e2461d66}50%{box-shadow:0 0 0 10px #e2461d00}}
+.slot.pop{animation:spop .7s ease-out}@keyframes spop{0%{box-shadow:inset 0 0 0 0 var(--c)}30%{box-shadow:inset 0 -80px 120px -60px var(--c)}100%{box-shadow:inset 0 0 0 0 transparent}}
+.slot.pop .cr{animation:cpop .6s cubic-bezier(.3,1.6,.5,1)}@keyframes cpop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+/* ligas em separadores */
+.pkl{display:flex;gap:2px;overflow-x:auto;padding:0 3vw;border-bottom:1px solid var(--l1);flex:none;scrollbar-width:thin;scrollbar-color:var(--l2) transparent}
+.pkl .ctry{flex:none;width:auto;margin:0;border:0;border-bottom:3px solid transparent;background:none;border-radius:0;padding:13px 18px;gap:10px;transform:none;animation:none}
+.pkl .ctry:before{display:none}.pkl .ctry small{display:none}
+.pkl .ctry .flag{font-size:22px}.pkl .ctry .ct b{font-size:14px;letter-spacing:.04em}
+.pkl .ctry .lgl{width:24px;height:24px;margin-left:2px;order:3}.pkl .ctry .lgl.ph{display:none}
+.pkl .ctry:hover{background:var(--k1);transform:none}
+.pkl .ctry.on{background:var(--k1);border-bottom-color:var(--a);box-shadow:none}
+.cols2{display:flex;flex-direction:column;flex:1;min-height:0;padding:14px 3vw 0;gap:0}
+.cols2 #c23{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+#c2{flex:none}
+.ban{padding:10px 16px;gap:14px;margin-bottom:12px}
+.bl{width:46px;height:46px;font-size:24px}.bt h2{font-size:clamp(20px,2vw,28px)!important;margin-top:2px!important}.bt small{font-size:11px}
+#c3{flex:1;min-height:0;overflow-y:auto;padding:2px 6px 30px 2px;display:block}
+/* símbolos: escudo quando não há imagem, imagem grande quando há */
+.cr{border:0;border-radius:0;background:var(--c);clip-path:polygon(0 0,100% 0,100% 58%,50% 100%,0 58%);box-shadow:none;display:grid;place-items:start center;padding-top:30%;overflow:visible}
+.cr i{text-shadow:none}
+.cr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s;filter:drop-shadow(0 6px 10px #000a)}
+.cr.hasimg{background:none;clip-path:none;padding:0;border:0}.cr.hasimg img{opacity:1}
+.cr.ld{background:linear-gradient(100deg,#1a201e 30%,#2f3a36 50%,#1a201e 70%);background-size:220% 100%;animation:shm 1.2s linear infinite}.cr.ld i{opacity:.22}
+@keyframes shm{to{background-position:-220% 0}}
+#c3g{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.club2{padding:22px 10px 18px;gap:14px}
+.club2 .cr{width:96px;height:96px}.club2 .cr i{font-size:24px}
+.club2:hover .cr{transform:scale(1.1) rotate(-3deg)}.club2 .cr{transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.club2:after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;display:grid;place-items:center;font:700 10px/22px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--k0);background:var(--ink);transform:translateY(100%);transition:transform .2s;text-align:center}
+.club2:hover:after{transform:none}
+#pk[data-ps="A"] .club2:hover:after{content:"ESCOLHER COMO CASA →"}#pk[data-ps="B"] .club2:hover:after{content:"ESCOLHER COMO FORA →"}
+.club2 b{min-height:36px}
+.club2 em{z-index:1}
+@media(max-width:900px){.poster{grid-template-columns:1fr 1fr;min-height:0}.pmid{grid-column:1/3;grid-row:2;flex-direction:row;padding:8px;min-width:0}.poster .slot{padding:14px 3vw;gap:12px;flex-direction:column;text-align:center!important}.poster .slot[data-s=B]{flex-direction:column}.slc,.slc .cr{width:84px;height:84px}.slc .ph2{width:72px;height:72px;font-size:30px}.poster .slt b{font-size:22px}.pkl .ctry{padding:11px 12px}}
 </style>
 </head>
 <body>
@@ -369,13 +577,13 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
 </div>
 <div id="app" hidden>
  <nav id="tb"></nav>
- <section id="main"><div id="tl" hidden></div>
-  <header id="top">
+ <section id="main">
+  <header id="top"><span class="bk"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M5 5L27 27"/><path d="M5 27L22 10" stroke="#e2461d" stroke-dasharray="4 3.4"/><circle cx="5" cy="5" r="2.7" fill="currentColor" stroke="none"/><circle cx="5" cy="27" r="2.7" fill="#e2461d" stroke="none"/></svg>TACTICX<b>LAB</b></span>
    <button class="t" id="back">← Início</button>
    <input id="sname" placeholder="Nome do quadro">
    <span class="grp"><button class="t" data-p="A"><i id="dA"></i><span id="lA">Equipa A</span></button><input type="color" id="cA" title="Cor da equipa A"><button class="t" data-p="B"><i id="dB"></i><span id="lB">Equipa B</span></button><input type="color" id="cB" title="Cor da equipa B"><button class="t" data-p="ball">⚽ Bola</button></span>
    <span id="sc" class="grp" hidden><b id="scA"></b><input type="number" id="s1" min="0" max="99"><span>–</span><input type="number" id="s2" min="0" max="99"><b id="scB"></b></span>
-   <span class="grp"><button class="t" id="bpk">Escolher equipas</button><button class="t" id="bdr">Gestão de plantel</button><button class="t" id="bsz">Tamanhos</button><button class="t" id="bnm">Nomes</button><button class="t on" id="bfc">Caras</button><button class="t" id="btc">Tático</button><button class="t" id="btl">Jogada</button><button class="t" id="bpub">Publicar plantéis online</button><button class="t" id="bex">Exportar plantéis</button></span>
+   <span class="brk"></span><span class="grp tools"><button class="t" id="bpk">Escolher equipas</button><button class="t" id="bdr">Gestão de plantel</button><button class="t" id="bsz">Tamanhos</button><button class="t" id="bnm">Nomes</button><button class="t on" id="bfc">Caras</button><button class="t" id="btc">Tático</button><button class="t" id="btl">Jogada</button><button class="t" id="bpub">Publicar plantéis online</button><button class="t" id="bex">Exportar plantéis</button></span>
    <input type="color" id="dc" value="#ffffff" title="Cor dos desenhos">
    <span id="sel" hidden><input id="pn" type="number" min="0" max="99" placeholder="Nº"><input id="pm" placeholder="Nome (opcional)"></span>
    <span class="sp"></span>
@@ -384,15 +592,19 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
   </header>
   <div id="stage"><svg id="pitch" viewBox="-4 -8 113 80"><g id="bg"></g><g id="sb" pointer-events="none"></g><g id="cr"></g><g id="fg"></g></svg><input id="ti" hidden maxlength="40" placeholder="Escreve e carrega Enter"><div id="hint" hidden></div><aside id="dr" hidden></aside><aside id="tcp" hidden></aside><div id="tut" hidden></div><div id="nmp" hidden></div><div id="szp" hidden><h3>Tamanho dos ícones</h3><label><i id="zA"></i><span>Equipa A</span><input type="range" id="rA" min=".8" max="3.2" step=".05"></label><label><i id="zB"></i><span>Equipa B</span><input type="range" id="rB" min=".8" max="3.2" step=".05"></label><label><i class="zb"></i><span>Bola</span><input type="range" id="rb" min=".6" max="3" step=".05"></label></div>
 </div>
+ <div id="tl" hidden></div>
  </section>
 </div>
 <div id="sysm" hidden></div>
 <div id="pk" hidden><div class="pkbg"></div><div class="pkgrid"></div>
-<div class="pkh2"><div class="pkt"><small>TACTICXLAB · SELEÇÃO</small><b>Escolher equipas</b></div>
-<div class="pkm2"><button class="slot sl" data-s="A"><span class="slc" id="pcA"></span><span class="slt"><small>EQUIPA A · CASA</small><b id="pa">—</b></span></button><div class="vs">VS</div><button class="slot sl" data-s="B"><span class="slc" id="pcB"></span><span class="slt"><small>EQUIPA B · FORA</small><b id="pb">—</b></span></button></div>
-<span id="pkg" hidden><input id="gsa" type="number" min="0" max="99" value="0"><span>–</span><input id="gsb" type="number" min="0" max="99" value="0"></span>
-<span class="st" id="pkm"></span><span class="sp"></span><button class="t" id="pkc" hidden>Criar jogo</button><button class="t" id="pkx">Concluir</button></div>
-<div class="cols2"><div class="col" id="c1"></div><div class="col" id="c23"><div id="c2"></div><div id="c3"></div></div></div></div>
+<div class="pkbar"><div class="pkt"><small>TACTICXLAB · SELEÇÃO</small><b>Escolher equipas</b></div><span class="st" id="pkm"></span><span class="sp"></span><button class="t" id="pkx">Concluir</button></div>
+<div class="poster" id="poster">
+<button class="slot sl" data-s="A"><span class="slc" id="pcA"></span><span class="slt"><small>EQUIPA A · CASA</small><b id="pa">—</b></span></button>
+<div class="pmid"><div class="vs">VS</div><span id="pkg" hidden><input id="gsa" type="number" min="0" max="99" value="0"><span>–</span><input id="gsb" type="number" min="0" max="99" value="0"></span><button class="t" id="pkc" hidden>Criar jogo</button></div>
+<button class="slot sl" data-s="B"><span class="slc" id="pcB"></span><span class="slt"><small>EQUIPA B · FORA</small><b id="pb">—</b></span></button>
+</div>
+<div class="pkl" id="c1"></div>
+<div class="cols2"><div class="col" id="c23"><div id="c2"></div><div id="c3"></div></div></div></div>
 <script>
 const W=105,H=68,$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const TOOLS=[["move","Mover"],["pass","Passe"],["run","Corrida"],["drive","Condução"],["shot","Remate"],["arrow","Seta"],["zone","Zona"],["link","Ligação"],["line","Linha"],["spot","Holofote"],["pen","Caneta"],["ink","Tinta mágica"],["text","Texto"],["erase","Apagar"]];
@@ -607,34 +819,46 @@ function setTeam(t,c){const g=G()[c.name];S.tm[t]={club:c.name,f:g?g.f:"4-3-3",p
 const LGID=[4344,4335,4328,4332,4331,4334,4351,4339],LCOL=["#16a34a","#ef4444","#a855f7","#2563eb","#e11d48","#0ea5e9","#22c55e","#f43f5e"];
 let LGB={},pks="",lgT=0,LGBT={};try{LGB=JSON.parse(localStorage.getItem("qt:lgb")||"{}")}catch(e){}
 const nrm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\b(fc|cf|sc|ac|as|cd|us|rc|sv|vfl|vfb|afc|ssc|club|de)\b/g,"").replace(/[^a-z0-9]/g,"");
-function crest(name,col,url,cls){return `<span class="cr ${cls||""}${url?"":""}" style="--c:${col}">${url?`<img src="${esc(url)}" alt="" loading="lazy" onload="this.parentElement.classList.add('hasimg')" onerror="this.remove()">`:""}<i style="color:${lum(col)>.6?"#111":"#fff"}">${esc(ini(name))}</i></span>`}
+function crest(name,col,url,cls){return `<span class="cr ${cls||""}" style="--c:${col}">${url?`<img src="${esc(url)}" alt="" onload="this.parentElement.classList.add('hasimg')" onerror="this.remove()">`:""}<i style="color:${lum(col)>.6?"#111":"#fff"}">${esc(ini(name))}</i></span>`}
 async function loadPk(i){
  if(!lgT){lgT=1;try{const r=await Promise.all(LGID.map(id=>fetch(`https://www.thesportsdb.com/api/v1/json/3/lookupleague.php?id=${id}`).then(x=>x.json()).catch(()=>null)));let ok=0;r.forEach((j,k)=>{const l=j&&j.leagues&&j.leagues[0];if(l&&(l.strBadge||l.strLogo)){LGB["l"+k]=l.strBadge||l.strLogo;ok=1}});if(ok){try{localStorage.setItem("qt:lgb",JSON.stringify(LGB))}catch(e){}if(!$("#pk").hidden)rp()}}catch(e){}}
- if(!LGBT[i]){LGBT[i]=1;try{const j=await(await fetch(`https://www.thesportsdb.com/api/v1/json/3/lookup_all_teams.php?id=${LGID[i]}`)).json(),ts=j.teams||[],bd=BD();let ch=0;cl(i).forEach(c=>{const n=nrm(c.name);if(!n||bd[c.name])return;const m=ts.find(t=>{const q=nrm(t.strTeam||"");return q&&(q===n||(n.length>3&&q.includes(n))||(q.length>3&&n.includes(q)))});if(m&&(m.strBadge||m.strTeamBadge)){bd[c.name]=m.strBadge||m.strTeamBadge;ch=1}});if(ch){try{localStorage.setItem("qt:badges",JSON.stringify(bd))}catch(e){}if(!$("#pk").hidden)rg()}}catch(e){LGBT[i]=0}}}
+ if(!LGBT[i]){LGBT[i]=1;try{const j=await(await fetch(`https://www.thesportsdb.com/api/v1/json/3/lookup_all_teams.php?id=${LGID[i]}`)).json(),ts=j.teams||[],bd=BD();let ch=0;cl(i).forEach(c=>{const n=nrm(c.name);if(!n||bd[c.name])return;const m=ts.find(t=>{const q=nrm(t.strTeam||"");return q&&(q===n||(n.length>3&&q.includes(n))||(q.length>3&&n.includes(q)))});if(m&&(m.strBadge||m.strTeamBadge)){bd[c.name]=m.strBadge||m.strTeamBadge;ch=1}});if(ch){try{localStorage.setItem("qt:badges",JSON.stringify(bd))}catch(e){}updCrests()}}catch(e){LGBT[i]=0}}}
+// ===== símbolos sempre prontos: pré-carrega no arranque, usa 2 fontes e só mostra a letra se não houver mesmo imagem =====
+const FDC=["PPL","PD","PL","SA","BL1","FL1","BSA",null],LGDONE={},ENS={};
+function warm(u){try{const im=new Image();im.src=u}catch(e){}}
+async function fdFill(i){const code=FDC[i];if(!code)return;try{const r=await fetch("/api/standings/"+code);if(!r.ok)return;const j=await r.json(),tb=(((j.standings||[])[0]||{}).table)||[],bd=BD();let ch=0;cl(i).forEach(c=>{if(bd[c.name])return;const n=nrm(c.name);if(!n)return;const m=tb.map(x=>x.team).find(t=>t&&t.crest&&[t.name,t.shortName].some(v=>{const q=nrm(v||"");return q&&(q===n||(n.length>3&&q.includes(n))||(q.length>3&&n.includes(q)))}));if(m){bd[c.name]=m.crest;ch=1}});if(ch)localStorage.setItem("qt:badges",JSON.stringify(bd))}catch(e){}}
+function ensure(i){if(ENS[i])return ENS[i];return ENS[i]=(async()=>{await Promise.race([loadPk(i),new Promise(r=>setTimeout(r,5000))]);await Promise.race([fdFill(i),new Promise(r=>setTimeout(r,3500))]);LGDONE[i]=1;const bd=BD();cl(i).forEach(c=>bd[c.name]&&warm(bd[c.name]));updCrests()})()}
+function updCrests(){const bd=BD(),L=cl(pc);document.querySelectorAll("#c3g .club2").forEach(b=>{const x=L[+b.dataset.k],c=b.querySelector(".cr");if(!x||!c)return;const u=bd[x.name];if(u&&!c.querySelector("img"))c.insertAdjacentHTML("afterbegin",`<img src="${esc(u)}" alt="" onload="this.parentElement.classList.add('hasimg')" onerror="this.remove()">`);if(u||LGDONE[pc])c.classList.remove("ld")});if(!$("#pk").hidden)rps()}
+function tilesSel(){const A=pkSel("A"),B=pkSel("B"),L=cl(pc);document.querySelectorAll("#c3g .club2").forEach(b=>{const x=L[+b.dataset.k];if(!x)return;const sa=x.name===A,sb=x.name===B;b.classList.toggle("sa",sa);b.classList.toggle("sb",sb);let e=b.querySelector("em");if(!sa&&!sb){if(e)e.remove()}else{if(!e){e=document.createElement("em");b.appendChild(e)}e.textContent=sa?"CASA":"FORA"}})}
+function flyCrest(b,t){const src=b.querySelector(".cr"),dst=$("#pc"+t);if(!src||!dst)return;const r0=src.getBoundingClientRect(),f=src.cloneNode(true);f.classList.remove("ld");Object.assign(f.style,{position:"fixed",left:r0.left+"px",top:r0.top+"px",width:r0.width+"px",height:r0.height+"px",margin:"0",zIndex:"60",pointerEvents:"none",transformOrigin:"0 0",animation:"none"});document.body.appendChild(f);const hid=dst.querySelector(".cr");if(hid)hid.style.visibility="hidden";
+ requestAnimationFrame(()=>{const r1=(hid||dst).getBoundingClientRect(),dx=r1.left-r0.left,dy=r1.top-r0.top,k=r1.width/r0.width;const a=f.animate([{transform:"none"},{transform:`translate(${dx*.45}px,${dy*.45-70}px) scale(${((1+k)/2*1.18).toFixed(3)}) rotate(-9deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(${k})`}],{duration:640,easing:"cubic-bezier(.3,.7,.3,1)",fill:"forwards"});
+  a.onfinish=()=>{f.remove();if(hid)hid.style.visibility="";const sl=document.querySelector('.slot[data-s="'+t+'"]');if(sl){sl.classList.remove("pop");void sl.offsetWidth;sl.classList.add("pop")}}})}
 const pkSel=t=>gm?(gd[t]&&gd[t].name):(S&&S.tm&&S.tm[t]&&S.tm[t].club);
 function rg(){const q=nrm(pks),bd=BD(),A=pkSel("A"),B=pkSel("B"),g=$("#c3g");if(!g)return;
- g.innerHTML=cl(pc).map((x,i)=>({x,i})).filter(o=>!q||nrm(o.x.name).includes(q)).map(({x,i},n)=>{const sa=x.name===A,sb=x.name===B;return `<button class="club2${sa?" sa":sb?" sb":""}" data-k="${i}" style="--c:${x.c};--d:${Math.min(n,24)*26}ms">${crest(x.name,x.c,bd[x.name])}<b>${esc(x.name)}</b>${sa?"<em>CASA</em>":sb?"<em>FORA</em>":""}<span class="shine"></span></button>`}).join("")}
+ g.innerHTML=cl(pc).map((x,i)=>({x,i})).filter(o=>!q||nrm(o.x.name).includes(q)).map(({x,i},n)=>{const sa=x.name===A,sb=x.name===B;return `<button class="club2${sa?" sa":sb?" sb":""}" data-k="${i}" style="--c:${x.c};--d:${Math.min(n,24)*26}ms">${crest(x.name,x.c,bd[x.name],bd[x.name]||LGDONE[pc]?"":"ld")}<b>${esc(x.name)}</b>${sa?"<em>CASA</em>":sb?"<em>FORA</em>":""}<span class="shine"></span></button>`}).join("")}
 function rp(){const A=LG[pc],acc=LCOL[pc],lg=LGB["l"+pc],bd=BD();
  $("#pk").style.setProperty("--g1",acc+"44");
  $("#c1").innerHTML=LG.map((l,i)=>`<button class="ctry${i===pc?" on":""}" data-c="${i}" style="--a:${LCOL[i]};--d:${i*45}ms"><span class="flag">${l[0]}</span><span class="ct"><b>${esc(l[1])}</b><small>${esc(l[2])}</small></span>${LGB["l"+i]?`<img class="lgl" src="${esc(LGB["l"+i])}" alt="">`:`<span class="lgl ph">${esc(ini(l[2]))}</span>`}</button>`).join("");
  if(!$("#pks")||$("#c2").dataset.pc!==String(pc)){$("#c2").dataset.pc=pc;$("#c2").innerHTML=`<div class="ban" style="--a:${acc}"><div class="bl">${lg?`<img src="${esc(lg)}" alt="">`:`<span>${A[0]}</span>`}</div><div class="bt"><small>${esc(A[1]).toUpperCase()} · ${cl(pc).length} CLUBES</small><h2>${esc(A[2])}</h2></div><input id="pks" placeholder="Procurar clube…" value="${esc(pks)}"></div>`}
  else{const im=$("#c2 .bl");if(lg&&!im.querySelector("img"))im.innerHTML=`<img src="${esc(lg)}" alt="">`}
  if(!$("#c3 .add"))$("#c3").innerHTML=`<div class="add"><input id="an" placeholder="Outro clube (nome)"><input type="color" id="ac" value="#2563eb"><button class="t" id="aa">＋ Adicionar</button></div><div id="c3g"></div>`;
- rg();
+ rg();rps()}
+function rps(){const bd=BD();
  const nm=t=>pkSel(t)||"—",col=t=>gm?(gd[t]&&gd[t].c):S&&S["c"+t],sl=t=>{const n=pkSel(t),c=col(t)||"#34d399";return n?crest(n,c,bd[n]||(!gm&&S.tm[t]&&S.tm[t].badge),""):'<span class="ph2">?</span>'};
  $("#pkg").hidden=!gm;$("#pkc").hidden=!gm;$("#pkx").textContent=gm?"Cancelar":"Concluir";$("#pa").textContent=nm("A");$("#pb").textContent=nm("B");$("#pcA").innerHTML=sl("A");$("#pcB").innerHTML=sl("B");
- document.querySelectorAll("[data-s]").forEach(b=>{b.classList.toggle("on",b.dataset.s===ps);b.style.setProperty("--c",col(b.dataset.s)||"#34d399")})}
+ document.querySelectorAll(".slot[data-s]").forEach(b=>{b.classList.toggle("on",b.dataset.s===ps);b.style.setProperty("--c",col(b.dataset.s)||"#e2461d")});const po=$("#poster");po.style.setProperty("--ca",col("A")||"#2a3330");po.style.setProperty("--cb",col("B")||"#2a3330");po.classList.toggle("rdy",!!(pkSel("A")&&pkSel("B")));$("#pk").dataset.ps=ps}
 $("#pk").oninput=e=>{if(e.target.id==="pks"){pks=e.target.value;rg()}};
 $("#pk").onclick=e=>{const b=e.target.closest("button");if(!b)return;
- if(b.dataset.c!==undefined){pc=+b.dataset.c;pks="";loadPk(pc)}else if(b.dataset.s)ps=b.dataset.s;
- else if(b.dataset.k!==undefined){const c=cl(pc)[+b.dataset.k];if(gm)gd[ps]=c;else setTeam(ps,c);ps=ps==="A"?"B":"A"}
+ if(b.dataset.c!==undefined){pc=+b.dataset.c;pks="";ensure(pc)}else if(b.dataset.s){ps=b.dataset.s;rps();return}
+ else if(b.dataset.k!==undefined){const c=cl(pc)[+b.dataset.k],t=ps;if(gm)gd[t]=c;else setTeam(t,c);ps=t==="A"?"B":"A";tilesSel();rps();flyCrest(b,t);return}
  else if(b.id==="aa"){const n=$("#an").value.trim();if(n){try{const o=JSON.parse(localStorage.getItem("qt:custom")||"{}");(o[pc]=o[pc]||[]).push({name:n,c:$("#ac").value});localStorage.setItem("qt:custom",JSON.stringify(o))}catch(x){}}}
  else if(b.id==="pkc"){if(!gd.A||!gd.B){$("#pkm").textContent="Escolhe as duas equipas.";return}
   const sc=[Math.max(0,+$("#gsa").value||0),Math.max(0,+$("#gsb").value||0)],sv={id:Date.now().toString(36),name:gd.A.name+" vs "+gd.B.name,t:Date.now(),data:blank()};saves.push(sv);flush();gm=0;$("#pk").hidden=true;openSave(sv.id);S.score=sc;setTeam("A",gd.A);setTeam("B",gd.B);ui();return}
  else if(b.id==="pkx"){$("#pk").hidden=true;gm=0;if(!$("#app").hidden){ui();draw()}return}
  rp()};
-$("#bpk").onclick=()=>{gm=0;$("#pk").hidden=false;rp();loadPk(pc)};
-$("#mg").onclick=()=>{gm=1;gd={A:null,B:null};ps="A";$("#pkm").textContent="";$("#pk").hidden=false;rp();loadPk(pc)};
+$("#bpk").onclick=()=>{gm=0;$("#pk").hidden=false;rp();ensure(pc)};
+$("#mg").onclick=()=>{gm=1;gd={A:null,B:null};ps="A";$("#pkm").textContent="";$("#pk").hidden=false;rp();ensure(pc)};
+setTimeout(()=>{LGID.forEach((_,i)=>setTimeout(()=>ensure(i),i*900))},1200);
 $("#s1").oninput=$("#s2").oninput=()=>{S.score=[+$("#s1").value||0,+$("#s2").value||0];draw();save()};
 $("#bsz").onclick=()=>{const d=$("#szp");d.hidden=!d.hidden;if(!d.hidden)$("#nmp").hidden=true;if(!d.hidden){$("#rA").value=S.rA||1.5;$("#rB").value=S.rB||1.5;$("#rb").value=S.rb||1.3;$("#zA").style.background=S.cA;$("#zB").style.background=S.cB}};
 ["rA","rB","rb"].forEach(k=>$("#"+k).oninput=e=>{S[k]=+e.target.value;draw();save()});
