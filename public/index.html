@@ -485,6 +485,32 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
 .r .rl.bn{color:var(--mu);border-color:var(--l2)}
 #tcp .st.ad{background:var(--k0);border-left:3px solid var(--ac);padding:8px 10px;margin-top:10px}
 #tcp .st.ad b{color:var(--ink);display:block;margin-bottom:3px;font:800 12px "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+/* ===== barra de menus (direita) ===== */
+#rail{width:94px;flex:none;background:var(--k0);border-left:1px solid var(--l1);padding:12px 9px 22px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;z-index:7;scrollbar-width:thin;scrollbar-color:var(--l2) transparent}
+#rail .rg{font:700 8.5px "JetBrains Mono",monospace;letter-spacing:.16em;color:var(--mu2);text-transform:uppercase;margin:14px 0 5px;padding-left:3px}
+#rail .rg:first-child{margin-top:0}
+#rail .rbt{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:1px solid transparent;color:#9a978c;padding:11px 2px 9px;cursor:pointer;font:700 9px/1.25 "JetBrains Mono",monospace;letter-spacing:.05em;text-transform:uppercase;text-align:center;transition:background .15s,color .15s,border-color .15s}
+#rail .rbt svg{width:23px;height:23px;flex:none;transition:transform .2s}
+#rail .rbt:hover{background:var(--k1);color:var(--ink);border-color:var(--l1)}
+#rail .rbt:hover svg{transform:translateY(-2px)}
+#rail .rbt.on{background:var(--k1);color:var(--ink);border-color:var(--l2)}
+#rail .rbt.on:before{content:"";position:absolute;left:-9px;top:5px;bottom:5px;width:3px;background:var(--ac)}
+#rail .rbt.on svg{color:var(--ac)}
+#rail .rbt.pl.on{border-color:var(--ac);background:#e2461d1f}
+@media(max-width:900px){#rail{width:64px;padding:8px 5px}#rail .rbt span{display:none}#rail .rg{font-size:0;margin:8px 0;height:1px;background:var(--l1)}}
+/* ===== cabeçalho dos painéis ===== */
+#dr .ph,#tcp .ph{margin:-16px -16px 14px;padding:13px 14px}
+#nmp .ph,#szp .ph{margin:-14px -14px 12px;padding:11px 12px}
+#nmp,#szp{padding:14px;width:268px}
+.ph{display:flex;align-items:center;gap:10px;background:var(--k1);border-bottom:1px solid var(--l1);position:sticky;top:-16px;z-index:3}
+.ph svg{width:18px;height:18px;color:var(--ac);flex:none}
+.ph b{flex:1;font:800 13px "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}
+.ph .x{background:none;border:1px solid var(--l2);color:var(--mu);width:27px;height:27px;cursor:pointer;font-size:12px;flex:none;transition:.15s}
+.ph .x:hover{background:var(--ac);border-color:var(--ac);color:var(--k0)}
+#dr h3,#tcp h3{margin-top:14px}
+#tcp .tabs.tt{position:sticky;top:41px;z-index:2;margin:14px 0 0;background:var(--k0)}
+#tcp .tabs.tt button{padding:10px 8px;font-size:12px}
+#tcp .tsec{border-top-width:0;padding-top:14px}
 /* ===== escolha de equipas · conceito "cartaz de jogo" ===== */
 .pkbar{position:relative;z-index:2;display:flex;align-items:center;gap:20px;padding:12px 3vw;border-bottom:1px solid var(--l1);flex:none}
 .pkbar .pkt b{font-size:clamp(20px,1.8vw,26px);margin-top:3px}
@@ -544,6 +570,82 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
 .club2 b{min-height:36px}
 .club2 em{z-index:1}
 @media(max-width:900px){.poster{grid-template-columns:1fr 1fr;min-height:0}.pmid{grid-column:1/3;grid-row:2;flex-direction:row;padding:8px;min-width:0}.poster .slot{padding:14px 3vw;gap:12px;flex-direction:column;text-align:center!important}.poster .slot[data-s=B]{flex-direction:column}.slc,.slc .cr{width:84px;height:84px}.slc .ph2{width:72px;height:72px;font-size:30px}.poster .slt b{font-size:22px}.pkl .ctry{padding:11px 12px}}
+/* barra de cima mais compacta (a barra de menus passou para a direita) */
+#top{padding:9px 14px;gap:8px;row-gap:6px}
+#top button.t{padding:6px 10px;font-size:11px}
+#top .grp button.t{padding:5px 9px}
+#sname{width:132px;font-size:14px}
+#top #dc{width:22px;height:22px}
+#top #st{font-size:11px;letter-spacing:.06em}
+#sc input{width:44px;font-size:15px}
+/* ===== MODO JOGADA ===== */
+body.jm #stage:after{content:"";position:absolute;inset:0;border:2px solid var(--ac);box-shadow:inset 0 0 0 1px #e2461d26,inset 0 0 70px #e2461d1a;pointer-events:none;z-index:3}
+body.tlk #stage:after,body.rev #stage:after{border-color:#2bd96b;box-shadow:inset 0 0 0 1px #2bd96b26,inset 0 0 70px #2bd96b1a}
+body.tlk #pitch,body.rev #pitch{pointer-events:none}
+body.rev #tb{opacity:.35;pointer-events:none}
+#tl{background:linear-gradient(180deg,#141a18,#0c0f0e);border-top:0;padding:0 0 12px;max-height:46vh;gap:0}
+.tlhd{display:flex;align-items:center;gap:12px;padding:11px 16px;background:var(--k0);border-top:3px solid var(--ac);border-bottom:1px solid var(--l1);position:sticky;top:0;z-index:3;flex-wrap:wrap}
+.tlhd .md{display:flex;align-items:center;gap:8px;font:800 11px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);flex:none}
+.tlhd .md i{width:8px;height:8px;background:var(--ac);animation:bp 1.2s ease-in-out infinite;flex:none}
+@keyframes bp{50%{opacity:.2}}
+body.tlk .tlhd .md,body.rev .tlhd .md{color:#2bd96b}body.tlk .tlhd .md i,body.rev .tlhd .md i{background:#2bd96b}
+.tlhd .nm{font:800 15px "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);border-left:1px solid var(--l2);padding-left:12px}
+#tl .tlhd button{padding:8px 13px}
+#tl button.go{background:var(--ac);border-color:var(--ac);color:var(--k0)}
+#tl button.go:hover{background:#ff5a2e;border-color:#ff5a2e;color:var(--k0)}
+#tl button.go[disabled]{opacity:.35;pointer-events:none}
+#tl #tljl b{color:var(--ac);margin-left:5px}
+#tl button.cl:hover{background:#c0392b;border-color:#c0392b;color:#fff}
+.rvb{background:#2bd96b14;border-bottom:1px solid #2bd96b33;color:#bfe9cf;padding:9px 16px;font:500 12px "Archivo",sans-serif}
+.rvb b{color:#8ff0b4}
+#tl .r1,#tl .r2{padding:12px 16px 0}
+#tl .r1{gap:12px;align-items:center}
+#tl button.pl{width:50px;height:50px;border-radius:50%;background:var(--ac);border-color:var(--ac);color:var(--k0);font-size:17px;min-width:0;padding:0;box-shadow:0 0 0 0 #e2461d66;animation:pr 2.2s ease-out infinite}
+#tl button.pl:hover{background:#ff5a2e;border-color:#ff5a2e;animation:none}
+@keyframes pr{0%{box-shadow:0 0 0 0 #e2461d55}70%{box-shadow:0 0 0 12px #e2461d00}100%{box-shadow:0 0 0 0 #e2461d00}}
+body.tlk #tl button.pl{background:#2bd96b;border-color:#2bd96b;animation:none}
+#tl .sp2{display:flex;align-items:center;gap:8px;font:700 10px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);flex:none}
+#tl .sp2 b{color:var(--ink);font-size:13px;min-width:48px}
+#tl .r2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#tl .fs{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;width:100%}
+#tl .fc{display:flex;flex-direction:column;gap:1px;min-width:66px;padding:8px 10px;align-items:center;justify-content:center}
+#tl .fc b{font:800 16px "JetBrains Mono",monospace;line-height:1.1}
+#tl .fc span{font:500 9px "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--mu)}
+#tl .fc:hover span{color:inherit}
+#tl .fc.on{background:var(--ac);border-color:var(--ac);color:var(--k0)}
+#tl .fc.on span{color:#0c0f0ecc}
+#tl .add{border-style:dashed;min-width:104px;color:var(--ac);border-color:#e2461d77}
+#tl .add:hover{background:var(--ac);border-color:var(--ac);color:var(--k0)}
+#tl .fx{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding-right:10px;border-right:1px solid var(--l1)}
+/* ===== jogadas guardadas ===== */
+#jgp{position:absolute;right:0;bottom:0;width:330px;max-width:92%;max-height:72%;overflow-y:auto;background:#0c0f0ef7;border-left:1px solid var(--l1);border-top:1px solid var(--l1);padding:16px;z-index:6;backdrop-filter:blur(6px)}
+#jgp .ph{margin:-16px -16px 14px;padding:13px 14px}
+.jl{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.ji{display:flex;align-items:center;gap:6px;background:var(--k1);border:1px solid var(--l1);border-left:3px solid var(--l2);padding:9px 9px 9px 11px;transition:.15s}
+.ji:hover{background:var(--k2);border-left-color:var(--ac)}
+.ji.on{border-left-color:#2bd96b;background:#2bd96b14}
+.ji .jt{flex:1;min-width:0}
+.ji .jt b{display:block;font:700 13px "Archivo",sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ji .jt small{font:500 10px "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--mu)}
+.ji button{background:none;border:1px solid var(--l2);color:#c9c6bc;width:28px;height:28px;cursor:pointer;font:700 11px "Archivo",sans-serif;flex:none;transition:.15s;padding:0}
+.ji button:hover{background:var(--ink);color:var(--k0);border-color:var(--ink)}
+.ji button[data-ja=rev]{color:var(--ac);border-color:#e2461d66}
+.ji button[data-ja=rev]:hover{background:var(--ac);border-color:var(--ac);color:var(--k0)}
+.ji button[data-ja=del]:hover{background:#c0392b;border-color:#c0392b;color:#fff}
+/* ===== guardar jogada ===== */
+#jsv{position:fixed;inset:0;background:#000b;z-index:99;display:flex;align-items:center;justify-content:center;padding:20px}
+#jsv[hidden]{display:none}
+#jsv .bx{background:var(--k1);border:1px solid var(--l1);border-top:3px solid var(--ac);padding:22px;width:400px;max-width:100%;box-shadow:0 30px 80px #000c}
+#jsv b{font:800 20px "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.01em;color:var(--ink);display:block}
+#jsv .st{color:#a9a69b;margin:8px 0 14px;font:500 12.5px/1.5 "Archivo",sans-serif}
+#jsv input{width:100%;background:var(--k0);border:1px solid var(--l2);color:var(--ink);padding:11px 13px;font:600 15px "Archivo",sans-serif}
+#jsv input:focus{outline:2px solid #e2461d66;border-color:var(--ac)}
+#jsv .bt{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+#jsv button{background:none;border:1px solid var(--l2);color:#c9c6bc;padding:10px 16px;font:700 12px "Archivo",sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+#jsv button:hover{background:var(--ink);color:var(--k0);border-color:var(--ink)}
+#jsv button.go{background:var(--ac);border-color:var(--ac);color:var(--k0)}
+#jsv button.go:hover{background:#ff5a2e;border-color:#ff5a2e}
+@media(max-width:900px){.tlhd .nm{display:none}#jgp{width:100%;max-height:60%}}
 </style>
 </head>
 <body>
@@ -590,17 +692,18 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
    <input id="sname" placeholder="Nome do quadro">
    <span class="grp"><button class="t" data-p="A"><i id="dA"></i><span id="lA">Equipa A</span></button><input type="color" id="cA" title="Cor da equipa A"><button class="t" data-p="B"><i id="dB"></i><span id="lB">Equipa B</span></button><input type="color" id="cB" title="Cor da equipa B"><button class="t" data-p="ball">⚽ Bola</button></span>
    <span id="sc" class="grp" hidden><b id="scA"></b><input type="number" id="s1" min="0" max="99"><span>–</span><input type="number" id="s2" min="0" max="99"><b id="scB"></b></span>
-   <span class="brk"></span><span class="grp tools"><button class="t" id="bpk">Escolher equipas</button><button class="t" id="bdr">Gestão de plantel</button><button class="t" id="bsz">Tamanhos</button><button class="t" id="bnm">Nomes</button><button class="t on" id="bfc">Caras</button><button class="t" id="btc">Tático</button><button class="t" id="btl">Jogada</button><button class="t" id="bpub">Publicar plantéis online</button><button class="t" id="bex">Exportar plantéis</button></span>
    <input type="color" id="dc" value="#ffffff" title="Cor dos desenhos">
    <span id="sel" hidden><input id="pn" type="number" min="0" max="99" placeholder="Nº"><input id="pm" placeholder="Nome (opcional)"></span>
    <span class="sp"></span>
-   <button class="t" id="undo">↶ Desfazer</button><button class="t" id="clr">Limpar desenhos</button><button class="t" id="clA">Limpar tudo</button>
+   <span class="grp"><button class="t" id="undo" title="Desfazer">↶ Desfazer</button><button class="t" id="clr" title="Limpar desenhos">✕ Desenhos</button><button class="t" id="clA" title="Limpar tudo">✕ Tudo</button></span>
    <span class="st" id="st"></span>
   </header>
-  <div id="stage"><svg id="pitch" viewBox="-4 -8 113 80"><g id="bg"></g><g id="sb" pointer-events="none"></g><g id="cr"></g><g id="fg"></g></svg><input id="ti" hidden maxlength="40" placeholder="Escreve e carrega Enter"><div id="hint" hidden></div><aside id="dr" hidden></aside><aside id="tcp" hidden></aside><div id="tut" hidden></div><div id="nmp" hidden></div><div id="szp" hidden><h3>Tamanho dos ícones</h3><label><i id="zA"></i><span>Equipa A</span><input type="range" id="rA" min=".8" max="3.2" step=".05"></label><label><i id="zB"></i><span>Equipa B</span><input type="range" id="rB" min=".8" max="3.2" step=".05"></label><label><i class="zb"></i><span>Bola</span><input type="range" id="rb" min=".6" max="3" step=".05"></label></div>
+  <div id="stage"><svg id="pitch" viewBox="-4 -8 113 80"><g id="bg"></g><g id="sb" pointer-events="none"></g><g id="cr"></g><g id="fg"></g></svg><input id="ti" hidden maxlength="40" placeholder="Escreve e carrega Enter"><div id="hint" hidden></div><aside id="dr" hidden></aside><aside id="tcp" hidden></aside><div id="tut" hidden></div><div id="nmp" hidden></div><div id="jgp" hidden></div><div id="szp" hidden><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M4 9V4h5M20 15v5h-5"/><path d="M4 4l6 6M20 20l-6-6"/></svg><b>Tamanho dos ícones</b><button class="x" data-cl="szp" title="Fechar">✕</button></div><label><i id="zA"></i><span>Equipa A</span><input type="range" id="rA" min=".8" max="3.2" step=".05"></label><label><i id="zB"></i><span>Equipa B</span><input type="range" id="rB" min=".8" max="3.2" step=".05"></label><label><i class="zb"></i><span>Bola</span><input type="range" id="rb" min=".6" max="3" step=".05"></label></div>
 </div>
  <div id="tl" hidden></div>
+ <div id="jsv" hidden></div>
  </section>
+ <nav id="rail"><span class="rg">Equipas</span><button class="rbt" id="bpk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 4h8v6.5C11 14 7 16 7 16S3 14 3 10.5z"/><path d="M13 8h8v6.5c0 3.5-4 5.5-4 5.5s-4-2-4-5.5z"/></svg><span>Escolher<br>equipas</span></button><button class="rbt" id="bdr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 6h11M3 12h11M3 18h7"/><path d="M17 16.5l2 2 4-4.5"/></svg><span>Gestão de<br>plantel</span></button><span class="rg">Aspeto</span><button class="rbt" id="bsz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 9V4h5M20 15v5h-5"/><path d="M4 4l6 6M20 20l-6-6"/></svg><span>Tamanhos</span></button><button class="rbt" id="bnm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 11.5L11.5 3H21v9.5L12.5 21z"/><circle cx="16.6" cy="7.4" r="1.5"/></svg><span>Nomes</span></button><button class="rbt on" id="bfc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="8.5" r="4.2"/><path d="M4 21c1.4-4.3 4.4-6 8-6s6.6 1.7 8 6"/></svg><span>Caras</span></button><span class="rg">Trabalho</span><button class="rbt" id="btc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="4" width="18" height="16"/><path d="M12 4v16M3 12h3M18 12h3"/><circle cx="12" cy="12" r="2.6"/></svg><span>Tática</span></button><button class="rbt pl" id="btl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M3 15h18M8 4v16" opacity=".55"/><path d="M11 10.2l4 1.8-4 1.8z" fill="currentColor" stroke="none"/></svg><span>Jogada</span></button><span class="rg">Plantéis</span><button class="rbt" id="bpub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M6.5 18h11a4 4 0 00.5-8 6 6 0 00-11.6-1A3.6 3.6 0 006.5 18z"/><path d="M12 20v-8M9 15l3-3 3 3"/></svg><span>Publicar<br>online</span></button><button class="rbt" id="bex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3v11M8 10.5l4 4 4-4M4 20h16"/></svg><span>Exportar</span></button></nav>
 </div>
 <div id="sysm" hidden></div>
 <div id="pk" hidden><div class="pkbg"></div><div class="pkgrid"></div>
@@ -905,7 +1008,7 @@ function rd(){const T=S.tm[dt],tb=["A","B"].map(t=>`<button class="t${t===dt?" o
  if(!T){rdFree(tb);return}
  const RR=slotRoles(FOF(dt),dt);
  const row=(q,i)=>`<div class="r${subSel&&subSel.t===dt&&subSel.s===i?" on":""}">${i<11?`<b class="rl" title="${esc(RNAME[RR[i]]||"")}">${esc(RR[i]||"")}</b>`:'<b class="rl bn">SUP</b>'}<button class="t" data-a="${i<11?"pick":"in"}" data-i="${i}" title="Substituir">⇄</button><input class="nn" data-f="n" data-i="${i}" value="${esc(q.n)}"><input data-f="name" data-i="${i}" value="${esc(q.name)}" placeholder="Nome do jogador">${i>=11?`<button class="t" data-a="del" data-i="${i}">✕</button>`:""}</div>`;
- $("#dr").innerHTML=`<div class="tabs">${tb}</div><select id="fm">${Object.keys(FM).map(f=>`<option${f===T.f?" selected":""}>${f}</option>`).join("")}</select><label class="up">Carregar emblema<input type="file" id="bf" accept="image/*" hidden></label><p class="st">${subSel&&subSel.t===dt?"Agora carrega em ⇄ de outro titular (para trocarem de posição) ou de um suplente (para o substituir).":"Carrega em ⇄ de um titular (ou no jogador no campo) e depois em ⇄ de outro titular, para trocarem de posição, ou de um suplente, para o substituir. No campo, para trocar dois titulares, faz duplo clique em cada um."}</p><h3>Onze inicial</h3>${T.pl.slice(0,11).map((q,i)=>row(q,i)).join("")}<h3>Banco e plantel</h3>${T.pl.slice(11).map((q,i)=>row(q,i+11)).join("")}<button class="t" data-a="add">＋ Adicionar jogador</button><h3>Colar plantel</h3><textarea id="pt" placeholder="Cola aqui a lista copiada de um site: número, posição e nome, um jogador por linha"></textarea><button class="t" data-a="paste">Importar plantel</button><button class="t" data-a="wiki">Importar da Wikipédia</button><p class="st" id="ms"></p>`}
+ $("#dr").innerHTML=`<div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M3 6h11M3 12h11M3 18h7"/><path d="M17 16.5l2 2 4-4.5"/></svg><b>Gestão de plantel</b><button class="x" data-cl="dr" title="Fechar">✕</button></div><div class="tabs">${tb}</div><select id="fm">${Object.keys(FM).map(f=>`<option${f===T.f?" selected":""}>${f}</option>`).join("")}</select><label class="up">Carregar emblema<input type="file" id="bf" accept="image/*" hidden></label><p class="st">${subSel&&subSel.t===dt?"Agora carrega em ⇄ de outro titular (para trocarem de posição) ou de um suplente (para o substituir).":"Carrega em ⇄ de um titular (ou no jogador no campo) e depois em ⇄ de outro titular, para trocarem de posição, ou de um suplente, para o substituir. No campo, para trocar dois titulares, faz duplo clique em cada um."}</p><h3>Onze inicial</h3>${T.pl.slice(0,11).map((q,i)=>row(q,i)).join("")}<h3>Banco e plantel</h3>${T.pl.slice(11).map((q,i)=>row(q,i+11)).join("")}<button class="t" data-a="add">＋ Adicionar jogador</button><h3>Colar plantel</h3><textarea id="pt" placeholder="Cola aqui a lista copiada de um site: número, posição e nome, um jogador por linha"></textarea><button class="t" data-a="paste">Importar plantel</button><button class="t" data-a="wiki">Importar da Wikipédia</button><p class="st" id="ms"></p>`}
 $("#dr").onclick=e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a,i=+b.dataset.i,T=S.tm[dt];if(!T){frClick(b);return}
  if(a==="tab")dt=b.dataset.t;else if(a==="pick"){if(subSel&&subSel.t===dt&&subSel.s!==i&&subSel.s<11){swapXI(dt,subSel.s,i);return}subSel=subSel&&subSel.t===dt&&subSel.s===i?null:{t:dt,s:i}}
  else if(a==="in"){if(subSel&&subSel.t===dt){const s=subSel.s;subSel=null;sub(dt,s,i-11);return}}
@@ -966,7 +1069,7 @@ const EN={"ANÁLISE DE JOGO · QUADRO TÁTICO":"MATCH ANALYSIS · TACTICAL BOARD
 "Cola aqui a lista copiada de um site: número, posição e nome, um jogador por linha":"Paste a list copied from a website: number, position and name, one player per line",
 "Escolhe primeiro as equipas em “Escolher equipas”.":"First pick the teams under “Choose teams”.","Agora carrega em ⇄ de um suplente.":"Now click ⇄ on a substitute.","Carrega em ⇄ de um titular (ou no jogador no campo) e depois em ⇄ de um suplente.":"Click ⇄ on a starter (or the player on the pitch), then ⇄ on a substitute.",
 "A procurar na Wikipédia…":"Searching Wikipedia…","Jogadores em campo":"Players on pitch","Banco":"Bench","＋ Adicionar ao banco":"＋ Add to bench","Tamanhos":"Sizes","Carregar emblema":"Upload crest","Tamanho dos ícones":"Icon size","Bola":"Ball","Agora carrega em ⇄ de um jogador do banco.":"Now click ⇄ on a bench player.","Carrega em ⇄ num jogador do campo e depois em ⇄ num jogador do banco.":"Click ⇄ on a pitch player, then ⇄ on a bench player.","Os jogadores aparecem aqui à medida que os colocas no campo.":"Players appear here as you place them on the pitch.","A Wikipédia não respondeu. Isto só funciona no teu site da Cloudflare, não no link do Claude.":"Wikipedia did not respond. This only works on your own Cloudflare site, not on the Claude link."};
-Object.assign(EN,{"Ligação — triangulações e formas":"Link — triangles and shapes","Linha — linhas da equipa":"Line — team lines","Clica num jogador.":"Click a player.","Clica noutro: a linha fixa-se e continua a seguir o rato.":"Click another: the line fixes and keeps following the mouse.","Continua a clicar em jogadores para fazer triângulos, quadrados ou qualquer forma.":"Keep clicking players to make triangles, squares or any shape.","Carrega Esc para terminar: a forma fecha-se e a área fica pintada.":"Press Esc to finish: the shape closes and the area is filled.","Botão direito numa linha apaga-a; na área apaga tudo.":"Right-click a line to delete it; right-click the area to delete everything.","Clica noutro e noutro: a linha continua sem se partir.":"Click another, and another: the line carries on without breaking.","Serve para mostrar a linha defensiva, a de meio-campo, a ofensiva…":"Use it to show the defensive line, the midfield line, the attacking line…","Carrega Esc para terminar. Não forma nenhuma área.":"Press Esc to finish. It forms no area.","Botão direito numa linha apaga só essa; as outras continuam coladas aos jogadores.":"Right-click a line to delete only that one; the others stay attached to the players.","Clica num jogador, move o rato e clica outra vez para fixar a posição futura. Botão direito na linha apaga-a.":"Click a player, move the mouse and click again to set the future position. Right-click the line to delete it.","Clica em jogadores seguidos. Esc termina. Botão direito numa linha apaga-a.":"Click players one after another. Esc finishes. Right-click a line to delete it.","Nomes":"Names","Tático":"Tactics","Nomes dos jogadores":"Player names","Tamanho":"Size","Ocultar todos os nomes":"Hide all names","Ocultar nomes da Equipa A":"Hide Team A names","Ocultar nomes da Equipa B":"Hide Team B names","Campo":"Pitch","⇄ Inverter lados":"⇄ Swap sides","Sem equipas escolhidas, o 1.º jogador colocado de cada equipa é o guarda-redes.":"With no teams chosen, the first player placed for each team is the goalkeeper.","Formação":"Formation","Pressão":"Pressing","Cantos (a equipa ataca)":"Corners (team attacking)","Canto esquerdo":"Left corner","Canto direito":"Right corner","Bloco da equipa":"Team block","▲ Subir equipa":"▲ Push team up","▼ Descer equipa":"▼ Drop team back",
+Object.assign(EN,{"Ligação — triangulações e formas":"Link — triangles and shapes","Linha — linhas da equipa":"Line — team lines","Clica num jogador.":"Click a player.","Clica noutro: a linha fixa-se e continua a seguir o rato.":"Click another: the line fixes and keeps following the mouse.","Continua a clicar em jogadores para fazer triângulos, quadrados ou qualquer forma.":"Keep clicking players to make triangles, squares or any shape.","Carrega Esc para terminar: a forma fecha-se e a área fica pintada.":"Press Esc to finish: the shape closes and the area is filled.","Botão direito numa linha apaga-a; na área apaga tudo.":"Right-click a line to delete it; right-click the area to delete everything.","Clica noutro e noutro: a linha continua sem se partir.":"Click another, and another: the line carries on without breaking.","Serve para mostrar a linha defensiva, a de meio-campo, a ofensiva…":"Use it to show the defensive line, the midfield line, the attacking line…","Carrega Esc para terminar. Não forma nenhuma área.":"Press Esc to finish. It forms no area.","Botão direito numa linha apaga só essa; as outras continuam coladas aos jogadores.":"Right-click a line to delete only that one; the others stay attached to the players.","Clica num jogador, move o rato e clica outra vez para fixar a posição futura. Botão direito na linha apaga-a.":"Click a player, move the mouse and click again to set the future position. Right-click the line to delete it.","Clica em jogadores seguidos. Esc termina. Botão direito numa linha apaga-a.":"Click players one after another. Esc finishes. Right-click a line to delete it.","Nomes":"Names","Tática":"Tactics","Tático":"Tactics","Nomes dos jogadores":"Player names","Tamanho":"Size","Ocultar todos os nomes":"Hide all names","Ocultar nomes da Equipa A":"Hide Team A names","Ocultar nomes da Equipa B":"Hide Team B names","Campo":"Pitch","⇄ Inverter lados":"⇄ Swap sides","Sem equipas escolhidas, o 1.º jogador colocado de cada equipa é o guarda-redes.":"With no teams chosen, the first player placed for each team is the goalkeeper.","Formação":"Formation","Pressão":"Pressing","Cantos (a equipa ataca)":"Corners (team attacking)","Canto esquerdo":"Left corner","Canto direito":"Right corner","Bloco da equipa":"Team block","▲ Subir equipa":"▲ Push team up","▼ Descer equipa":"▼ Drop team back",
 "Posição base":"Base position","Pressão alta":"High press","Gegenpressing":"Gegenpressing","Bloco médio":"Mid block","Bloco baixo":"Low block","Pressão individual":"Man-to-man press","Armadilha ↑":"Trap ↑","Armadilha ↓":"Trap ↓",
 "Volta à formação inicial, com a equipa no seu meio-campo.":"Back to the starting formation, with the team in its own half.","Linha defensiva subida e avançados a pressionar a saída de bola adversária junto à área dela. Recupera-se a bola perto da baliza contrária, mas há risco nas costas da defesa.":"High defensive line and forwards pressing the opponent's build-up near their box. The ball is won near the opposition goal, but there is risk behind the defence.","Reação imediata à perda da bola: a equipa fecha-se junto à bola, compacta e subida, para recuperar nos primeiros segundos.":"Immediate reaction to losing the ball: the team closes in around it, compact and high, to win it back within seconds.","Equipa organizada à volta do meio-campo; só pressiona quando a bola entra na sua zona, com linhas curtas e compactas.":"Team organised around the halfway line; it only presses when the ball enters its zone, with short, compact lines.","Equipa recuada perto da própria área, muito compacta e estreita, a proteger o espaço nas costas e à frente da defesa.":"Team deep near its own box, very compact and narrow, protecting the space behind and in front of the defence.","Cada jogador marca um adversário (homem a homem), colocado do lado da própria baliza.":"Each player marks an opponent (man to man), positioned goal-side.","Bloco médio-alto deslocado para o flanco de cima: empurra o adversário para a linha lateral e fecha o centro.":"Mid-high block shifted to the top flank: pushes the opponent towards the touchline and closes the centre.","Bloco médio-alto deslocado para o flanco de baixo: empurra o adversário para a linha lateral e fecha o centro.":"Mid-high block shifted to the bottom flank: pushes the opponent towards the touchline and closes the centre.",
 "Arrasta no campo vazio para selecionar vários jogadores. Shift+clique soma ao grupo. Clica numa seta e carrega Delete (ou botão direito) para a apagar.":"Drag on the empty pitch to select several players. Shift+click adds to the group. Click an arrow and press Delete (or right-click) to remove it.","Clica num jogador ou na bola para ligar o holofote. Duplo clique no jogador apaga-o.":"Click a player or the ball to turn the spotlight on. Double-click the player to remove it."});
@@ -993,7 +1096,7 @@ function labels(){const out=[],boxes=[],rr=p=>p.t==="A"?(S.rA||1.5):(S.rB||1.5),
  if(mv&&!lraf)lraf=requestAnimationFrame(()=>{lraf=0;draw()});return out}
 function rdFree(tb){const F=S.fb[dt],pl=S.pl.map((p,i)=>[p,i]).filter(x=>x[0].t===dt);
  const row=(q,i,b)=>`<div class="r${!b&&fsel===i?" on":""}"><button class="t" data-a="${b?"fin":"fpick"}" data-i="${i}" title="Substituir">⇄</button><input class="nn" data-f="n" data-i="${i}"${b?' data-b="1"':""} value="${esc(q.n)}"><input data-f="name" data-i="${i}"${b?' data-b="1"':""} value="${esc(q.name)}" placeholder="Nome do jogador"><button class="t" data-a="${b?"bdel":"fdel"}" data-i="${i}">✕</button></div>`;
- $("#dr").innerHTML=`<div class="tabs">${tb}</div><p class="st">${pl.length?(fsel!==null&&S.pl[fsel]&&S.pl[fsel].t===dt?"Agora carrega em ⇄ de um jogador do banco.":"Carrega em ⇄ num jogador do campo e depois em ⇄ num jogador do banco."):"Os jogadores aparecem aqui à medida que os colocas no campo."}</p><h3>Jogadores em campo</h3>${pl.map(x=>row(x[0],x[1],0)).join("")}<h3>Banco</h3>${F.map((q,i)=>row(q,i,1)).join("")}<button class="t" data-a="badd">＋ Adicionar ao banco</button>`}
+ $("#dr").innerHTML=`<div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M3 6h11M3 12h11M3 18h7"/><path d="M17 16.5l2 2 4-4.5"/></svg><b>Gestão de plantel</b><button class="x" data-cl="dr" title="Fechar">✕</button></div><div class="tabs">${tb}</div><p class="st">${pl.length?(fsel!==null&&S.pl[fsel]&&S.pl[fsel].t===dt?"Agora carrega em ⇄ de um jogador do banco.":"Carrega em ⇄ num jogador do campo e depois em ⇄ num jogador do banco."):"Os jogadores aparecem aqui à medida que os colocas no campo."}</p><h3>Jogadores em campo</h3>${pl.map(x=>row(x[0],x[1],0)).join("")}<h3>Banco</h3>${F.map((q,i)=>row(q,i,1)).join("")}<button class="t" data-a="badd">＋ Adicionar ao banco</button>`}
 function frClick(b){const a=b.dataset.a,i=+b.dataset.i,F=S.fb[dt];
  if(a==="tab"){dt=b.dataset.t;fsel=null}else if(a==="fpick")fsel=fsel===i?null:i;
  else if(a==="fdel"){rm(i);sel=null;ui();draw();save();return}
@@ -1026,7 +1129,8 @@ async function getBadge(t){const T=S.tm[t];if(!T||T.badge)return;if(BD()[T.club]
   if(m){const b=BD();b[n]=m.strBadge||m.strTeamBadge;try{localStorage.setItem("qt:badges",JSON.stringify(b))}catch(e){}draw();return}}catch(e){}}}
 function upBadge(f){const T=S.tm[dt];if(!f||!T)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,160/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,im.width*k|0);c.height=Math.max(1,im.height*k|0);c.getContext("2d").drawImage(im,0,0,c.width,c.height);T.badge=c.toDataURL("image/png");try{const b=BD();b[T.club]=T.badge;localStorage.setItem("qt:badges",JSON.stringify(b))}catch(e){}draw();save()};im.src=r.result};r.readAsDataURL(f)}
 
-// ===== menu Tático =====
+// ===== menu Tática =====
+let tt="A";
 const PR={alta:{gk:.14,back:.40,span:.40,wf:1},gegen:{gk:.12,back:.36,span:.30,wf:.82},media:{gk:.05,back:.24,span:.30,wf:.88},baixa:{gk:.04,back:.12,span:.22,wf:.74},tu:{gk:.08,back:.30,span:.34,wf:.66,sy:-.13},td:{gk:.08,back:.30,span:.34,wf:.66,sy:.13}};
 const PRESS=[["base","Posição base","Volta à formação inicial, com a equipa no seu meio-campo."],["alta","Pressão alta","Linha defensiva subida e avançados a pressionar a saída de bola adversária junto à área dela. Recupera-se a bola perto da baliza contrária, mas há risco nas costas da defesa."],["gegen","Gegenpressing","Reação imediata à perda da bola: a equipa fecha-se junto à bola, compacta e subida, para recuperar nos primeiros segundos."],["media","Bloco médio","Equipa organizada à volta do meio-campo; só pressiona quando a bola entra na sua zona, com linhas curtas e compactas."],["baixa","Bloco baixo","Equipa recuada perto da própria área, muito compacta e estreita, a proteger o espaço nas costas e à frente da defesa."],["ind","Pressão individual","Cada jogador marca um adversário (homem a homem), colocado do lado da própria baliza."],["tu","Armadilha ↑","Bloco médio-alto deslocado para o flanco de cima: empurra o adversário para a linha lateral e fecha o centro."],["td","Armadilha ↓","Bloco médio-alto deslocado para o flanco de baixo: empurra o adversário para a linha lateral e fecha o centro."]];
 const FOF=t=>S.tm[t]?S.tm[t].f:((S.fo&&S.fo[t])||"4-3-3");
@@ -1164,15 +1268,18 @@ function rt(){const sc=$("#tcp").scrollTop;
  const bp=t=>{const T=S.tm[t];if(!T)return"";const R=slotRoles(FOF(t),t);
   return `<label>Posições base · mapa da tática</label><div class="bp">${R.map((r,i)=>{const q=T.pl[i]||{};return `<span title="${esc(RNAME[r]||r)}"><i>${esc(r)}</i>${esc(q.name||"nº "+(q.n||i+1))}</span>`}).join("")}</div><p class="st">Trocar dois titulares (duplo clique em cada um no campo, ou ⇄ na gestão de plantel) troca também a posição base. Todos os modelos abaixo partem daqui.</p>`};
  const grp=(t,ttl,L)=>`<label>${ttl}</label><div class="tg">${L.map(a=>`<button class="t${lastA[t]===a[0]?" on":""}" data-ta="act" data-t="${t}" data-k="${a[0]}" title="${esc(a[2])}">${a[1]}</button>`).join("")}</div>`;
- const sec=t=>`<div class="tsec"><h3><i style="background:${S["c"+t]}"></i>${esc((S.tm[t]&&S.tm[t].club)||"Equipa "+t)}</h3><label>Formação</label><select data-tf="${t}">${Object.keys(FM).map(f=>`<option${f===FOF(t)?" selected":""}>${f}</option>`).join("")}</select>${bp(t)}<label>Bloco e pressão</label><div class="tg">${PRESS.map(p=>`<button class="t${lastA[t]===p[0]?" on":""}" data-ta="press" data-t="${t}" data-k="${p[0]}" title="${esc(p[2])}">${p[1]}</button>`).join("")}</div>${ACTS.map(g=>grp(t,g[0],g[1])).join("")}${lastA[t]&&ADESC[lastA[t]]?`<p class="st ad"><b>${esc(ADESC[lastA[t]][1])}</b> ${esc(ADESC[lastA[t]][2])}</p>`:""}</div>`;
- $("#tcp").innerHTML=`<h3>Campo</h3><div class="tg"><button class="t" data-ta="flip">⇄ Inverter lados</button></div><p class="st">Sem equipas escolhidas, o 1.º jogador colocado de cada equipa é o guarda-redes.</p>`+sec("A")+sec("B");$("#tcp").scrollTop=sc}
+ const sec=t=>`<div class="tsec"><label>Formação</label><select data-tf="${t}">${Object.keys(FM).map(f=>`<option${f===FOF(t)?" selected":""}>${f}</option>`).join("")}</select>${bp(t)}<label>Bloco e pressão</label><div class="tg">${PRESS.map(p=>`<button class="t${lastA[t]===p[0]?" on":""}" data-ta="press" data-t="${t}" data-k="${p[0]}" title="${esc(p[2])}">${p[1]}</button>`).join("")}</div>${ACTS.map(g=>grp(t,g[0],g[1])).join("")}${lastA[t]&&ADESC[lastA[t]]?`<p class="st ad"><b>${esc(ADESC[lastA[t]][1])}</b> ${esc(ADESC[lastA[t]][2])}</p>`:""}</div>`;
+ const tb=["A","B"].map(t=>`<button class="t${t===tt?" on":""}" data-ta="tab" data-t="${t}"><i style="width:12px;height:12px;border-radius:50%;background:${S["c"+t]}"></i>${esc((S.tm[t]&&S.tm[t].club)||"Equipa "+t)}</button>`).join("");
+ $("#tcp").innerHTML=`<div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><rect x="3" y="4" width="18" height="16"/><path d="M12 4v16M3 12h3M18 12h3"/><circle cx="12" cy="12" r="2.6"/></svg><b>Tática</b><button class="x" data-cl="tcp" title="Fechar">✕</button></div><h3>Campo</h3><div class="tg"><button class="t" data-ta="flip">⇄ Inverter lados</button></div><p class="st">Sem equipas escolhidas, o 1.º jogador colocado de cada equipa é o guarda-redes.</p>`+`<div class="tabs tt">${tb}</div>`+sec(tt);$("#tcp").scrollTop=sc}
 $("#btc").onclick=()=>{const d=$("#tcp");d.hidden=!d.hidden;if(!d.hidden){$("#dr").hidden=true;rt()}};
-$("#tcp").onclick=e=>{const b=e.target.closest("button");if(!b||fly)return;const a=b.dataset.ta,t=b.dataset.t;
+$("#tcp").onclick=e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.ta,t=b.dataset.t;
+ if(a==="tab"){tt=b.dataset.t;rt();return}
+ if(fly)return;
  if(a==="flip")flipSides();else if(a==="press")press(t,b.dataset.k);else if(a==="act")doAct(t,b.dataset.k);
  else if(a==="corner")corner(t,b.dataset.s);else if(a==="up")shiftTeam(t,1);else if(a==="down")shiftTeam(t,-1)};
 $("#tcp").onchange=e=>{if(e.target.dataset.tf&&!fly)setForm(e.target.dataset.tf,e.target.value)};
 // ===== nomes =====
-function rn(){$("#nmp").innerHTML=`<h3>Nomes dos jogadores</h3><label><span>Tamanho</span><input type="range" id="rn" min=".5" max="1.8" step=".05" value="${S.ns||1}"></label><div class="tg"><button class="t${S.hA&&S.hB?" on":""}" data-n="all">Ocultar todos os nomes</button><button class="t${S.hA?" on":""}" data-n="A">Ocultar nomes da Equipa A</button><button class="t${S.hB?" on":""}" data-n="B">Ocultar nomes da Equipa B</button></div>`}
+function rn(){$("#nmp").innerHTML=`<div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M3 11.5L11.5 3H21v9.5L12.5 21z"/><circle cx="16.6" cy="7.4" r="1.5"/></svg><b>Nomes dos jogadores</b><button class="x" data-cl="nmp" title="Fechar">✕</button></div><label><span>Tamanho</span><input type="range" id="rn" min=".5" max="1.8" step=".05" value="${S.ns||1}"></label><div class="tg"><button class="t${S.hA&&S.hB?" on":""}" data-n="all">Ocultar todos os nomes</button><button class="t${S.hA?" on":""}" data-n="A">Ocultar nomes da Equipa A</button><button class="t${S.hB?" on":""}" data-n="B">Ocultar nomes da Equipa B</button></div>`}
 $("#bnm").onclick=()=>{const d=$("#nmp");d.hidden=!d.hidden;if(!d.hidden){$("#szp").hidden=true;rn()}};
 $("#nmp").onclick=e=>{const b=e.target.closest("button");if(!b)return;const n=b.dataset.n;if(n==="all"){const v=!(S.hA&&S.hB);S.hA=S.hB=v}else if(n==="A")S.hA=!S.hA;else S.hB=!S.hB;rn();draw();save()};
 $("#nmp").oninput=e=>{if(e.target.id==="rn"){S.ns=+e.target.value;draw();save()}};
@@ -1364,25 +1471,65 @@ function tlPause(){tlPlay=false;cancelAnimationFrame(tlRaf);tlBtn()}
 function tlStop(){tlPlay=false;cancelAnimationFrame(tlRaf);tlSeg=null;tlTv=0;if(tlBak){const b=tlBak;tlBak=null;tlLock(false);if(selFr!==null&&S.fr&&S.fr[selFr])loadFr(selFr);else{S.pl=b.pl;S.ball=b.ball;S.items=b.items;draw()}}tlBtn();tlUpd()}
 function loadFr(i){const f=S.fr[i];if(!f)return;S.pl=cl2(f.pl);S.ball=f.ball.slice();S.items=cl2(f.items);ms=new Set();isel=null;sel=null;ch=null;draw();ui()}
 function tlBtn(){const b=$("#tlp");if(b){b.textContent=tlPlay?"⏸":"▶";b.title=tlPlay?"Pausa":"Reproduzir"}}
-function tlR(){const el=$("#tl");if(!el||el.hidden)return;const F=S.fr||[],n=F.length,sf=selFr!==null&&F[selFr]?F[selFr]:null;
+const plays=()=>{S.pls=S.pls||[];return S.pls};
+let revBak=null,revId=null;
+const revName=()=>{const p=plays().find(x=>x.id===revId);return p?p.name:"Jogada guardada"};
+const plTot=F=>F&&F.length>=2?tlPlan(F).total:0;
+function playReview(id){const p=plays().find(x=>x.id===id);if(!p||p.fr.length<2)return;
+ tlStop();if(!revBak)revBak={st:snapF(),fr:cl2(S.fr||[]),sel:selFr};
+ revId=id;S.fr=cl2(p.fr);selFr=0;document.body.classList.add("rev");loadFr(0);tlPlanC=null;tlR();jgR();setTimeout(()=>{if(revBak)tlStart()},150)}
+function playExit(){if(!revBak)return;tlStop();const k=revBak;revBak=null;revId=null;document.body.classList.remove("rev");
+ S.fr=k.fr;selFr=k.sel;S.pl=k.st.pl;S.ball=k.st.ball;S.items=k.st.items;tlPlanC=null;ms=new Set();isel=null;sel=null;ch=null;draw();ui();tlR();jgR()}
+function playLoad(id){const p=plays().find(x=>x.id===id);if(!p)return;
+ const F=S.fr||[];if(!revBak&&F.length>=2&&!confirm("Isto substitui a jogada que estás a editar. Continuar?"))return;
+ playExit();tlStop();S.fr=cl2(p.fr);selFr=0;loadFr(0);tlPlanC=null;_sv0();tlR();jgR();$("#jgp").hidden=true}
+function playDel(id){const P=plays(),i=P.findIndex(x=>x.id===id);if(i<0)return;if(!confirm("Apagar a jogada \u201c"+P[i].name+"\u201d?"))return;
+ if(revId===id)playExit();P.splice(i,1);_sv0();jgR();tlR()}
+function jsvOpen(id){const p=id?plays().find(x=>x.id===id):null,o=$("#jsv");if(!p&&(!S.fr||S.fr.length<2))return;
+ o.dataset.id=id||"";o.hidden=false;
+ o.innerHTML=`<div class="bx"><b>${p?"Mudar o nome":"Guardar jogada"}</b><p class="st">${p?"Escolhe um nome novo para esta jogada.":"Fica guardada neste quadro, com todos os frames. Podes rever sempre que quiseres."}</p><input id="jsvn" maxlength="42" placeholder="Nome da jogada" value="${esc(p?p.name:"Jogada "+(plays().length+1))}"><div class="bt"><button id="jsvc">Cancelar</button><button id="jsvk" class="go">Guardar</button></div></div>`;
+ setTimeout(()=>{const i=$("#jsvn");if(i){i.focus();i.select()}},30)}
+function jsvOk(){const o=$("#jsv"),nm=($("#jsvn").value||"").trim()||"Jogada",id=o.dataset.id;
+ if(id){const p=plays().find(x=>x.id===id);if(p)p.name=nm}
+ else{const F=S.fr||[];if(F.length<2)return;plays().push({id:"j"+Date.now().toString(36),name:nm,fr:cl2(F),ts:Date.now()})}
+ o.hidden=true;_sv0();jgR();tlR();$("#jgp").hidden=false;jgR()}
+function jgR(){const el=$("#jgp");if(!el||el.hidden)return;const P=plays();
+ el.innerHTML=`<div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M8 4v16" opacity=".55"/><path d="M12 11.2l4 1.8-4 1.8z" fill="currentColor" stroke="none"/></svg><b>Jogadas guardadas</b><button class="x" data-cl="jgp" title="Fechar">✕</button></div>`+
+ (P.length?`<div class="jl">${P.map(p=>`<div class="ji${revId===p.id?" on":""}" data-j="${p.id}"><div class="jt"><b>${esc(p.name)}</b><small>${p.fr.length} frames · ${plTot(p.fr).toFixed(1)}s</small></div><button data-ja="rev" title="Rever no campo">▶</button><button data-ja="load" title="Abrir para editar">✎</button><button data-ja="ren" title="Mudar o nome">Aa</button><button data-ja="del" title="Apagar">✕</button></div>`).join("")}</div><p class="st">Rever ▶ mostra a jogada no campo. Quando saíres, os jogadores voltam às posições em que estavam.</p>`
+ :`<p class="st">Ainda não há jogadas guardadas. Cria os frames em baixo e carrega em <b>Guardar jogada</b>.</p>`)}
+$("#jgp").onclick=e=>{const b2=e.target.closest("button");if(!b2)return;const it=b2.closest(".ji");if(!it)return;const id=it.dataset.j,a2=b2.dataset.ja;
+ if(a2==="rev")playReview(id);else if(a2==="load")playLoad(id);else if(a2==="ren")jsvOpen(id);else if(a2==="del")playDel(id)};
+$("#jsv").onclick=e=>{const b2=e.target.closest("button");if(!b2)return;if(b2.id==="jsvc")$("#jsv").hidden=true;else if(b2.id==="jsvk")jsvOk()};
+$("#jsv").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();jsvOk()}else if(e.key==="Escape")$("#jsv").hidden=true};
+function tlR(){const el=$("#tl");if(!el||el.hidden)return;const F=S.fr||[],n=F.length,sf=selFr!==null&&F[selFr]?F[selFr]:null,rev=!!revBak,P=plays();
  let au="";if(sf&&selFr>0)au=tlAuto(F[selFr-1],sf).toFixed(1);
- el.innerHTML=`<div class="r1"><button id="tls0" title="Início">⏮</button><button class="pl" id="tlp">▶</button><button id="tlx" title="Parar e voltar a editar">⏹</button><button id="tll" class="${tlLoop?"on":""}" title="Repetir">🔁</button>
- <span class="sp">Velocidade <input type="range" id="tlv" min=".1" max="3" step=".05" value="${tlSpd}"><b id="tlvl">×${tlSpd.toFixed(2)}</b></span>
- <input type="range" class="sc" id="tls" min="0" max="1000" value="0"><span class="tm" id="tlt">0:00.0 / 0:00.0</span><button id="tlc" title="Fechar">✕</button></div>
- <div class="r2"><button id="tla">＋ Frame</button><div class="fs" id="tlf">${F.map((f,i)=>`<button class="fc${i===selFr?" on":""}" data-i="${i}">${i+1}</button>`).join("")||'<span class="hp">Sem frames. Põe os jogadores onde queres e carrega em ＋ Frame.</span>'}</div>
- ${sf?`<button id="tld">Duplicar</button><button id="tlml" title="Mover para trás">◀</button><button id="tlmr" title="Mover para a frente">▶</button><button id="tlr">Eliminar</button>
- ${selFr>0?`<label>Tempo até aqui (s)<input type="number" id="tlD" min=".2" max="30" step=".1" placeholder="${au}" value="${sf.dur||""}"></label>`:""}<label>Pausa (s)<input type="number" id="tlH" min="0" max="30" step=".1" placeholder="0.25" value="${typeof sf.hold==="number"?sf.hold:""}"></label>`:""}
- <span class="hp">${n?n+" frames · ":""}Edita o frame selecionado (guarda sozinho). ＋ Frame cria o seguinte a partir dele.</span></div>`;
- if(tlPlanC&&n>=2){tlPlanC=tlPlan(F)}else tlPlanC=n>=2?tlPlan(F):null;tlBtn();if(tlPlanC)tlUpd()}
-const _sv0=save;save=function(){if(tlBak)return;if(selFr!==null&&S&&S.fr&&S.fr[selFr])Object.assign(S.fr[selFr],snapF());_sv0()};
-const _os0=openSave;openSave=function(id){tlStop();selFr=null;tlPlanC=null;_os0(id);tlR()};
+ el.innerHTML=`<div class="tlhd"><span class="md"><i></i>Modo jogada</span><b class="nm">${rev?esc(revName()):(n>=2?n+" frames · "+plTot(F).toFixed(1)+"s":n===1?"1 frame":"Jogada nova")}</b><span class="sp"></span>
+ ${rev?`<button id="tlback" class="go">← Voltar ao campo</button>`:`<button id="tlsv" class="go"${n<2?" disabled":""}>Guardar jogada</button>`}
+ <button id="tljl">Jogadas guardadas${P.length?` <b>${P.length}</b>`:""}</button><button id="tlc" class="cl">✕ Sair</button></div>
+ ${rev?`<div class="rvb">A rever uma jogada guardada. Quando carregares em <b>Voltar ao campo</b> ou saíres, os jogadores voltam exatamente às posições em que estavam.</div>`:""}
+ <div class="r1"><button id="tls0" title="Início">⏮</button><button class="pl" id="tlp">▶</button><button id="tlx" title="Parar e voltar a editar">⏹</button><button id="tll" class="${tlLoop?"on":""}" title="Repetir">🔁</button>
+ <span class="sp2">Velocidade <input type="range" id="tlv" min=".1" max="3" step=".05" value="${tlSpd}"><b id="tlvl">×${tlSpd.toFixed(2)}</b></span>
+ <input type="range" class="sc" id="tls" min="0" max="1000" value="0"><span class="tm" id="tlt">0:00.0 / 0:00.0</span></div>
+ ${rev?"":`<div class="r2"><div class="fs" id="tlf">${F.map((f,i)=>`<button class="fc${i===selFr?" on":""}" data-i="${i}"><b>${i+1}</b><span>${i?fDur(F,i).toFixed(1)+"s":"início"}</span></button>`).join("")}<button id="tla" class="add">＋ Frame</button></div>
+ ${sf?`<span class="fx"><button id="tld">Duplicar</button><button id="tlml" title="Mover para trás">◀</button><button id="tlmr" title="Mover para a frente">▶</button><button id="tlr">Eliminar</button>
+ ${selFr>0?`<label>Tempo até aqui (s)<input type="number" id="tlD" min=".2" max="30" step=".1" placeholder="${au}" value="${sf.dur||""}"></label>`:""}<label>Pausa (s)<input type="number" id="tlH" min="0" max="30" step=".1" placeholder="0.25" value="${typeof sf.hold==="number"?sf.hold:""}"></label></span>`:""}
+ <span class="hp">${n?"Frame "+((selFr||0)+1)+" de "+n+" · guarda-se sozinho enquanto moves os jogadores.":"Põe os jogadores onde queres e carrega em ＋ Frame para criar o 1.º momento."}</span></div>`}`;
+ tlPlanC=n>=2?tlPlan(F):null;tlBtn();if(tlPlanC)tlUpd()}
+const _sv0=save;save=function(){if(tlBak||revBak)return;if(selFr!==null&&S&&S.fr&&S.fr[selFr])Object.assign(S.fr[selFr],snapF());_sv0()};
+const _os0=openSave;openSave=function(id){playExit();tlStop();selFr=null;document.body.classList.remove("jm","rev");$("#tl").hidden=true;$("#jgp").hidden=true;tlPlanC=null;_os0(id);tlR()};
 $("#bfc").classList.toggle("on",faceOn);$("#bfc").onclick=()=>{faceOn=!faceOn;try{localStorage.setItem("qt:faceon",faceOn?"1":"0")}catch(e){}$("#bfc").classList.toggle("on",faceOn);faceInit();draw()};
 const _os1=openSave;openSave=function(id){_os1(id);faceInit()};
 const _st1=setTeam;setTeam=function(t,c){_st1(t,c);faceInit()};
-$("#btl").onclick=()=>{const el=$("#tl");el.hidden=!el.hidden;if(!el.hidden)tlR();else tlStop()};
+$("#btl").onclick=()=>{const el=$("#tl");el.hidden=!el.hidden;document.body.classList.toggle("jm",!el.hidden);if(!el.hidden)tlR();else{playExit();tlStop()}syncRail()};
+function syncRail(){const m={bdr:"dr",btc:"tcp",bsz:"szp",bnm:"nmp",btl:"tl"};Object.keys(m).forEach(k=>{const el=$("#"+m[k]),b2=$("#"+k);if(el&&b2)b2.classList.toggle("on",!el.hidden)})}
+document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-cl]");if(!x)return;const el=$("#"+x.dataset.cl);if(el){el.hidden=true;if(x.dataset.cl==="tl"){playExit();tlStop();document.body.classList.remove("jm")}}syncRail()});
+["bdr","btc","bsz","bnm"].forEach(id=>{const b2=$("#"+id),f=b2.onclick;b2.onclick=function(e){if(f)f.call(this,e);syncRail()}});
 $("#tl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const F=frs(),id=b.id;
  if(b.classList.contains("fc")){tlStop();selFr=+b.dataset.i;loadFr(selFr);tlR();return}
- if(id==="tlc"){$("#tl").hidden=true;tlStop();return}
+ if(id==="tlc"){$("#tl").hidden=true;$("#jgp").hidden=true;playExit();tlStop();document.body.classList.remove("jm");syncRail();return}
+ if(id==="tlsv"){jsvOpen("");return}
+ if(id==="tlback"){playExit();return}
+ if(id==="tljl"){const g=$("#jgp");g.hidden=!g.hidden;jgR();return}
  if(id==="tlp"){tlPlay?tlPause():tlStart();return}
  if(id==="tlx"){tlStop();tlR();return}
  if(id==="tls0"){const w=tlPlay;tlTv=0;tlSeg=null;if(tlBak||w){if(tlPrep())tlAt(0)}else if(selFr!==null)loadFr(selFr);tlUpd();return}
@@ -1401,7 +1548,7 @@ $("#tl").onchange=e=>{const t=e.target;if(selFr===null||!S.fr[selFr])return;
  if(t.id==="tlD"){const v=parseFloat(t.value);S.fr[selFr].dur=v>0?v:null;save();tlR()}
  if(t.id==="tlH"){const v=parseFloat(t.value);S.fr[selFr].hold=v>=0?v:null;save();tlR()}};
 document.addEventListener("keydown",e=>{if(e.key===" "&&!$("#tl").hidden&&!/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||""))&&tlPlanC){e.preventDefault();tlPlay?tlPause():tlStart()}});
-Object.assign(EN,{"Jogada":"Play","Duplicar":"Duplicate","Eliminar":"Delete","Velocidade":"Speed","＋ Frame":"＋ Frame"});
+Object.assign(EN,{"Jogada":"Play","Duplicar":"Duplicate","Eliminar":"Delete","Velocidade":"Speed","＋ Frame":"＋ Frame","Equipas":"Teams","Aspeto":"Look","Trabalho":"Work","Plantéis":"Squads","Escolher":"Choose","equipas":"teams","Gestão de":"Squad","plantel":"manager","Caras":"Faces","Tamanhos":"Sizes","Nomes":"Names","Tática":"Tactics","Tático":"Tactics","Publicar":"Publish","online":"online","Exportar":"Export","Gestão de plantel":"Squad manager","Nomes dos jogadores":"Player names","Tamanho dos ícones":"Icon size","Fechar":"Close","✕ Desenhos":"✕ Drawings","✕ Tudo":"✕ All","Modo jogada":"Play mode","Jogada nova":"New play","Guardar jogada":"Save play","Jogadas guardadas":"Saved plays","✕ Sair":"✕ Exit","← Voltar ao campo":"← Back to the pitch","Velocidade":"Speed","início":"start","Duplicar":"Duplicate","Eliminar":"Delete","Pausa (s)":"Pause (s)","Tempo até aqui (s)":"Time to here (s)","Nome da jogada":"Play name","Cancelar":"Cancel","Guardar":"Save","Mudar o nome":"Rename","Rever no campo":"Review on the pitch","Abrir para editar":"Open to edit","Apagar":"Delete"});
 
 // ===== separadores da página inicial =====
 function showTab(t){document.querySelectorAll("#home [data-s]").forEach(e=>e.hidden=e.dataset.s!==t);document.querySelectorAll("#home .xt button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));try{localStorage.setItem("qt:tab",t)}catch(e){}if(t==="stats")anR();$("#home").scrollTop=0}
