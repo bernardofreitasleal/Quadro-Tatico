@@ -80,12 +80,56 @@ async function squads(req, env) {
   return json({ ok: true, squads: out });
 }
 
+// Caras dos jogadores (TheSportsDB). Cada equipa é pedida uma vez e fica guardada 7 dias para todos.
+async function faces(u, env) {
+  const club = (u.searchParams.get("club") || "").slice(0, 60);
+  if (!club) return json({ error: "club em falta" }, 400);
+  const key = "faces:" + club.toLowerCase();
+  const c = await env.DADOS.get(key, "json");
+  if (c && Date.now() - c.t < 7 * 864e5) return json(c.d, 200, { "cache-control": "public, max-age=3600" });
+  try {
+    const base = "https://www.thesportsdb.com/api/v1/json/3/";
+    const T = await (await fetch(base + "searchteams.php?t=" + encodeURIComponent(club))).json();
+    const tm = (T.teams || [])[0];
+    if (!tm) throw new Error("equipa nao encontrada");
+    const P = await (await fetch(base + "lookup_all_players.php?id=" + tm.idTeam)).json();
+    const d = {};
+    (P.player || []).forEach(p => { const img = p.strCutout || p.strRender || p.strThumb; if (img) d[p.strPlayer] = img; });
+    if (Object.keys(d).length) await env.DADOS.put(key, JSON.stringify({ t: Date.now(), d }));
+    return json(d, 200, { "cache-control": "public, max-age=3600" });
+  } catch (e) {
+    return json(c ? c.d : {}, 200, { "cache-control": "no-cache" });
+  }
+}
+
+// Símbolos de todos os clubes das ligas principais, numa só resposta.
+// Evita que o site faça muitos pedidos (o plano gratuito só permite 10 por minuto).
+async function crests(env) {
+  const key = "crests:v2";
+  const c = await env.DADOS.get(key, "json");
+  if (c && Date.now() - c.t < 3 * 864e5) return json(c.d, 200, { "cache-control": "public, max-age=21600" });
+  const out = (c && c.d) || {};
+  let ok = 0;
+  for (const code of Object.keys(LEAGUES)) {
+    try {
+      const r = await get("standings", code, env);
+      const tb = (((r.d || {}).standings || [])[0] || {}).table || [];
+      const list = tb.map(x => x.team).filter(t => t && t.crest).map(t => ({ n: t.name, s: t.shortName, t: t.tla, c: t.crest }));
+      if (list.length) { out[code] = list; ok++; }
+    } catch (e) { /* mantém o que já estava guardado */ }
+  }
+  if (ok) await env.DADOS.put(key, JSON.stringify({ t: ok === Object.keys(LEAGUES).length ? Date.now() : Date.now() - 2.5 * 864e5, d: out }));
+  return json(out, 200, { "cache-control": "public, max-age=3600" });
+}
+
 export default {
   async fetch(req, env) {
     const u = new URL(req.url);
     if (!u.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
     if (u.pathname === "/api/leagues") return json(LEAGUES);
     if (u.pathname === "/api/squads") return squads(req, env);
+    if (u.pathname === "/api/faces") return faces(u, env);
+    if (u.pathname === "/api/crests") return crests(env);
     const m = u.pathname.match(/^\/api\/(standings|matches|scorers)\/([A-Z0-9]+)$/);
     if (!m || !LEAGUES[m[2]]) return json({ error: "rota invalida" }, 404);
     if (!env.FOOTBALL_DATA_KEY) return json({ error: "chave em falta" }, 500);
