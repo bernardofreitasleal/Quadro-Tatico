@@ -43,6 +43,7 @@ h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);m
 #sel{display:flex;gap:6px;align-items:center}#sel input{width:90px}#sel #pn{width:56px}
 #stage{flex:1;min-height:0;position:relative;background:radial-gradient(ellipse at center,#0f1a2e,#070c16)}
 svg#pitch{width:100%;height:100%;display:block;touch-action:none}
+#bwrap{position:absolute;inset:0;width:100%;height:100%}
 .tk{cursor:grab}.it{pointer-events:all;cursor:pointer}
 #ti{position:absolute;z-index:5;width:180px;transform:translate(-4px,-50%)}
 #hint{position:absolute;left:12px;bottom:10px;background:#0b1220e6;color:#cbd5e1;padding:6px 11px;border-radius:8px;font-size:12px;pointer-events:none}
@@ -111,7 +112,7 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
 @keyframes te1{0%,8%{stroke-dashoffset:100}22%,100%{stroke-dashoffset:0}}@keyframes te2{0%,28%{stroke-dashoffset:100}42%,100%{stroke-dashoffset:0}}@keyframes te3{0%,48%{stroke-dashoffset:100}62%,100%{stroke-dashoffset:0}}
 @keyframes tar{0%,64%{opacity:0}74%,100%{opacity:.35}}@keyframes tfd{0%,88%{opacity:1}98%,100%{opacity:0}}
 .tu1{stroke-dasharray:100;animation:te1 6s infinite}.tu2{stroke-dasharray:100;animation:te2 6s infinite}.tu3{stroke-dasharray:100;animation:te3 6s infinite}.tua{animation:tar 6s infinite}.tuf{animation:tfd 6s infinite}
-#stage:has(#dr:not([hidden])) svg#pitch,#stage:has(#tcp:not([hidden])) svg#pitch{width:calc(100% - 330px)}
+#stage:has(#dr:not([hidden])) #bwrap,#stage:has(#tcp:not([hidden])) #bwrap{width:calc(100% - 330px)}
 #dr,#tcp{position:absolute;right:0;top:0;bottom:0;width:330px;max-width:92%;overflow-y:auto;background:#0f1626f2;border-left:1px solid #22304a;padding:12px;z-index:4}
 #tcp h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#93a0b4;margin:12px 0 6px;display:flex;gap:8px;align-items:center}#tcp h3 i{width:12px;height:12px;border-radius:50%;display:inline-block}
 #tcp select{width:100%;margin:2px 0 8px;background:#18223a;color:#e8edf5;border:1px solid #2a3a5a;border-radius:8px;padding:6px}
@@ -501,7 +502,14 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
 /* ===== cabeçalho dos painéis ===== */
 #dr .ph,#tcp .ph{margin:-16px -16px 14px;padding:13px 14px}
 #nmp .ph,#szp .ph{margin:-14px -14px 12px;padding:11px 12px}
-#nmp,#szp{padding:14px;width:268px}
+#nmp,#szp,#zmp{padding:14px;width:268px}
+#zmp .ph{margin:-14px -14px 12px;padding:11px 12px}
+#zmp{position:absolute;left:14px;top:14px;background:#131816f7;border:1px solid var(--l1);border-top:3px solid var(--ac);box-shadow:0 14px 40px #000a;z-index:6}
+#zmp[hidden]{display:none}
+#zmp label{display:block;font:700 10px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--mu);text-transform:uppercase;margin:12px 0 6px}
+#zmp input[type=range]{width:100%}
+.zg{display:flex;flex-direction:column;gap:5px}
+.zg button{justify-content:flex-start}
 .ph{display:flex;align-items:center;gap:10px;background:var(--k1);border-bottom:1px solid var(--l1);position:sticky;top:-16px;z-index:3}
 .ph svg{width:18px;height:18px;color:var(--ac);flex:none}
 .ph b{flex:1;font:800 13px "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}
@@ -578,6 +586,41 @@ svg#pitch{width:100%;height:100%;display:block;touch-action:none}
 #top #dc{width:22px;height:22px}
 #top #st{font-size:11px;letter-spacing:.06em}
 #sc input{width:44px;font-size:15px}
+/* ===== escolher a orientação do campo ===== */
+#ori{position:fixed;inset:0;z-index:95;background:#0c0f0ef2;display:flex;align-items:center;justify-content:center;padding:24px;animation:ofd .25s ease-out}
+#ori[hidden]{display:none}
+@keyframes ofd{from{opacity:0}}
+.obx{width:min(880px,100%);text-align:center}
+.obx small{font:500 12px "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--ac)}
+.obx h2{font:800 clamp(26px,3.4vw,44px)/1.05 "Archivo",sans-serif;text-transform:uppercase;letter-spacing:-.015em;color:var(--ink);margin:10px 0 8px}
+.obx .st{color:#a9a69b;font:500 13.5px/1.5 "Archivo",sans-serif;margin:0 auto 26px;max-width:540px}
+.obx .st b{color:var(--ink)}
+.ocs{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;align-items:stretch}
+.oc{position:relative;background:var(--k1);border:1px solid var(--l1);border-top:3px solid var(--l2);padding:20px 18px 34px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;width:300px;max-width:100%;transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,background .2s;animation:oup .4s cubic-bezier(.2,.9,.3,1) both}
+.oc:nth-child(2){animation-delay:.08s}
+@keyframes oup{from{opacity:0;transform:translateY(18px)}}
+.oc:hover,.oc.on{background:var(--k2);border-top-color:var(--ac);transform:translateY(-6px)}
+.oc:hover .opv svg,.oc.on .opv svg{transform:scale(1.04)}
+.oc b{font:800 19px "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+.oc small{font:500 12px "Archivo",sans-serif;color:var(--mu);line-height:1.4;min-height:34px;padding:0 4px}
+.opv{height:188px;display:grid;place-items:center;width:100%}
+.opv svg{max-height:188px;max-width:100%;transition:transform .25s}
+.oc .od circle{animation:odp 2.6s ease-in-out infinite}
+.oc .od circle:nth-child(2){animation-delay:.3s}.oc .od circle:nth-child(3){animation-delay:.6s}
+.oc .od circle:nth-child(4){animation-delay:.9s}.oc .od circle:nth-child(5){animation-delay:1.2s}
+@keyframes odp{50%{transform:translateY(-3px)}}
+.oc:after{content:"ESCOLHER →";position:absolute;left:0;right:0;bottom:0;background:var(--ac);color:var(--k0);font:700 11px/26px "JetBrains Mono",monospace;letter-spacing:.14em;transform:translateY(100%);transition:transform .2s}
+.oc:hover:after{transform:none}
+@media(max-width:700px){.opv{height:132px}.opv svg{max-height:132px}.oc{width:100%}}
+/* ===== mesa de madeira ===== */
+#stage{overflow:hidden;background:#3a2615;background-image:
+ repeating-linear-gradient(91deg,rgba(0,0,0,.16) 0 2px,rgba(255,255,255,.035) 2px 5px,rgba(0,0,0,.06) 5px 12px,rgba(255,255,255,.022) 12px 17px,rgba(0,0,0,.09) 17px 23px),
+ repeating-linear-gradient(90deg,rgba(0,0,0,.26) 0 2px,transparent 2px 148px),
+ radial-gradient(ellipse 70% 80% at 50% 38%,#6d4727 0%,#4a2f19 48%,#241509 100%)}
+#stage:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 50% 42%,rgba(255,236,200,.1),transparent 70%);z-index:0}
+svg#pitch{transform-origin:50% 50%}
+svg#pitch.anim{will-change:transform}
+body.jm #stage:after{z-index:4}
 /* ===== MODO JOGADA ===== */
 body.jm #stage:after{content:"";position:absolute;inset:0;border:2px solid var(--ac);box-shadow:inset 0 0 0 1px #e2461d26,inset 0 0 70px #e2461d1a;pointer-events:none;z-index:3}
 body.tlk #stage:after,body.rev #stage:after{border-color:#2bd96b;box-shadow:inset 0 0 0 1px #2bd96b26,inset 0 0 70px #2bd96b1a}
@@ -698,12 +741,13 @@ body.tlk #tl button.pl{background:#2bd96b;border-color:#2bd96b;animation:none}
    <span class="grp"><button class="t" id="undo" title="Desfazer">↶ Desfazer</button><button class="t" id="clr" title="Limpar desenhos">✕ Desenhos</button><button class="t" id="clA" title="Limpar tudo">✕ Tudo</button></span>
    <span class="st" id="st"></span>
   </header>
-  <div id="stage"><svg id="pitch" viewBox="-4 -8 113 80"><g id="bg"></g><g id="sb" pointer-events="none"></g><g id="cr"></g><g id="fg"></g></svg><input id="ti" hidden maxlength="40" placeholder="Escreve e carrega Enter"><div id="hint" hidden></div><aside id="dr" hidden></aside><aside id="tcp" hidden></aside><div id="tut" hidden></div><div id="nmp" hidden></div><div id="jgp" hidden></div><div id="szp" hidden><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M4 9V4h5M20 15v5h-5"/><path d="M4 4l6 6M20 20l-6-6"/></svg><b>Tamanho dos ícones</b><button class="x" data-cl="szp" title="Fechar">✕</button></div><label><i id="zA"></i><span>Equipa A</span><input type="range" id="rA" min=".8" max="3.2" step=".05"></label><label><i id="zB"></i><span>Equipa B</span><input type="range" id="rB" min=".8" max="3.2" step=".05"></label><label><i class="zb"></i><span>Bola</span><input type="range" id="rb" min=".6" max="3" step=".05"></label></div>
+  <div id="stage"><div id="bwrap"><svg id="pitch" viewBox="-13 -11 131 90"><g id="rot"><g id="bg"></g><g id="cr"></g><g id="fg"></g><g id="sb" pointer-events="none"></g></g></svg></div><input id="ti" hidden maxlength="40" placeholder="Escreve e carrega Enter"><div id="hint" hidden></div><aside id="dr" hidden></aside><aside id="tcp" hidden></aside><div id="tut" hidden></div><div id="nmp" hidden></div><div id="jgp" hidden></div><div id="zmp" hidden></div><div id="szp" hidden><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M4 9V4h5M20 15v5h-5"/><path d="M4 4l6 6M20 20l-6-6"/></svg><b>Tamanho dos ícones</b><button class="x" data-cl="szp" title="Fechar">✕</button></div><label><i id="zA"></i><span>Equipa A</span><input type="range" id="rA" min=".8" max="3.2" step=".05"></label><label><i id="zB"></i><span>Equipa B</span><input type="range" id="rB" min=".8" max="3.2" step=".05"></label><label><i class="zb"></i><span>Bola</span><input type="range" id="rb" min=".6" max="3" step=".05"></label></div>
 </div>
  <div id="tl" hidden></div>
  <div id="jsv" hidden></div>
+ <div id="ori" hidden><div class="obx"><small>TacticxLab · Campo</small><h2>Como queres ver o campo?</h2><p class="st">Escolhe a vista para este jogo. Podes trocar a qualquer momento no botão <b>Campo</b> da barra da direita.</p><div class="ocs"><button class="oc" data-o="h"><span class="opv"><svg viewBox="-6 -5 117 78"><rect x="-6" y="-5" width="117" height="78" fill="#0e1512"/><rect x="-2.5" y="-2.5" width="110" height="73" rx="2" fill="#2a8040"/><g opacity=".5"><rect x="0" y="-2.5" width="10" height="73" fill="#2f8f44"/><rect x="20" y="-2.5" width="10" height="73" fill="#2f8f44"/><rect x="40" y="-2.5" width="10" height="73" fill="#2f8f44"/><rect x="60" y="-2.5" width="10" height="73" fill="#2f8f44"/><rect x="80" y="-2.5" width="10" height="73" fill="#2f8f44"/><rect x="100" y="-2.5" width="10" height="73" fill="#2f8f44"/></g><g fill="none" stroke="#fff" stroke-width=".5" opacity=".85"><rect x="0" y="0" width="105" height="68"/><path d="M52.5 0V68"/><circle cx="52.5" cy="34" r="9.15"/><rect x="0" y="13.8" width="16.5" height="40.3"/><rect x="88.5" y="13.8" width="16.5" height="40.3"/></g><g class="od"><circle cx="24" cy="20" r="3.4" fill="#e2461d"/><circle cx="24" cy="48" r="3.4" fill="#e2461d"/><circle cx="46" cy="34" r="3.4" fill="#e2461d"/><circle cx="76" cy="26" r="3.4" fill="#eceae3"/><circle cx="76" cy="44" r="3.4" fill="#eceae3"/></g></svg></span><b>Horizontal</b><small>Vista clássica, de baliza a baliza</small></button><button class="oc" data-o="v"><span class="opv"><svg viewBox="-5 -6 78 117"><rect x="-5" y="-6" width="78" height="117" fill="#0e1512"/><rect x="-2.5" y="-2.5" width="73" height="110" rx="2" fill="#2a8040"/><g opacity=".5"><rect x="-2.5" y="0" width="73" height="10" fill="#2f8f44"/><rect x="-2.5" y="20" width="73" height="10" fill="#2f8f44"/><rect x="-2.5" y="40" width="73" height="10" fill="#2f8f44"/><rect x="-2.5" y="60" width="73" height="10" fill="#2f8f44"/><rect x="-2.5" y="80" width="73" height="10" fill="#2f8f44"/><rect x="-2.5" y="100" width="73" height="10" fill="#2f8f44"/></g><g fill="none" stroke="#fff" stroke-width=".5" opacity=".85"><rect x="0" y="0" width="68" height="105"/><path d="M0 52.5H68"/><circle cx="34" cy="52.5" r="9.15"/><rect x="13.8" y="0" width="40.3" height="16.5"/><rect x="13.8" y="88.5" width="40.3" height="16.5"/></g><g class="od"><circle cx="20" cy="81" r="3.4" fill="#e2461d"/><circle cx="48" cy="81" r="3.4" fill="#e2461d"/><circle cx="34" cy="59" r="3.4" fill="#e2461d"/><circle cx="26" cy="29" r="3.4" fill="#eceae3"/><circle cx="44" cy="29" r="3.4" fill="#eceae3"/></g></svg></span><b>Vertical</b><small>A equipa da casa ataca para cima</small></button></div></div></div>
  </section>
- <nav id="rail"><span class="rg">Equipas</span><button class="rbt" id="bpk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 4h8v6.5C11 14 7 16 7 16S3 14 3 10.5z"/><path d="M13 8h8v6.5c0 3.5-4 5.5-4 5.5s-4-2-4-5.5z"/></svg><span>Escolher<br>equipas</span></button><button class="rbt" id="bdr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 6h11M3 12h11M3 18h7"/><path d="M17 16.5l2 2 4-4.5"/></svg><span>Gestão de<br>plantel</span></button><span class="rg">Aspeto</span><button class="rbt" id="bsz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 9V4h5M20 15v5h-5"/><path d="M4 4l6 6M20 20l-6-6"/></svg><span>Tamanhos</span></button><button class="rbt" id="bnm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 11.5L11.5 3H21v9.5L12.5 21z"/><circle cx="16.6" cy="7.4" r="1.5"/></svg><span>Nomes</span></button><button class="rbt on" id="bfc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="8.5" r="4.2"/><path d="M4 21c1.4-4.3 4.4-6 8-6s6.6 1.7 8 6"/></svg><span>Caras</span></button><span class="rg">Trabalho</span><button class="rbt" id="btc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="4" width="18" height="16"/><path d="M12 4v16M3 12h3M18 12h3"/><circle cx="12" cy="12" r="2.6"/></svg><span>Tática</span></button><button class="rbt pl" id="btl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M3 15h18M8 4v16" opacity=".55"/><path d="M11 10.2l4 1.8-4 1.8z" fill="currentColor" stroke="none"/></svg><span>Jogada</span></button><span class="rg">Plantéis</span><button class="rbt" id="bpub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M6.5 18h11a4 4 0 00.5-8 6 6 0 00-11.6-1A3.6 3.6 0 006.5 18z"/><path d="M12 20v-8M9 15l3-3 3 3"/></svg><span>Publicar<br>online</span></button><button class="rbt" id="bex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3v11M8 10.5l4 4 4-4M4 20h16"/></svg><span>Exportar</span></button></nav>
+ <nav id="rail"><span class="rg">Equipas</span><button class="rbt" id="bpk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 4h8v6.5C11 14 7 16 7 16S3 14 3 10.5z"/><path d="M13 8h8v6.5c0 3.5-4 5.5-4 5.5s-4-2-4-5.5z"/></svg><span>Escolher<br>equipas</span></button><button class="rbt" id="bdr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 6h11M3 12h11M3 18h7"/><path d="M17 16.5l2 2 4-4.5"/></svg><span>Gestão de<br>plantel</span></button><span class="rg">Aspeto</span><button class="rbt" id="bsz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 9V4h5M20 15v5h-5"/><path d="M4 4l6 6M20 20l-6-6"/></svg><span>Tamanhos</span></button><button class="rbt" id="bnm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 11.5L11.5 3H21v9.5L12.5 21z"/><circle cx="16.6" cy="7.4" r="1.5"/></svg><span>Nomes</span></button><button class="rbt on" id="bfc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="8.5" r="4.2"/><path d="M4 21c1.4-4.3 4.4-6 8-6s6.6 1.7 8 6"/></svg><span>Caras</span></button><button class="rbt" id="bzm" title="Zoom do campo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6M10.5 7.5v6"/></svg><span>Zoom</span></button><button class="rbt" id="bori" title="Passar para vertical"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="7" width="18" height="10"/><path d="M12 7v10"/><path d="M7.5 2.5l2.2 2.2-2.2 2.2" stroke="#e2461d"/><path d="M16.5 21.5l-2.2-2.2 2.2-2.2" stroke="#e2461d"/></svg><span>Campo<br>horizontal</span></button><span class="rg">Trabalho</span><button class="rbt" id="btc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="4" width="18" height="16"/><path d="M12 4v16M3 12h3M18 12h3"/><circle cx="12" cy="12" r="2.6"/></svg><span>Tática</span></button><button class="rbt pl" id="btl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M3 15h18M8 4v16" opacity=".55"/><path d="M11 10.2l4 1.8-4 1.8z" fill="currentColor" stroke="none"/></svg><span>Jogada</span></button><span class="rg">Plantéis</span><button class="rbt" id="bpub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M6.5 18h11a4 4 0 00.5-8 6 6 0 00-11.6-1A3.6 3.6 0 006.5 18z"/><path d="M12 20v-8M9 15l3-3 3 3"/></svg><span>Publicar<br>online</span></button><button class="rbt" id="bex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3v11M8 10.5l4 4 4-4M4 20h16"/></svg><span>Exportar</span></button></nav>
 </div>
 <div id="sysm" hidden></div>
 <div id="pk" hidden><div class="pkbg"></div><div class="pkgrid"></div>
@@ -740,19 +784,119 @@ const defs=`<defs><filter id="gr" x="0" y="0" width="100%" height="100%"><feTurb
 <radialGradient id="bw" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#ececec"/><stop offset="1" stop-color="#8f8f8f"/></radialGradient><clipPath id="bc"><circle r="50"/></clipPath>
 <radialGradient id="tg1" cx=".34" cy=".28" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <radialGradient id="tg2" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".48"/></radialGradient>
+<radialGradient id="std" cx=".5" cy=".5" r=".58"><stop offset="0" stop-color="#1e2b25"/><stop offset=".55" stop-color="#141d19"/><stop offset="1" stop-color="#070b09"/></radialGradient>
+<pattern id="seat" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><path d="M0 1.3H2.6" stroke="#fff" stroke-opacity=".05" stroke-width=".5"/><path d="M1.3 0V2.6" stroke="#000" stroke-opacity=".16" stroke-width=".45"/></pattern>
+<clipPath id="gcl"><rect x="-2.5" y="-2.5" width="110" height="73" rx="1.4"/></clipPath>
+<linearGradient id="isT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04120a" stop-opacity=".5"/><stop offset="1" stop-color="#04120a" stop-opacity="0"/></linearGradient>
+<linearGradient id="isB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#04120a" stop-opacity=".5"/><stop offset="1" stop-color="#04120a" stop-opacity="0"/></linearGradient>
+<linearGradient id="isL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#04120a" stop-opacity=".5"/><stop offset="1" stop-color="#04120a" stop-opacity="0"/></linearGradient>
+<linearGradient id="isR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#04120a" stop-opacity=".5"/><stop offset="1" stop-color="#04120a" stop-opacity="0"/></linearGradient>
+<radialGradient id="tsh"><stop offset=".3" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="tdk" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
 <pattern id="net" width=".8" height=".8" patternUnits="userSpaceOnUse"><path d="M0 0H.8V.8" fill="none" stroke="#dbe4de" stroke-width=".08"/></pattern>
 <radialGradient id="sgg"><stop offset="0" stop-color="#3dff8a" stop-opacity=".6"/><stop offset="1" stop-color="#3dff8a" stop-opacity="0"/></radialGradient><linearGradient id="shg"><stop offset="0" stop-color="#3dff8a" stop-opacity="0"/><stop offset=".5" stop-color="#8dffb8" stop-opacity=".9"/><stop offset="1" stop-color="#3dff8a" stop-opacity="0"/></linearGradient><linearGradient id="svg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="sbm" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#svg2)"/></mask></defs>`;
-const X0=-4,Y0=-8,WW=113,HH=80;let h=`<rect x="${X0}" y="${Y0}" width="${WW}" height="${HH}" fill="#2a8040"/>`;
-for(let i=-1;i<22;i++){const c=i%2?"#2f8f44":"#2a8040";h+=`<rect x="${i*5}" y="${Y0}" width="5.03" height="${HH}" fill="${c}"/><rect x="${i*5}" y="${Y0}" width="5.03" height="${HH}" fill="url(#sg)" opacity=".55"/>`}
-h+=`<rect x="${X0}" y="${Y0}" width="${WW}" height="${HH}" fill="#000" filter="url(#gr)" opacity=".14"/><rect x="${X0}" y="${Y0}" width="${WW}" height="${HH}" fill="#fff" filter="url(#gr2)" opacity=".07"/><rect x="${X0}" y="${Y0}" width="${WW}" height="${HH}" fill="url(#lt)" opacity=".7"/><rect x="${X0}" y="${Y0}" width="${WW}" height="${HH}" fill="url(#vg)" opacity=".3"/><rect x="0" y="0" width="${W}" height="${H}" ${L}/><path d="M52.5 0V68" ${L}/><circle cx="52.5" cy="34" r="9.15" ${L}/><circle cx="52.5" cy="34" r=".35" fill="#fff"/>
-<rect x="0" y="13.84" width="16.5" height="40.32" ${L}/><rect x="88.5" y="13.84" width="16.5" height="40.32" ${L}/><rect x="0" y="24.84" width="5.5" height="18.32" ${L}/><rect x="99.5" y="24.84" width="5.5" height="18.32" ${L}/>
-<circle cx="11" cy="34" r=".35" fill="#fff"/><circle cx="94" cy="34" r=".35" fill="#fff"/><path d="M16.5 26.69A9.15 9.15 0 0 1 16.5 41.31M88.5 26.69A9.15 9.15 0 0 0 88.5 41.31" ${L}/>
-<path d="M0 1A1 1 0 0 0 1 0M104 0A1 1 0 0 0 105 1M105 67A1 1 0 0 0 104 68M1 68A1 1 0 0 0 0 67" ${L}/>
-<rect x="-2.1" y="30.34" width="2.1" height="7.32" fill="url(#net)" stroke="#e8efe9" stroke-width=".2"/><rect x="105" y="30.34" width="2.1" height="7.32" fill="url(#net)" stroke="#e8efe9" stroke-width=".2"/>`;
-[[0,0,-1,-1],[W,0,1,-1],[0,H,-1,1],[W,H,1,1]].forEach(([cx,cy,sx,sy],k)=>{h+=`<g class="fl" style="transform-origin:${cx}px ${cy}px;animation-delay:-${k*.7}s"><polygon points="${cx+.3},${cy+.4*sy} ${cx+sx*2.9},${cy+sy*.3} ${cx+sx*1.6},${cy+sy*2.2}" fill="#000" opacity=".3" filter="url(#sh)"/><polygon points="${cx},${cy} ${cx+sx*2.7},${cy+sy*.1} ${cx+sx*1.4},${cy+sy*2}" fill="#f6c70c" stroke="#b78f00" stroke-width=".08"/><polygon points="${cx},${cy} ${cx+sx*1.5},${cy+sy*.05} ${cx+sx*.8},${cy+sy*1.1}" fill="#e63b2e" opacity=".9"/><circle cx="${cx}" cy="${cy}" r=".45" fill="#fff" stroke="#9aa" stroke-width=".1"/></g>`});
+const GX=-2.5,GY=-2.5,GW=110,GH=73,BX=-11,BY=-9,BW=127,BH=86;
+window.bgArt=function(V){const ux=V?1:0,uy=V?0:-1,dx=-ux,dy=-uy;// "cima" e "baixo" no ecrã, em coordenadas do campo
+ const ofs=(x,y,d)=>[(x+ux*d).toFixed(2),(y+uy*d).toFixed(2)];
+ let h="";
+ // sombra do tabuleiro na mesa
+ for(let k=4;k>=1;k--)h+=`<rect x="${BX-k*.5+dx*k*1.1}" y="${BY-k*.5+dy*k*1.1}" width="${BW+k}" height="${BH+k}" rx="${3+k}" fill="#000" opacity="${(.1).toFixed(2)}"/>`;
+ // espessura do tabuleiro
+ h+=`<rect x="${BX+dx*1.7}" y="${BY+dy*1.7}" width="${BW}" height="${BH}" rx="3" fill="#06100c"/>`;
+ // topo do tabuleiro: a bancada
+ h+=`<rect x="${BX}" y="${BY}" width="${BW}" height="${BH}" rx="3" fill="#0d1411"/><rect x="${BX}" y="${BY}" width="${BW}" height="${BH}" rx="3" fill="url(#std)"/><rect x="${BX}" y="${BY}" width="${BW}" height="${BH}" rx="3" fill="url(#seat)" opacity=".5"/><rect x="${BX}" y="${BY}" width="${BW}" height="${BH}" rx="3" fill="none" stroke="#2c3a33" stroke-width=".35"/>`;
+ // cova da relva
+ h+=`<rect x="${GX-1.4}" y="${GY-1.4}" width="${GW+2.8}" height="${GH+2.8}" rx="2.4" fill="#000" opacity=".5"/><rect x="${GX}" y="${GY}" width="${GW}" height="${GH}" rx="1.4" fill="#2a8040"/><g clip-path="url(#gcl)">`;
+ for(let i=-1;i<23;i++){const c=i%2?"#2f8f44":"#2a8040";h+=`<rect x="${i*5}" y="${GY}" width="5.03" height="${GH}" fill="${c}"/><rect x="${i*5}" y="${GY}" width="5.03" height="${GH}" fill="url(#sg)" opacity=".5"/>`}
+ const g4=`x="${GX}" y="${GY}" width="${GW}" height="${GH}"`;
+ h+=`<rect ${g4} fill="#000" filter="url(#gr)" opacity=".13"/><rect ${g4} fill="#fff" filter="url(#gr2)" opacity=".06"/><rect ${g4} fill="url(#lt)" opacity=".9"/><rect ${g4} fill="url(#vg)" opacity=".36"/>
+ <rect x="${GX}" y="${GY}" width="${GW}" height="8" fill="url(#isT)"/><rect x="${GX}" y="${GY+GH-8}" width="${GW}" height="8" fill="url(#isB)"/><rect x="${GX}" y="${GY}" width="8" height="${GH}" fill="url(#isL)"/><rect x="${GX+GW-8}" y="${GY}" width="8" height="${GH}" fill="url(#isR)"/></g>
+ <rect x="${GX}" y="${GY}" width="${GW}" height="${GH}" rx="1.4" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width=".3"/>
+ <rect x="0" y="0" width="${W}" height="${H}" ${L}/><path d="M52.5 0V68" ${L}/><circle cx="52.5" cy="34" r="9.15" ${L}/><circle cx="52.5" cy="34" r=".35" fill="#fff"/>
+ <rect x="0" y="13.84" width="16.5" height="40.32" ${L}/><rect x="88.5" y="13.84" width="16.5" height="40.32" ${L}/><rect x="0" y="24.84" width="5.5" height="18.32" ${L}/><rect x="99.5" y="24.84" width="5.5" height="18.32" ${L}/>
+ <circle cx="11" cy="34" r=".35" fill="#fff"/><circle cx="94" cy="34" r=".35" fill="#fff"/><path d="M16.5 26.69A9.15 9.15 0 0 1 16.5 41.31M88.5 26.69A9.15 9.15 0 0 0 88.5 41.31" ${L}/>
+ <path d="M0 1A1 1 0 0 0 1 0M104 0A1 1 0 0 0 105 1M105 67A1 1 0 0 0 104 68M1 68A1 1 0 0 0 0 67" ${L}/>`;
+ // balizas em 3D: caixa com rede, altura projetada para cima no ecrã
+ const HH2=1.35,DP=2.5;
+ [[0,-1],[W,1]].forEach(([gx,sx])=>{const y1=30.34,y2=37.66,bx=gx+sx*DP;
+  const A=[gx,y1],B=[gx,y2],C=[bx,y1],D2=[bx,y2];
+  const up2=(p,k)=>[(p[0]+ux*HH2*k).toFixed(2),(p[1]+uy*HH2*k).toFixed(2)].join(" ");
+  const pt2=p=>p[0].toFixed(2)+" "+p[1].toFixed(2);
+  h+=`<g class="gl3">
+   <polygon points="${pt2(A)} ${pt2(B)} ${pt2(D2)} ${pt2(C)}" fill="#07100c" opacity=".55"/>
+   <polygon points="${pt2(A)} ${pt2(B)} ${pt2(D2)} ${pt2(C)}" fill="url(#net)" opacity=".5"/>
+   <polygon points="${up2(A,1)} ${up2(B,1)} ${up2(D2,.88)} ${up2(C,.88)}" fill="#09130e" opacity=".75"/>
+   <polygon points="${pt2(C)} ${pt2(D2)} ${up2(D2,.88)} ${up2(C,.88)}" fill="url(#net)" stroke="#cfdad3" stroke-width=".12" stroke-opacity=".5"/>
+   <polygon points="${pt2(A)} ${up2(A,1)} ${up2(C,.88)} ${pt2(C)}" fill="url(#net)" stroke="#cfdad3" stroke-width=".12" stroke-opacity=".5"/>
+   <polygon points="${pt2(B)} ${up2(B,1)} ${up2(D2,.88)} ${pt2(D2)}" fill="url(#net)" stroke="#cfdad3" stroke-width=".12" stroke-opacity=".5"/>
+   <polygon points="${up2(A,1)} ${up2(B,1)} ${up2(D2,.88)} ${up2(C,.88)}" fill="url(#net)" stroke="#e7efe9" stroke-width=".14" stroke-opacity=".6"/>
+   <line x1="${A[0]}" y1="${A[1]}" x2="${up2(A,1).split(" ")[0]}" y2="${up2(A,1).split(" ")[1]}" stroke="#f2f6f3" stroke-width=".42" stroke-linecap="round"/>
+   <line x1="${B[0]}" y1="${B[1]}" x2="${up2(B,1).split(" ")[0]}" y2="${up2(B,1).split(" ")[1]}" stroke="#f2f6f3" stroke-width=".42" stroke-linecap="round"/>
+   <line x1="${up2(A,1).split(" ")[0]}" y1="${up2(A,1).split(" ")[1]}" x2="${up2(B,1).split(" ")[0]}" y2="${up2(B,1).split(" ")[1]}" stroke="#f2f6f3" stroke-width=".42" stroke-linecap="round"/>
+   <line x1="${C[0]}" y1="${C[1]}" x2="${up2(C,.88).split(" ")[0]}" y2="${up2(C,.88).split(" ")[1]}" stroke="#dfe7e1" stroke-width=".26" stroke-opacity=".8"/>
+   <line x1="${D2[0]}" y1="${D2[1]}" x2="${up2(D2,.88).split(" ")[0]}" y2="${up2(D2,.88).split(" ")[1]}" stroke="#dfe7e1" stroke-width=".26" stroke-opacity=".8"/></g>`});
+ return h};
+let h=bgArt(false);
 $("#gdefs").innerHTML=defs;BGART=h;$("#bg").innerHTML=h})();
 let lang=(()=>{try{return localStorage.getItem("qt:lang")==="en"?"en":"pt"}catch(e){return"pt"}})(),saves=[],cur=null,S=null,tool="move",place=null,sel=null,drag=null,tmp=null,ink=[],tm;
 const svg=$("#pitch"),blank=()=>({pl:[],ball:null,items:[],cA:"#e02424",cB:"#2563eb"});
+// ===== orientação do campo =====
+let VERT=false;
+const TLT=13,TRD=TLT*Math.PI/180,PRS=1700,TSC=.97,BM=2,BCX=52.5,BCY=34,BHW=63.5,BHH=43;
+let tscale=TSC,ZM={k:1,cx:BCX,cy:BCY},oriA=0;
+const CR=(x,y)=>VERT?` transform="rotate(90 ${(+x).toFixed(2)} ${(+y).toFixed(2)})"`:"";
+function setTf(){svg.style.transform=`perspective(${PRS}px) rotateX(${TLT}deg) scale(${tscale.toFixed(4)})`}
+// caixa de visão para um ângulo qualquer: nunca corta o tabuleiro
+function vbFor(ag){const r=ag*Math.PI/180,c=Math.abs(Math.cos(r)),si=Math.abs(Math.sin(r)),co=Math.cos(r),sn=Math.sin(r);
+ const hw=BHW*c+BHH*si+BM,hh=BHW*si+BHH*c+BM,C=[BCX*co-BCY*sn,BCX*sn+BCY*co];
+ let w=2*hw/ZM.k,h=2*hh/ZM.k;
+ const P2=[ZM.cx*co-ZM.cy*sn,ZM.cx*sn+ZM.cy*co];
+ let x=P2[0]-w/2,y=P2[1]-h/2;
+ if(w>=2*hw)x=C[0]-w/2;else x=Math.max(C[0]-hw,Math.min(C[0]+hw-w,x));
+ if(h>=2*hh)y=C[1]-h/2;else y=Math.max(C[1]-hh,Math.min(C[1]+hh-h,y));
+ return[x,y,w,h]}
+// âncora do placar: viaja com o tabuleiro e fica sempre direito
+function sbTf(ag){const u=Math.abs(ag)/90,ax=52.5+(112.5-52.5)*u,ay=-4.5+(34+4.5)*u;
+ return `translate(${(ax-52.5).toFixed(2)} ${(ay+4.5).toFixed(2)}) rotate(${(-ag).toFixed(2)} 52.5 -4.5)`}
+function applyOri(){const r=$("#rot");if(window.bgArt)$("#bg").innerHTML=bgArt(VERT);setTf();
+ oriA=VERT?-90:0;svg.setAttribute("viewBox",vbFor(oriA).map(q=>q.toFixed(2)).join(" "));
+ if(VERT)r.setAttribute("transform","rotate(-90)");else r.removeAttribute("transform");
+ $("#sb").setAttribute("transform",sbTf(oriA));
+ document.body.classList.toggle("vert",VERT);const b=$("#bori");if(b){b.querySelector("span").innerHTML=(lang==="en"?"Pitch<br>":"Campo<br>")+(VERT?"vertical":"horizontal");b.title=lang==="en"?(VERT?"Switch to horizontal":"Switch to vertical"):(VERT?"Passar para horizontal":"Passar para vertical")}}
+function setZoom(k,cx,cy,keep){ZM={k:Math.max(1,Math.min(4,k)),cx:cx===undefined?ZM.cx:cx,cy:cy===undefined?ZM.cy:cy};
+ if(S){S.zoom={k:ZM.k,cx:ZM.cx,cy:ZM.cy};if(!keep)save()}
+ svg.setAttribute("viewBox",vbFor(oriA).map(q=>q.toFixed(2)).join(" "));rz()}
+function zRect(x1,y1,x2,y2){const r=oriA*Math.PI/180,c=Math.abs(Math.cos(r)),si=Math.abs(Math.sin(r));
+ const w0=x2-x1,h0=y2-y1,w=w0*c+h0*si,h=w0*si+h0*c,hw=BHW*c+BHH*si+BM,hh=BHW*si+BHH*c+BM;
+ const k1=Math.min(2*hw/w,2*hh/h),k2=Math.max(2*hw/w,2*hh/h);setZoom(Math.sqrt(k1*k2),(x1+x2)/2,(y1+y2)/2)}
+function zHalf(t){const d=dirOf(t);d>0?zRect(-1.5,-1.5,54,69.5):zRect(51,-1.5,106.5,69.5)}
+function zBox(t){const d=dirOf(t);d>0?zRect(-2.5,10,21,58):zRect(84,10,107.5,58)}
+function rz(){const el=$("#zmp");if(!el||el.hidden)return;const nm=t=>((S&&S.tm&&S.tm[t]&&S.tm[t].club)||("Equipa "+t));
+ const on=(k,cx)=>Math.abs(ZM.k-k)<.02&&Math.abs(ZM.cx-cx)<1.5;
+ el.innerHTML=`<div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6M10.5 7.5v6"/></svg><b>Zoom do campo</b><button class="x" data-cl="zmp" title="Fechar">✕</button></div>
+ <label>Aproximação <b style="color:var(--ink)">${Math.round(ZM.k*100)}%</b></label><input type="range" id="zsl" min="100" max="400" step="5" value="${Math.round(ZM.k*100)}">
+ <label>Focar uma zona</label><div class="tg zg">
+ <button class="t${ZM.k<1.02?" on":""}" data-z="all">Campo todo</button>
+ <button class="t" data-z="hA">Meio-campo ${esc(nm("A"))}</button>
+ <button class="t" data-z="hB">Meio-campo ${esc(nm("B"))}</button>
+ <button class="t" data-z="bA">Área ${esc(nm("A"))}</button>
+ <button class="t" data-z="bB">Área ${esc(nm("B"))}</button></div>
+ <p class="st">O meio-campo de cada equipa é o que ela defende. Na vista vertical o zoom rende mais, porque o campo fica ao alto.</p>`}
+$("#zmp").oninput=e=>{if(e.target.id==="zsl")setZoom(+e.target.value/100,undefined,undefined,true)};
+$("#zmp").onchange=e=>{if(e.target.id==="zsl")setZoom(+e.target.value/100)};
+$("#zmp").onclick=e=>{const b=e.target.closest("button[data-z]");if(!b)return;const k=b.dataset.z;
+ if(k==="all")setZoom(1,BCX,BCY);else if(k==="hA")zHalf("A");else if(k==="hB")zHalf("B");else if(k==="bA")zBox("A");else if(k==="bB")zBox("B")};
+let oriAn=0;
+function setOri(v,quiet){v=!!v;if(v===VERT||oriAn)return;if(S)S.vert=v;try{localStorage.setItem("qt:ori",v?"v":"h")}catch(e){}
+ if(quiet){VERT=v;applyOri();lcr="";lsb="";draw();crests();board();return}
+ oriAn=1;const r=$("#rot"),a0=VERT?-90:0,a1=v?-90:0,t0=performance.now(),D=620;
+ svg.classList.add("anim");
+ const f=()=>{const u=Math.min(1,(performance.now()-t0)/D),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,ag=a0+(a1-a0)*e;
+  oriA=ag;r.setAttribute("transform",`rotate(${ag.toFixed(3)})`);
+  svg.setAttribute("viewBox",vbFor(ag).map(q=>q.toFixed(2)).join(" "));
+  $("#sb").setAttribute("transform",sbTf(ag));
+  if(u<1)requestAnimationFrame(f);else{oriAn=0;svg.classList.remove("anim");VERT=v;applyOri();lcr="";lsb="";draw();crests();board();if(S)save()}};
+ requestAnimationFrame(f)}
 let swSel=null,ch=null,isel=null,ms=new Set(),mq=null,gd0=null,dk=null,dtm=0,lastP={},lastA={};
 function remapItems(mp){const out=[];S.items.forEach(it=>{const n=Object.assign({},it);let ok=true;if(typeof n.a==="number"){n.a=mp[n.a];if(n.a<0)ok=false}if(typeof n.b==="number"){n.b=mp[n.b];if(n.b<0)ok=false}if(n.ps){n.ps=n.ps.map(k=>mp[k]).filter(k=>k>=0);if(n.ps.length<3)ok=false}if(ok)out.push(n)});S.items=out.filter(it=>it.k!=="area"||out.some(q=>q.k==="link"&&q.g===it.g));isel=null}
 function delItem(d){const it=S.items[d];if(!it)return;if(it.k==="area"&&it.g)S.items=S.items.filter(q=>q.g!==it.g);else{S.items.splice(d,1);if(it.g&&it.k==="link"&&!S.items.some(q=>q.k==="link"&&q.g===it.g))S.items=S.items.filter(q=>!(q.k==="area"&&q.g===it.g))}isel=null}
@@ -806,7 +950,7 @@ function spotG(it,cl,d){let x,y,r;if(it.a==="b"){if(!S.ball)return"";x=S.ball[0]
  const bw=r*1.7,col="#3dff8a",top=y-30;
  return `<g class="${cl}"${d}><ellipse cx="${x}" cy="${y+r*.5}" rx="${r*3}" ry="${r*1.3}" fill="url(#sgg)"/><rect x="${x-bw}" y="${top}" width="${bw*2}" height="${y-top}" fill="url(#shg)" mask="url(#sbm)" class="sb" style="${ph(2000)}"/><circle cx="${x}" cy="${y}" r="${r+.9}" fill="none" stroke="${col}" stroke-width=".32" stroke-opacity=".95" class="hd2" style="${ph(1500)}"/><circle cx="${x}" cy="${y}" r="${r+1.6}" fill="none" stroke="${col}" stroke-width=".18" stroke-opacity=".4"/></g>`}
 function item(it,i){const c=it.c||"#fff",d=i<0?' style="pointer-events:none"':` data-d="${i}"`,cl="it"+(i>=0&&i===isel?" isl":""),fam='font-family="Space Grotesk,system-ui,sans-serif"';
- if(it.k==="text")return `<text class="${cl}"${d} x="${it.x}" y="${it.y}" font-size="2.4" font-weight="700" fill="${c}" stroke="#000" stroke-width=".35" paint-order="stroke" ${fam}>${esc(it.t)}</text>`;
+ if(it.k==="text")return `<text class="${cl}"${d}${CR(it.x,it.y)} x="${it.x}" y="${it.y}" font-size="2.4" font-weight="700" fill="${c}" stroke="#000" stroke-width=".35" paint-order="stroke" ${fam}>${esc(it.t)}</text>`;
  if(it.k==="spot")return spotG(it,cl,d);
  if(it.k==="area"){const pts=(it.ps||[]).map(k=>S.pl[k]).filter(Boolean);if(pts.length<3)return"";return `<g class="${cl}"${d}><polygon points="${pts.map(p=>p.x+","+p.y).join(" ")}" fill="${c}" class="zp" stroke="${c}" stroke-opacity=".55" stroke-width=".2" stroke-linejoin="round"/></g>`}
  if(it.k==="zone"){const x=Math.min(it.x1,it.x2),y=Math.min(it.y1,it.y2),w=Math.abs(it.x2-it.x1),h=Math.abs(it.y2-it.y1);return `<g class="${cl}"${d}><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" class="zp" style="${ph(2600)}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${c}" stroke-width=".3" stroke-dasharray="1.4 .9" class="mq" style="${ph(900)}"/></g>`}
@@ -838,7 +982,7 @@ function fcMatch(club,name){const L=FACES[club];if(!L||!L.length)return null;con
  if(c1.length>1&&pt.length>1){const q=c1.find(c=>c.t[0][0]===pt[0][0]);if(q)return q.u}
  if(pt.length===1){const c2=L.filter(c=>c.t.includes(ls));if(c2.length===1)return c2[0].u}return null}
 function fcU(p){if(!faceOn||!p||p.h)return null;const T=S.tm&&S.tm[p.t];if(!T||!T.club||!p.name)return null;return fcMatch(T.club,p.name)}
-function fcImg(p,i,r,f){const u=fcU(p);if(!u)return"";return `<clipPath id="fc${i}"><circle cx="${p.x}" cy="${p.y}" r="${r}"/></clipPath><image href="${esc(u)}" x="${p.x-r*1.15}" y="${p.y-r*1.2}" width="${r*2.3}" height="${r*2.3}" clip-path="url(#fc${i})" preserveAspectRatio="xMidYMid slice" pointer-events="none"/><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="none" stroke="${f}" stroke-width=".42" pointer-events="none"/>${p.n!==""?`<circle cx="${p.x+r*.72}" cy="${p.y+r*.72}" r="${r*.44}" fill="${f}" stroke="#fff" stroke-width=".16" pointer-events="none"/><text x="${p.x+r*.72}" y="${p.y+r*.72+r*.17}" text-anchor="middle" font-size="${(r*.55).toFixed(2)}" font-weight="700" fill="${lum(f)>.6?"#111":"#fff"}" font-family="Space Grotesk,system-ui,sans-serif" pointer-events="none">${esc(p.n)}</text>`:""}`}
+function fcImg(p,i,r,f){const u=fcU(p);if(!u)return"";return `<g${CR(p.x,p.y)}><clipPath id="fc${i}"><circle cx="${p.x}" cy="${p.y}" r="${r}"/></clipPath><image href="${esc(u)}" x="${p.x-r*1.15}" y="${p.y-r*1.2}" width="${r*2.3}" height="${r*2.3}" clip-path="url(#fc${i})" preserveAspectRatio="xMidYMid slice" pointer-events="none"/><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="none" stroke="${f}" stroke-width=".42" pointer-events="none"/>${p.n!==""?`<circle cx="${p.x+r*.72}" cy="${p.y+r*.72}" r="${r*.44}" fill="${f}" stroke="#fff" stroke-width=".16" pointer-events="none"/><text x="${p.x+r*.72}" y="${p.y+r*.72+r*.17}" text-anchor="middle" font-size="${(r*.55).toFixed(2)}" font-weight="700" fill="${lum(f)>.6?"#111":"#fff"}" font-family="Space Grotesk,system-ui,sans-serif" pointer-events="none">${esc(p.n)}</text>`:""}</g>`}
 async function fcLoad(club){if(FACEL[club])return;FACEL[club]=1;let ls={};try{ls=JSON.parse(localStorage.getItem("qt:fc2")||"{}")}catch(e){}
  const ok=d=>d&&Object.keys(d).length;let d=null;const c=ls[club];if(c&&Date.now()-c.t<6048e5&&ok(c.d))d=c.d;
  if(!d){try{const r=await fetch("/api/faces?club="+encodeURIComponent(club));if(r.ok){const j=await r.json();if(ok(j))d=j}}catch(e){}}
@@ -847,15 +991,20 @@ async function fcLoad(club){if(FACEL[club])return;FACEL[club]=1;let ls={};try{ls
  FACES[club]=Object.keys(d).map(k=>{const n=fnm(k);return{n,t:n.split(" "),u:d[k]}});ls[club]={t:Date.now(),d};try{localStorage.setItem("qt:fc2",JSON.stringify(ls))}catch(e){}draw()}
 function faceInit(){if(!faceOn||!S||!S.tm)return;["A","B"].forEach(t=>{const T=S.tm[t];if(T&&T.club)fcLoad(T.club)})}
 function tok(p,i,lb){const f=p.t==="A"?S.cA:S.cB,r=p.t==="A"?(S.rA||1.5):(S.rB||1.5),ns=S.ns||1,o=lb||{x:0,y:r+.5+.9*ns},nm=(p.t==="A"?S.hA:S.hB)?"":esc((p.name||"").toUpperCase()),w=nm.length*.72+2.1;
- return `<g class="tk" data-i="${i}"><circle cx="${p.x}" cy="${p.y}" r="${r+.8}" fill="transparent"/><ellipse cx="${p.x+.2}" cy="${p.y+r*.8}" rx="${r*.9}" ry="${r*.38}" fill="#000" opacity=".22" pointer-events="none"/>${sel===i||ms.has(i)?`<circle cx="${p.x}" cy="${p.y}" r="${r+.8}" fill="none" stroke="#2bd96b" stroke-width=".35"/>`:""}${swSel&&swSel.t===p.t&&swSel.s===p.s?`<circle cx="${p.x}" cy="${p.y}" r="${r+1.3}" fill="none" stroke="#ff8a1f" stroke-width=".45" stroke-dasharray="1.2 .8" class="mq" pointer-events="none"/>`:""}<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${f}" stroke="${lum(f)>.6?"#555":"#fff"}" stroke-width=".22"/>${fcImg(p,i,r,f)}${p.n!==""&&!fcU(p)?`<text x="${p.x}" y="${p.y+r*.37}" text-anchor="middle" font-size="${(r*.95).toFixed(2)}" font-weight="700" fill="${lum(f)>.6?"#111":"#fff"}" font-family="Space Grotesk,system-ui,sans-serif" pointer-events="none">${esc(p.n)}</text>`:""}${nm?`<g transform="translate(${p.x+o.x} ${p.y+o.y}) scale(${ns})" pointer-events="none"><rect x="${-w/2}" y="-.92" width="${w}" height="1.84" fill="#0c0f0e" fill-opacity=".95"/><rect x="${-w/2}" y="-.92" width=".32" height="1.84" fill="${f}"/><text x=".16" y=".42" text-anchor="middle" font-size="1.08" font-weight="700" fill="#eceae3" letter-spacing=".05" font-family="Archivo,Space Grotesk,system-ui,sans-serif">${nm}</text></g>`:""}</g>`}
+ return `<g class="tk" data-i="${i}"><circle cx="${p.x}" cy="${p.y}" r="${r+.8}" fill="transparent"/><ellipse cx="${p.x+.3}" cy="${p.y+r*.98}" rx="${r*1.12}" ry="${r*.5}" fill="url(#tsh)" pointer-events="none"/>${sel===i||ms.has(i)?`<circle cx="${p.x}" cy="${p.y}" r="${r+.8}" fill="none" stroke="#2bd96b" stroke-width=".35"/>`:""}${swSel&&swSel.t===p.t&&swSel.s===p.s?`<circle cx="${p.x}" cy="${p.y}" r="${r+1.3}" fill="none" stroke="#ff8a1f" stroke-width=".45" stroke-dasharray="1.2 .8" class="mq" pointer-events="none"/>`:""}<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${f}" stroke="${lum(f)>.6?"#555":"#fff"}" stroke-width=".22"/>${fcImg(p,i,r,f)}<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="url(#tg2)" pointer-events="none"/><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="url(#tdk)" pointer-events="none"/><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="url(#tg1)" pointer-events="none"/><path d="M${(p.x-r*.574).toFixed(2)} ${(p.y-r*.819).toFixed(2)}A${r} ${r} 0 0 1 ${(p.x+r*.574).toFixed(2)} ${(p.y-r*.819).toFixed(2)}" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="${(r*.11).toFixed(2)}" pointer-events="none"/>${p.n!==""&&!fcU(p)?`<text${CR(p.x,p.y)} x="${p.x}" y="${p.y+r*.37}" text-anchor="middle" font-size="${(r*.95).toFixed(2)}" font-weight="700" fill="${lum(f)>.6?"#111":"#fff"}" font-family="Space Grotesk,system-ui,sans-serif" pointer-events="none">${esc(p.n)}</text>`:""}${nm?`<g transform="translate(${(p.x+(VERT?-o.y:o.x)).toFixed(2)} ${(p.y+(VERT?o.x:o.y)).toFixed(2)})${VERT?" rotate(90)":""} scale(${ns})" pointer-events="none"><rect x="${-w/2}" y="-.92" width="${w}" height="1.84" fill="#0c0f0e" fill-opacity=".95"/><rect x="${-w/2}" y="-.92" width=".32" height="1.84" fill="${f}"/><text x=".16" y=".42" text-anchor="middle" font-size="1.08" font-weight="700" fill="#eceae3" letter-spacing=".05" font-family="Archivo,Space Grotesk,system-ui,sans-serif">${nm}</text></g>`:""}</g>`}
 function draw(){const L=labels();crests();let h=S.items.map((it,i)=>it.k==="area"?item(it,i):"").join("")+S.items.map((it,i)=>it.k==="area"?"":item(it,i)).join("")+(ch?item({k:ch.k,a:ch.ps[ch.ps.length-1],x2:ch.x,y2:ch.y,c:ch.c},-1)+(ch.k==="link"&&new Set(ch.ps).size>=3?item({k:"area",ps:[...new Set(ch.ps)],c:ch.c},-1):""):"")+ink.map(o=>item(o,-1)).join("")+(tmp?item(tmp,-1):"")+S.pl.map((p,i)=>p.h?"":tok(p,i,L[i])).join("")+ghosts()+(mq?`<rect x="${Math.min(mq.x0,mq.x1)}" y="${Math.min(mq.y0,mq.y1)}" width="${Math.abs(mq.x1-mq.x0)}" height="${Math.abs(mq.y1-mq.y0)}" fill="#2bd96b" fill-opacity=".12" stroke="#2bd96b" stroke-width=".25" stroke-dasharray="1 .6" pointer-events="none"/>`:"");
  if(S.ball){const[x,y]=S.ball;h+=`<g class="tk" data-b="1"><circle cx="${x}" cy="${y}" r="${(S.rb||1.3)+1}" fill="transparent"/><ellipse cx="${x+.25}" cy="${y+(S.rb||1.3)*.95}" rx="${(S.rb||1.3)*.85}" ry="${(S.rb||1.3)*.27}" fill="#000" fill-opacity=".3"/><g transform="translate(${x} ${y}) scale(${(S.rb||1.3)/50})" pointer-events="none">${BLB}<g transform="rotate(${brot.toFixed(1)})">${BLP}</g>${BLT}</g></g>`}
  $("#fg").innerHTML=h;board()}
-function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return[q.x,q.y]}
+function pt(e){const w=$("#bwrap").getBoundingClientRect(),vb=svg.viewBox.baseVal;
+ let sx=e.clientX-(w.left+w.width/2),sy=e.clientY-(w.top+w.height/2);
+ const co=Math.cos(TRD),si=Math.sin(TRD),v=sy*PRS/(PRS*co+sy*si),q=PRS/(PRS-v*si);
+ sx=sx/q/tscale;sy=v/tscale;
+ const k=Math.min(w.width/vb.width,w.height/vb.height),X=vb.x+vb.width/2+sx/k,Y=vb.y+vb.height/2+sy/k;
+ return VERT?[-Y,X]:[X,Y]}
 function openText(e,x,y){const r=$("#stage").getBoundingClientRect(),i=$("#ti");let ok=1;i.hidden=false;i.value="";i.style.left=(e.clientX-r.left)+"px";i.style.top=(e.clientY-r.top)+"px";setTimeout(()=>i.focus(),0);
  const done=c=>{if(!ok)return;ok=0;i.hidden=true;if(c&&i.value.trim()){S.items.push({k:"text",x,y,t:i.value.trim(),c:$("#dc").value});draw();save()}};
  i.onkeydown=v=>{if(v.key==="Enter")done(1);if(v.key==="Escape")done(0)};i.onblur=()=>done(1)}
-svg.addEventListener("pointerdown",e=>{if(e.button===2||fly)return;const[x,y]=pt(e),t=e.target.closest("[data-i],[data-b],[data-d]"),c=$("#dc").value;
+svg.addEventListener("pointerdown",e=>{if(e.button===2||fly||oriAn)return;const[x,y]=pt(e),t=e.target.closest("[data-i],[data-b],[data-d]"),c=$("#dc").value;
  if(place){if(place==="ball")S.ball=[x,y];else{S.pl.push({t:place,x,y,n:String(S.pl.filter(q=>q.t===place).length+1),name:""});sel=S.pl.length-1;ms=new Set([sel]);ui();if(!$("#dr").hidden){dt=place;rd()}}draw();save();return}
  if(t&&(t.dataset.i!==undefined||t.dataset.b)&&(tool==="move"||tool==="spot")){const k=t.dataset.b?"b":+t.dataset.i,n=performance.now();if(dk===k&&n-dtm<420){dk=null;const j=S.items.findIndex(q=>q.k==="spot"&&q.a===k);if(j>=0){S.items.splice(j,1);isel=null;draw();save();return}if(typeof k==="number")dblSwap(k)}else{dk=k;dtm=n}}
  if(tool==="erase"){if(!t)return;if(t.dataset.i!==undefined){rm(+t.dataset.i);sel=null;ui()}else if(t.dataset.b){S.ball=null;S.items=S.items.filter(q=>!(q.k==="spot"&&q.a==="b"))}else if(+t.dataset.d>=0)delItem(+t.dataset.d);isel=null;draw();save();return}
@@ -978,7 +1127,7 @@ $("#pk").onclick=e=>{const b=e.target.closest("button");if(!b)return;
  else if(b.dataset.k!==undefined){const c=cl(pc)[+b.dataset.k],t=ps;if(gm)gd[t]=c;else setTeam(t,c);ps=t==="A"?"B":"A";tilesSel();rps();flyCrest(b,t);return}
  else if(b.id==="aa"){const n=$("#an").value.trim();if(n){try{const o=JSON.parse(localStorage.getItem("qt:custom")||"{}");(o[pc]=o[pc]||[]).push({name:n,c:$("#ac").value});localStorage.setItem("qt:custom",JSON.stringify(o))}catch(x){}}}
  else if(b.id==="pkc"){if(!gd.A||!gd.B){$("#pkm").textContent="Escolhe as duas equipas.";return}
-  const sc=[Math.max(0,+$("#gsa").value||0),Math.max(0,+$("#gsb").value||0)],sv={id:Date.now().toString(36),name:gd.A.name+" vs "+gd.B.name,t:Date.now(),data:blank()};saves.push(sv);flush();gm=0;$("#pk").hidden=true;openSave(sv.id);S.score=sc;setTeam("A",gd.A);setTeam("B",gd.B);ui();return}
+  const sc=[Math.max(0,+$("#gsa").value||0),Math.max(0,+$("#gsb").value||0)],sv={id:Date.now().toString(36),name:gd.A.name+" vs "+gd.B.name,t:Date.now(),data:blank()};saves.push(sv);flush();gm=0;$("#pk").hidden=true;openSave(sv.id);S.score=sc;setTeam("A",gd.A);setTeam("B",gd.B);ui();oriAsk();return}
  else if(b.id==="pkx"){$("#pk").hidden=true;gm=0;if(!$("#app").hidden){ui();draw()}return}
  rp()};
 $("#bpk").onclick=()=>{gm=0;$("#pk").hidden=false;rp();ensure(pc)};
@@ -1118,7 +1267,7 @@ ${cr(Lt,32.2)}${cr(Rt,72.8)}${side(Lt,"end",46.2)}${side(Rt,"start",58.8)}`;
  if(hh!==lsb){lsb=hh;$("#sb").innerHTML=hh}}
 let lcr="";
 function BD(){try{return JSON.parse(localStorage.getItem("qt:badges")||"{}")}catch(e){return{}}}
-function crests(){let h="";["A","B"].forEach(t=>{const T=S.tm&&S.tm[t],u=T&&(T.badge||BD()[T.club]);if(u)h+=`<image href="${esc(u)}" x="${dirOf(t)>0?1.3:W-15.3}" y="${H/2-7}" width="14" height="14" opacity=".42" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>`});if(h!==lcr){lcr=h;$("#cr").innerHTML=h}}
+function crests(){let h="";["A","B"].forEach(t=>{const T=S.tm&&S.tm[t],u=T&&(T.badge||BD()[T.club]);if(u)h+=`<image${CR(dirOf(t)>0?8.3:W-8.3,H/2)} href="${esc(u)}" x="${dirOf(t)>0?1.3:W-15.3}" y="${H/2-7}" width="14" height="14" opacity=".42" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>`});if(h!==lcr){lcr=h;$("#cr").innerHTML=h}}
 async function getBadge(t){const T=S.tm[t];if(!T||T.badge)return;if(BD()[T.club]){draw();return}
  await Promise.race([crestsOnce(),new Promise(r=>setTimeout(r,5000))]);
  if(BD()[T.club]){draw();return}
@@ -1362,7 +1511,7 @@ let sraf=0;
 function openSys(id,mode){const s=SYS.find(x=>x.id===id);if(!s)return;mode=mode||"w";SD={s,mode,sc:sysScenes(s,mode),t0:performance.now(),ci:-1};const m=$("#sysm"),W2=lang==="en";
  m.hidden=false;m.scrollTop=0;
  m.innerHTML=`<div class="sysbox"><div class="sysh"><h3>${s.f}</h3><small>${esc(tx(s.tag))}</small><div class="systabs"><button data-sm="w" class="${mode==="w"?"on":""}">${W2?"WITH BALL":"COM BOLA"}</button><button data-sm="n" class="${mode==="n"?"on":""}">${W2?"WITHOUT BALL":"SEM BOLA"}</button></div><button class="sysx" data-sx="1">✕</button></div>
-<div class="sysg2"><div class="sysp"><svg viewBox="-4 -4 113 76" id="sysv">${BGART}<g id="dg"></g></svg><div class="cap" id="syc"></div><div class="stp" id="sys">${[0,1,2,3].map(()=>"<i></i>").join("")}</div></div>
+<div class="sysg2"><div class="sysp"><svg viewBox="-13 -11 131 90" id="sysv">${BGART}<g id="dg"></g></svg><div class="cap" id="syc"></div><div class="stp" id="sys">${[0,1,2,3].map(()=>"<i></i>").join("")}</div></div>
 <div class="sysi"><h4>${W2?"WHAT IS HAPPENING":"O QUE ESTÁ A ACONTECER"}</h4><p>${esc(tx(s.desc))}</p><h4>${mode==="w"?(W2?"WITH THE BALL":"COM BOLA"):(W2?"WITHOUT THE BALL":"SEM BOLA")}</h4><ol id="syo">${tx(s[mode]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol><h4>${W2?"COACHES AND TEAMS":"TREINADORES E EQUIPAS"}</h4>${s.co.map(c=>`<div class="coach"><b>${esc(c[0])}</b><em>${esc(c[1])}</em><span>${esc(tx(c[2]))}</span></div>`).join("")}</div></div></div>`;
  cancelAnimationFrame(sraf);sraf=requestAnimationFrame(sysFrame)}
 function closeSys(){cancelAnimationFrame(sraf);$("#sysm").hidden=true;SD=null}
@@ -1518,11 +1667,17 @@ function tlR(){const el=$("#tl");if(!el||el.hidden)return;const F=S.fr||[],n=F.l
 const _sv0=save;save=function(){if(tlBak||revBak)return;if(selFr!==null&&S&&S.fr&&S.fr[selFr])Object.assign(S.fr[selFr],snapF());_sv0()};
 const _os0=openSave;openSave=function(id){playExit();tlStop();selFr=null;document.body.classList.remove("jm","rev");$("#tl").hidden=true;$("#jgp").hidden=true;tlPlanC=null;_os0(id);tlR()};
 $("#bfc").classList.toggle("on",faceOn);$("#bfc").onclick=()=>{faceOn=!faceOn;try{localStorage.setItem("qt:faceon",faceOn?"1":"0")}catch(e){}$("#bfc").classList.toggle("on",faceOn);faceInit();draw()};
-const _os1=openSave;openSave=function(id){_os1(id);faceInit()};
+const _os1=openSave;openSave=function(id){_os1(id);VERT=!S||!S.vert?false:true;ZM=(S&&S.zoom)?{k:S.zoom.k||1,cx:S.zoom.cx,cy:S.zoom.cy}:{k:1,cx:BCX,cy:BCY};applyOri();rz();lcr="";lsb="";draw();crests();board();faceInit()};
 const _st1=setTeam;setTeam=function(t,c){_st1(t,c);faceInit()};
 $("#btl").onclick=()=>{const el=$("#tl");el.hidden=!el.hidden;document.body.classList.toggle("jm",!el.hidden);if(!el.hidden)tlR();else{playExit();tlStop()}syncRail()};
-function syncRail(){const m={bdr:"dr",btc:"tcp",bsz:"szp",bnm:"nmp",btl:"tl"};Object.keys(m).forEach(k=>{const el=$("#"+m[k]),b2=$("#"+k);if(el&&b2)b2.classList.toggle("on",!el.hidden)})}
+function syncRail(){const m={bdr:"dr",btc:"tcp",bsz:"szp",bnm:"nmp",btl:"tl",bzm:"zmp"};Object.keys(m).forEach(k=>{const el=$("#"+m[k]),b2=$("#"+k);if(el&&b2)b2.classList.toggle("on",!el.hidden)})}
 document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-cl]");if(!x)return;const el=$("#"+x.dataset.cl);if(el){el.hidden=true;if(x.dataset.cl==="tl"){playExit();tlStop();document.body.classList.remove("jm")}}syncRail()});
+$("#bori").onclick=()=>setOri(!VERT);
+$("#bzm").onclick=()=>{const el=$("#zmp");el.hidden=!el.hidden;rz();syncRail()};
+function oriAsk(){const o=$("#ori");let d="h";try{d=localStorage.getItem("qt:ori")==="v"?"v":"h"}catch(e){}
+ o.querySelectorAll(".oc").forEach(b=>b.classList.toggle("on",b.dataset.o===d));o.hidden=false}
+$("#ori").onclick=e=>{const b=e.target.closest(".oc");if(!b)return;$("#ori").hidden=true;const v=b.dataset.o==="v";
+ if(v!==VERT)setOri(v);else{try{localStorage.setItem("qt:ori",v?"v":"h")}catch(e2){}if(S)S.vert=v}};
 ["bdr","btc","bsz","bnm"].forEach(id=>{const b2=$("#"+id),f=b2.onclick;b2.onclick=function(e){if(f)f.call(this,e);syncRail()}});
 $("#tl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const F=frs(),id=b.id;
  if(b.classList.contains("fc")){tlStop();selFr=+b.dataset.i;loadFr(selFr);tlR();return}
@@ -1548,7 +1703,7 @@ $("#tl").onchange=e=>{const t=e.target;if(selFr===null||!S.fr[selFr])return;
  if(t.id==="tlD"){const v=parseFloat(t.value);S.fr[selFr].dur=v>0?v:null;save();tlR()}
  if(t.id==="tlH"){const v=parseFloat(t.value);S.fr[selFr].hold=v>=0?v:null;save();tlR()}};
 document.addEventListener("keydown",e=>{if(e.key===" "&&!$("#tl").hidden&&!/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||""))&&tlPlanC){e.preventDefault();tlPlay?tlPause():tlStart()}});
-Object.assign(EN,{"Jogada":"Play","Duplicar":"Duplicate","Eliminar":"Delete","Velocidade":"Speed","＋ Frame":"＋ Frame","Equipas":"Teams","Aspeto":"Look","Trabalho":"Work","Plantéis":"Squads","Escolher":"Choose","equipas":"teams","Gestão de":"Squad","plantel":"manager","Caras":"Faces","Tamanhos":"Sizes","Nomes":"Names","Tática":"Tactics","Tático":"Tactics","Publicar":"Publish","online":"online","Exportar":"Export","Gestão de plantel":"Squad manager","Nomes dos jogadores":"Player names","Tamanho dos ícones":"Icon size","Fechar":"Close","✕ Desenhos":"✕ Drawings","✕ Tudo":"✕ All","Modo jogada":"Play mode","Jogada nova":"New play","Guardar jogada":"Save play","Jogadas guardadas":"Saved plays","✕ Sair":"✕ Exit","← Voltar ao campo":"← Back to the pitch","Velocidade":"Speed","início":"start","Duplicar":"Duplicate","Eliminar":"Delete","Pausa (s)":"Pause (s)","Tempo até aqui (s)":"Time to here (s)","Nome da jogada":"Play name","Cancelar":"Cancel","Guardar":"Save","Mudar o nome":"Rename","Rever no campo":"Review on the pitch","Abrir para editar":"Open to edit","Apagar":"Delete"});
+Object.assign(EN,{"Jogada":"Play","Duplicar":"Duplicate","Eliminar":"Delete","Velocidade":"Speed","＋ Frame":"＋ Frame","Equipas":"Teams","Aspeto":"Look","Trabalho":"Work","Plantéis":"Squads","Escolher":"Choose","equipas":"teams","Gestão de":"Squad","plantel":"manager","Caras":"Faces","Tamanhos":"Sizes","Nomes":"Names","Tática":"Tactics","Tático":"Tactics","Publicar":"Publish","online":"online","Exportar":"Export","Gestão de plantel":"Squad manager","Nomes dos jogadores":"Player names","Tamanho dos ícones":"Icon size","Fechar":"Close","✕ Desenhos":"✕ Drawings","✕ Tudo":"✕ All","Modo jogada":"Play mode","Jogada nova":"New play","Guardar jogada":"Save play","Jogadas guardadas":"Saved plays","✕ Sair":"✕ Exit","← Voltar ao campo":"← Back to the pitch","Velocidade":"Speed","início":"start","Duplicar":"Duplicate","Eliminar":"Delete","Pausa (s)":"Pause (s)","Tempo até aqui (s)":"Time to here (s)","Nome da jogada":"Play name","Cancelar":"Cancel","Guardar":"Save","Mudar o nome":"Rename","Rever no campo":"Review on the pitch","Abrir para editar":"Open to edit","Apagar":"Delete","Campo":"Pitch","horizontal":"horizontal","vertical":"vertical","Horizontal":"Horizontal","Vertical":"Vertical","Como queres ver o campo?":"How do you want to see the pitch?","Vista clássica, de baliza a baliza":"Classic view, goal to goal","A equipa da casa ataca para cima":"The home team attacks upwards","ESCOLHER →":"CHOOSE →","Passar para vertical":"Switch to vertical","Passar para horizontal":"Switch to horizontal","Zoom":"Zoom","Zoom do campo":"Pitch zoom","Aproximação":"Zoom level","Focar uma zona":"Focus an area","Campo todo":"Whole pitch","Meio-campo":"Half","Área":"Box"});
 
 // ===== separadores da página inicial =====
 function showTab(t){document.querySelectorAll("#home [data-s]").forEach(e=>e.hidden=e.dataset.s!==t);document.querySelectorAll("#home .xt button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));try{localStorage.setItem("qt:tab",t)}catch(e){}if(t==="stats")anR();$("#home").scrollTop=0}
